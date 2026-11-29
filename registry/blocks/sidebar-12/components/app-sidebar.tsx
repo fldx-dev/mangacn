@@ -13,14 +13,21 @@ import {
   SidebarRail,
   SidebarSeparator,
 } from "@/components/ui/sidebar";
-import { Calendars } from "./calendars";
+import { type CalendarGroup, type CalendarItem, Calendars } from "./calendars";
 import { DatePicker } from "./date-picker";
-import { NavUser } from "./nav-user";
+import { NavUser, type NavUserActions } from "./nav-user";
 
 // Based on shadcn/ui sidebar-12 (MIT, https://ui.shadcn.com), base-nova style, fetched 2026-11-18.
 // Stock's calendar sidebar with a manga studio's sample data in stock's shape: the editor, a
 // month and the studio's calendars. Where stock rules the header off with an edge line, a
 // sidebar separator draws the line.
+
+/** The signed-in user in the header. With `avatar` empty (`""`) the avatar shows their initials. */
+export interface SidebarUser {
+  name: string;
+  email: string;
+  avatar: string;
+}
 
 // This is sample data.
 const data = {
@@ -33,43 +40,113 @@ const data = {
   calendars: [
     {
       name: "Studio",
-      items: ["Serial deadlines", "Inking", "Lettering"],
+      items: [
+        { name: "Serial deadlines", checked: true },
+        { name: "Inking", checked: true },
+        { name: "Lettering" },
+      ],
     },
     {
       name: "Favorites",
-      items: ["Release days", "Conventions"],
+      items: [
+        { name: "Release days", checked: true },
+        { name: "Conventions", checked: true },
+      ],
     },
     {
       name: "Other",
-      items: ["Signings", "Reminders", "Print runs"],
+      items: [
+        { name: "Signings", checked: true },
+        { name: "Reminders", checked: true },
+        { name: "Print runs" },
+      ],
     },
   ],
 };
 
+// The sample's footer action is drawn, as stock draws it, and does nothing; once you pass your
+// own calendars or user, only the actions you give a handler are drawn.
+const inert = () => {};
+const sampleUserActions: NavUserActions = {
+  onUpgrade: inert,
+  onAccount: inert,
+  onBilling: inert,
+  onNotifications: inert,
+  onLogout: inert,
+};
+
+export interface AppSidebarProps extends React.ComponentProps<typeof Sidebar> {
+  /**
+   * The landmark's name.
+   * @default "Schedule"
+   */
+  label?: string;
+  /** The signed-in user. @default the sample editor */
+  user?: SidebarUser;
+  /**
+   * What the user menu's items do; only those given a handler are drawn.
+   * @default inert sample handlers while `user` is the sample, else none
+   */
+  userActions?: NavUserActions;
+  /** The groups of calendars, the first open. @default the sample studio's calendars */
+  calendars?: CalendarGroup[];
+  /** A calendar's row was clicked, with its group: flip its `checked` to show or hide it. */
+  onCalendarToggle?: (calendar: CalendarGroup, item: CalendarItem) => void;
+  /**
+   * What the footer's "New Calendar" does; it is drawn only with this handler.
+   * @default an inert sample handler while `calendars` is the sample, else none
+   */
+  onNewCalendar?: () => void;
+  /** The month's underlined day, the month shown first and the first pick. @default 12 October 2026 */
+  today?: Date;
+  /** The picked day; pass it to control the pick, else the month keeps its own. */
+  date?: Date;
+  /** A day was picked, or the picked day unpicked (`undefined`). */
+  onDateChange?: (date: Date | undefined) => void;
+}
+
 // The sidebar is the page's navigation landmark, named, so nothing on the page sits outside one
 // (the inset beside it is the `main`); on a phone it is the sheet, a dialog named "Sidebar".
-export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
+export function AppSidebar({
+  label = "Schedule",
+  user,
+  userActions,
+  calendars,
+  onCalendarToggle,
+  onNewCalendar,
+  today,
+  date,
+  onDateChange,
+  ...props
+}: AppSidebarProps) {
+  const groups = calendars ?? data.calendars;
+  const newCalendar = onNewCalendar ?? (calendars ? undefined : inert);
   return (
-    <Sidebar role="navigation" aria-label="Schedule" {...props}>
+    <Sidebar role="navigation" aria-label={label} {...props}>
       <SidebarHeader className="h-16">
-        <NavUser user={data.user} />
+        <NavUser
+          user={user ?? data.user}
+          {...(userActions ?? (user ? undefined : sampleUserActions))}
+        />
       </SidebarHeader>
       <SidebarSeparator className="mx-0" />
       <SidebarContent>
-        <DatePicker />
-        <SidebarSeparator className="mx-0" />
-        <Calendars calendars={data.calendars} />
+        <DatePicker today={today} date={date} onDateChange={onDateChange} />
+        {groups.length > 0 ? <SidebarSeparator className="mx-0" /> : null}
+        <Calendars calendars={groups} onToggle={onCalendarToggle} />
       </SidebarContent>
-      <SidebarFooter>
-        <SidebarMenu>
-          <SidebarMenuItem>
-            <SidebarMenuButton>
-              <PlusIcon />
-              <span>New Calendar</span>
-            </SidebarMenuButton>
-          </SidebarMenuItem>
-        </SidebarMenu>
-      </SidebarFooter>
+      {newCalendar ? (
+        <SidebarFooter>
+          <SidebarMenu>
+            <SidebarMenuItem>
+              <SidebarMenuButton onClick={newCalendar}>
+                <PlusIcon />
+                <span>New Calendar</span>
+              </SidebarMenuButton>
+            </SidebarMenuItem>
+          </SidebarMenu>
+        </SidebarFooter>
+      ) : null}
       <SidebarRail />
     </Sidebar>
   );
