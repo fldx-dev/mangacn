@@ -18,3 +18,51 @@ The page is a server component and the seven component files are client componen
 ## Preview
 
 <BlockPreview item="sidebar-16" />
+
+## Props
+
+`AppSidebar` takes the sidebar's own props and the data it draws. Every data prop defaults to the studio's sample, so the page renders as above until you pass your own in `app/(mangacn-examples)/examples/sidebar-16/page.tsx` or your own route. `label` names the navigation landmark (`Studio` by default), and `navMainLabel` and `projectsLabel` label their groups (`Studio`, `Series`). The series group and the secondary links are not drawn when their arrays are empty.
+
+```tsx
+<AppSidebar
+  brand={{ name: "Acme", logo: <BoxIcon />, plan: "Team", url: "/dashboard" }}
+  navMain={sections}
+  projects={projects}
+  projectActions={{ onView, onDelete }}
+  user={user}
+  userActions={{ onLogout }}
+/>
+```
+
+The sample's menus are drawn whole, as stock draws them, and their items do nothing. Once you pass your own `projects` or `user`, only the menu items given a handler are drawn:
+
+- `projectActions` gives each series' menu `onView`, `onShare` and `onDelete`, each called with the project, and the More row under the list `onMore`. A project gets no menu without one of the three.
+- `userActions` gives the account menu `onUpgrade`, `onAccount`, `onBilling`, `onNotifications` and `onLogout`. With none, the user is shown as a plain row without a menu.
+
+The page is a server component and cannot pass functions to the client sidebar, so pass the handlers from a client component of your own that renders it.
+
+`SiteHeader` takes `breadcrumbs`, outermost first: each step but the last links to its `url`, and the last is the current page. With none, no breadcrumb is drawn.
+
+<PropsTable item="sidebar-16" name="AppSidebarProps" />
+
+<PropsTable item="sidebar-16" name="SiteHeaderProps" />
+
+### Data
+
+<PropsTable item="sidebar-16" name="SidebarBrand" />
+
+<PropsTable item="sidebar-16" name="SidebarNavItem" />
+
+<PropsTable item="sidebar-16" name="SidebarProject" />
+
+<PropsTable item="sidebar-16" name="SidebarLink" />
+
+<PropsTable item="sidebar-16" name="SidebarUser" />
+
+<PropsTable item="sidebar-16" name="SiteHeaderCrumb" />
+
+### Menus
+
+<PropsTable item="sidebar-16" name="NavProjectsActions" />
+
+<PropsTable item="sidebar-16" name="NavUserActions" />

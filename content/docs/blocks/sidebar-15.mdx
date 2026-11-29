@@ -18,3 +18,49 @@ The page is a server component; every component file is a client component but `
 ## Preview
 
 <BlockPreview item="sidebar-15" />
+
+## Props
+
+Both sidebars take the sidebar's own props and the data they draw. Every data prop defaults to the studio's sample, so the page renders as above until you pass your own in `app/(mangacn-examples)/examples/sidebar-15/page.tsx` or your own route.
+
+`SidebarLeft` takes what [sidebar-10](/docs/blocks/sidebar-10)'s `AppSidebar` takes: `label` (`Notebook`), `teams` and `onAddTeam`, `navMain`, `favorites` with `favoritesLabel` and `favoriteActions`, `workspaces` with `workspacesLabel` and `workspaceActions`, and `navSecondary`. `SidebarRight` takes what [sidebar-12](/docs/blocks/sidebar-12)'s `AppSidebar` takes: `label` (`Schedule`), `user` and `userActions`, `calendars` with `onCalendarToggle` and `onNewCalendar`, and `today`, `date` and `onDateChange` for the month.
+
+```tsx
+<SidebarLeft teams={teams} favorites={favorites} workspaces={workspaces} />
+<SidebarInset>…</SidebarInset>
+<SidebarRight user={user} calendars={calendars} today={new Date()} />
+```
+
+A group whose array is empty is not drawn. The sample's menus, buttons and footer are drawn whole, as stock draws them, and do nothing; once you pass your own data, only the controls given a handler are drawn, and your user without account handlers is a plain row. The page is a server component and cannot pass functions to the client sidebar, so pass the handlers from a client component of your own that renders it. The team switcher remembers the chosen team by name, so give each team a name of its own; its menu has no ⌘1… shortcut labels, as the block binds no keys.
+
+<PropsTable item="sidebar-15" name="SidebarLeftProps" />
+
+<PropsTable item="sidebar-15" name="SidebarRightProps" />
+
+### Data
+
+<PropsTable item="sidebar-15" name="SidebarTeam" />
+
+<PropsTable item="sidebar-15" name="SidebarNavItem" />
+
+<PropsTable item="sidebar-15" name="NavFavorite" />
+
+<PropsTable item="sidebar-15" name="NavWorkspace" />
+
+<PropsTable item="sidebar-15" name="NavWorkspacePage" />
+
+<PropsTable item="sidebar-15" name="SidebarLink" />
+
+<PropsTable item="sidebar-15" name="CalendarGroup" />
+
+<PropsTable item="sidebar-15" name="CalendarItem" />
+
+<PropsTable item="sidebar-15" name="SidebarUser" />
+
+### Menus
+
+<PropsTable item="sidebar-15" name="NavFavoritesActions" />
+
+<PropsTable item="sidebar-15" name="NavWorkspacesActions" />
+
+<PropsTable item="sidebar-15" name="NavUserActions" />

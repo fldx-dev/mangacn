@@ -18,3 +18,38 @@ The page is a server component; `app-sidebar`, `calendars` and `nav-user` are cl
 ## Preview
 
 <BlockPreview item="sidebar-12" />
+
+## Props
+
+`AppSidebar` takes the sidebar's own props and the data it draws. Every data prop defaults to the studio's sample, so the page renders as above until you pass your own in `app/(mangacn-examples)/examples/sidebar-12/page.tsx` or your own route. `label` names the navigation landmark (`Schedule` by default).
+
+```tsx
+<AppSidebar
+  user={user}
+  userActions={{ onLogout }}
+  calendars={calendars}
+  onCalendarToggle={(group, calendar) => toggle(group.name, calendar.name)}
+  onNewCalendar={openNewCalendar}
+  today={new Date()}
+/>
+```
+
+Each calendar is ticked when `checked`; a click calls `onCalendarToggle` with its group and itself, so flip `checked` in your data. The first group is open from the start. With no groups, neither they nor the rule above them are drawn.
+
+The month underlines `today` (12 October 2026 in the sample, so the page looks the same every day), opens on its month and starts with it picked. Pass `date` to control the pick and `onDateChange` to hear of it; without `date`, the month keeps its own.
+
+The sample's footer and account menu are drawn whole, as stock draws them, and do nothing. Once you pass your own `calendars`, New Calendar is drawn only with `onNewCalendar`; once you pass your own `user`, only the account items given a handler in `userActions` are drawn, and with none the user is shown as a plain row without a menu. The page is a server component and cannot pass functions to the client sidebar, so pass the handlers from a client component of your own that renders it.
+
+<PropsTable item="sidebar-12" name="AppSidebarProps" />
+
+### Data
+
+<PropsTable item="sidebar-12" name="CalendarGroup" />
+
+<PropsTable item="sidebar-12" name="CalendarItem" />
+
+<PropsTable item="sidebar-12" name="SidebarUser" />
+
+### Account menu
+
+<PropsTable item="sidebar-12" name="NavUserActions" />

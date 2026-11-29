@@ -18,3 +18,26 @@ The page is a server component and `settings-dialog.tsx` is a client component, 
 ## Preview
 
 <BlockPreview item="sidebar-13" />
+
+## Props
+
+`SettingsDialog` takes its sections, the open one and its content. Every prop defaults to the reader's sample, so the page renders as above until you pass your own.
+
+```tsx
+<SettingsDialog
+  sections={sections}
+  activeSection={section}
+  onSectionChange={(next) => setSection(next.name)}
+  triggerLabel="Settings"
+>
+  <SectionForm section={section} />
+</SettingsDialog>
+```
+
+`activeSection` names the open section: it is marked in the sidebar and named in the breadcrumb. A click on a section calls `onSectionChange` with it; set `activeSection` from it to open it. `children` is the open section's content, in place of the blank panels. With no `sections`, the dialog draws no section sidebar. The page is a server component and cannot pass functions to the client dialog, so pass the handlers from a client component of your own that renders it.
+
+<PropsTable item="sidebar-13" name="SettingsDialogProps" />
+
+### Data
+
+<PropsTable item="sidebar-13" name="SettingsSection" />

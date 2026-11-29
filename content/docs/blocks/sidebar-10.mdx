@@ -18,3 +18,57 @@ The page is a server component and the seven component files are client componen
 ## Preview
 
 <BlockPreview item="sidebar-10" />
+
+## Props
+
+`AppSidebar` takes the sidebar's own props and the data it draws. Every data prop defaults to the notebook's sample, so the page renders as above until you pass your own in `app/(mangacn-examples)/examples/sidebar-10/page.tsx` or your own route. `label` names the navigation landmark (`Notebook` by default), and `favoritesLabel` and `workspacesLabel` label their groups. A group whose array is empty is not drawn.
+
+```tsx
+<AppSidebar
+  teams={teams}
+  navMain={links}
+  favorites={favorites}
+  favoriteActions={{ onRemove, onDelete }}
+  workspaces={workspaces}
+  workspaceActions={{ onAddPage }}
+  navSecondary={footerLinks}
+/>
+```
+
+The sample's menus and buttons are drawn whole, as stock draws them, and do nothing. Once you pass your own data, only the controls given a handler are drawn:
+
+- `favoriteActions` gives each favourite's menu `onRemove`, `onCopyLink`, `onOpenInNewTab` and `onDelete`, each called with the favourite, and the More row under the list `onMore`. A favourite gets no menu without one of the four.
+- `workspaceActions` gives each workspace's add button `onAddPage`, called with the workspace, and the More row `onMore`.
+- `onAddTeam` draws the team menu's Add team item. The menu has no ⌘1… shortcut labels, as the block binds no keys.
+
+The page is a server component and cannot pass functions to the client sidebar, so pass the handlers from a client component of your own that renders it. Give each team a name of its own: the switcher keys its menu by name and remembers the chosen team by it, so a changed `teams` keeps the chosen team while it is listed, else shows the first.
+
+<PropsTable item="sidebar-10" name="AppSidebarProps" />
+
+### Data
+
+<PropsTable item="sidebar-10" name="SidebarTeam" />
+
+<PropsTable item="sidebar-10" name="SidebarNavItem" />
+
+<PropsTable item="sidebar-10" name="NavFavorite" />
+
+<PropsTable item="sidebar-10" name="NavWorkspace" />
+
+<PropsTable item="sidebar-10" name="NavWorkspacePage" />
+
+<PropsTable item="sidebar-10" name="SidebarLink" />
+
+### Menus
+
+<PropsTable item="sidebar-10" name="NavFavoritesActions" />
+
+<PropsTable item="sidebar-10" name="NavWorkspacesActions" />
+
+### Page actions
+
+`NavActions`, in the page's header, takes the note's last edit, the star's handler and the popover's actions in groups. The star is drawn only with `onFavorite`, and the popover's button only with an action; the sample's do nothing.
+
+<PropsTable item="sidebar-10" name="NavActionsProps" />
+
+<PropsTable item="sidebar-10" name="NavAction" />

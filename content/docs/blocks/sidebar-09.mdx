@@ -18,3 +18,38 @@ The page is a server component and `app-sidebar.tsx` and `nav-user.tsx` are clie
 ## Preview
 
 <BlockPreview item="sidebar-09" />
+
+## Props
+
+`AppSidebar` takes the sidebar's own props and the data it draws. Every data prop defaults to the studio's sample, so the page renders as above until you pass your own in `app/(mangacn-examples)/examples/sidebar-09/page.tsx` or your own route. `label` names the rail's landmark (`Mailboxes` by default); the list's landmark is named after the open mailbox.
+
+```tsx
+<AppSidebar
+  brand={{ name: "Acme", logo: <MailIcon />, plan: "Team", url: "/" }}
+  navMain={mailboxes}
+  mails={letters}
+  onMailboxChange={(mailbox) => loadLetters(mailbox.url)}
+  user={user}
+  userActions={{ onLogout }}
+/>
+```
+
+The open mailbox starts as the one with `isActive`, else the first, and is remembered by its title, so a changed `navMain` keeps it while it is listed. Without `mails`, choosing a mailbox shuffles the sample's letters, as stock does; with them, the list shows exactly your `mails`, and `onMailboxChange` tells you which mailbox to load. Each letter is a `mailto:` link keyed by its email, so give each its own.
+
+The sample's account menu is drawn whole, as stock draws it, and its items do nothing. Once you pass your own `user`, only the items given a handler in `userActions` are drawn (`onUpgrade`, `onAccount`, `onBilling`, `onNotifications`, `onLogout`); with none, the user is shown as a plain row without a menu. The page is a server component and cannot pass functions to the client sidebar, so pass the handlers from a client component of your own that renders it.
+
+<PropsTable item="sidebar-09" name="AppSidebarProps" />
+
+### Data
+
+<PropsTable item="sidebar-09" name="SidebarBrand" />
+
+<PropsTable item="sidebar-09" name="SidebarMailbox" />
+
+<PropsTable item="sidebar-09" name="SidebarMail" />
+
+<PropsTable item="sidebar-09" name="SidebarUser" />
+
+### Account menu
+
+<PropsTable item="sidebar-09" name="NavUserActions" />

@@ -18,3 +18,21 @@ Neither file is a client component, as in stock's block: the page and `app-sideb
 ## Preview
 
 <BlockPreview item="sidebar-14" />
+
+## Props
+
+`AppSidebar` takes the sidebar's own props and the contents it lists, and stays a server component. Every prop defaults to the handbook, so the page renders as above until you pass your own in `app/(mangacn-examples)/examples/sidebar-14/page.tsx` or your own route. `label` names the navigation landmark (`Table of contents` by default) and `navMainLabel` labels the group (`Table of Contents`); with no sections the group is not drawn.
+
+```tsx
+<AppSidebar navMain={sections} navMainLabel="Guide" />
+```
+
+Mark the current page with `isActive` on it; a section without pages draws no submenu.
+
+<PropsTable item="sidebar-14" name="AppSidebarProps" />
+
+### Data
+
+<PropsTable item="sidebar-14" name="SidebarSection" />
+
+<PropsTable item="sidebar-14" name="SidebarPage" />
