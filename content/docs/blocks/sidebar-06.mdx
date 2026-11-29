@@ -18,3 +18,35 @@ The page is a server component and `app-sidebar.tsx` and `nav-main.tsx` are clie
 ## Preview
 
 <BlockPreview item="sidebar-06" />
+
+## Props
+
+`AppSidebar` takes the sidebar's own props and the data it draws. Every data prop defaults to the handbook's sample, so the page renders as above until you pass your own in `app/(mangacn-examples)/examples/sidebar-06/page.tsx` or your own route. `label` names the navigation landmark (`Handbook` by default).
+
+```tsx
+<AppSidebar
+  label="Docs"
+  brand={{ name: "Ink Docs", logo: <BookIcon />, version: "v3.1", url: "/docs" }}
+  navMain={sections}
+  optIn={{ title: "Join the list", submitLabel: "Join" }}
+  onSubscribe={(email) => subscribe(email)}
+/>
+```
+
+- The brand links to `brand.url` and shows `brand.version` as written. `navMain={[]}` draws no sections' group.
+- The sample draws its sign-up card without a handler, as stock does. With your own `navMain`, the card is drawn only with `onSubscribe`, which is called with the email when the form is submitted, in place of the browser's submission. `optIn` words the card: its `title` (which also names the form), `description`, `placeholder` and `submitLabel`, each falling back to the sample's.
+
+
+The page is a server component and cannot pass functions to the client sidebar, so pass `onSubscribe` from a client component of your own that renders `AppSidebar`.
+
+<PropsTable item="sidebar-06" name="AppSidebarProps" />
+
+### Data
+
+<PropsTable item="sidebar-06" name="SidebarBrand" />
+
+<PropsTable item="sidebar-06" name="SidebarNavItem" />
+
+<PropsTable item="sidebar-06" name="SidebarNavLink" />
+
+<PropsTable item="sidebar-06" name="SidebarOptIn" />

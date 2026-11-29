@@ -22,8 +22,46 @@ import { SidebarOptInForm } from "./sidebar-opt-in-form";
 // menus and the studio letter's sign-up at the foot. Where stock fills a square for the mark,
 // the book sits in an avatar's inked circle, so the avatar draws it.
 
+/** The handbook at the top: its name, mark and version, linking to its home. */
+export interface SidebarBrand {
+  name: string;
+  logo: React.ReactNode;
+  /** The line under the name, as written ("v1.0.0"). */
+  version: string;
+  url: string;
+}
+
+/** A page link in a section. */
+export interface SidebarNavLink {
+  title: string;
+  url: string;
+  /** Marked as the current page. */
+  isActive?: boolean;
+}
+
+/** A section of the navigation: a button that opens its pages as a menu. */
+export interface SidebarNavItem {
+  title: string;
+  url: string;
+  items?: SidebarNavLink[];
+}
+
+/** The sign-up card's text; each field left out keeps the sample's. */
+export interface SidebarOptIn {
+  title?: string;
+  description?: string;
+  placeholder?: string;
+  submitLabel?: string;
+}
+
 // This is sample data.
 const data = {
+  brand: {
+    name: "Studio Handbook",
+    logo: <BookOpenIcon className="size-4" />,
+    version: "v1.0.0",
+    url: "/dashboard",
+  },
   navMain: [
     {
       title: "Getting started",
@@ -163,36 +201,65 @@ const data = {
   ],
 };
 
+export interface AppSidebarProps extends React.ComponentProps<typeof Sidebar> {
+  /**
+   * The landmark's name.
+   * @default "Handbook"
+   */
+  label?: string;
+  /** The handbook at the top, a link to its home. @default the sample handbook, linking to "/dashboard" */
+  brand?: SidebarBrand;
+  /** The sections; with none, their group is not drawn. @default the sample handbook's */
+  navMain?: SidebarNavItem[];
+  /** The sign-up card's text at the foot. @default the sample studio letter's */
+  optIn?: SidebarOptIn;
+  /**
+   * Called with the email when the sign-up form is submitted. The card is drawn only with this
+   * handler, or while `navMain` is the sample.
+   */
+  onSubscribe?: (email: string) => void;
+}
+
 // The sidebar is the page's navigation landmark, named, so nothing on the page sits outside one
 // (the inset beside it is the `main`); on a phone it is the sheet, a dialog named "Sidebar".
-export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
+// The sample draws its sign-up card without a handler, as stock does; your own `navMain` draws
+// it only with `onSubscribe`.
+export function AppSidebar({
+  label = "Handbook",
+  brand = data.brand,
+  navMain,
+  optIn,
+  onSubscribe,
+  ...props
+}: AppSidebarProps) {
+  const sections: SidebarNavItem[] = navMain ?? data.navMain;
   return (
-    <Sidebar role="navigation" aria-label="Handbook" {...props}>
+    <Sidebar role="navigation" aria-label={label} {...props}>
       <SidebarHeader>
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton size="lg" render={<Link href="/dashboard" />}>
+            <SidebarMenuButton size="lg" render={<Link href={brand.url} />}>
               <Avatar>
-                <AvatarFallback>
-                  <BookOpenIcon className="size-4" />
-                </AvatarFallback>
+                <AvatarFallback>{brand.logo}</AvatarFallback>
               </Avatar>
               <div className="flex flex-col gap-0.5 leading-none">
-                <span className="font-medium">Studio Handbook</span>
-                <span className="">v1.0.0</span>
+                <span className="font-medium">{brand.name}</span>
+                <span className="">{brand.version}</span>
               </div>
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
       </SidebarHeader>
       <SidebarContent>
-        <NavMain items={data.navMain} />
+        <NavMain items={sections} />
       </SidebarContent>
-      <SidebarFooter>
-        <div className="p-1">
-          <SidebarOptInForm />
-        </div>
-      </SidebarFooter>
+      {onSubscribe || !navMain ? (
+        <SidebarFooter>
+          <div className="p-1">
+            <SidebarOptInForm {...optIn} onSubscribe={onSubscribe} />
+          </div>
+        </SidebarFooter>
+      ) : null}
       <SidebarRail />
     </Sidebar>
   );

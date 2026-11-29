@@ -416,7 +416,10 @@ export const EXPECTED_CONTENT: Record<
     },
     {
       file: "components/app-sidebar.tsx",
-      includes: ["export function AppSidebar(", "defaultOpen={index === 1}"],
+      includes: [
+        "export function AppSidebar(",
+        "defaultOpen={item.items?.some((page) => page.isActive)}",
+      ],
     },
     { file: "components/search-form.tsx", includes: ["export function SearchForm("] },
   ],
