@@ -98,6 +98,35 @@ function Shell({
   );
 }
 
+// A client router's link: calls the onClick it is given, then prevents the default to navigate
+// itself (next/link's order).
+function RouterLink({ href, onClick, ...props }: React.ComponentProps<"a">) {
+  return (
+    <a
+      href={href}
+      onClick={(event) => {
+        onClick?.(event);
+        event.preventDefault();
+      }}
+      {...props}
+    />
+  );
+}
+
+function Menu({ children }: { children: React.ReactNode }) {
+  return (
+    <SidebarProvider>
+      <Sidebar>
+        <SidebarContent>
+          <SidebarMenu>{children}</SidebarMenu>
+        </SidebarContent>
+      </Sidebar>
+      <SidebarTrigger />
+      <State />
+    </SidebarProvider>
+  );
+}
+
 const state = () => screen.getByTestId("state").textContent;
 const triggerButton = () =>
   document.querySelector<HTMLElement>('[data-slot="sidebar-trigger"]') as HTMLElement;
@@ -180,6 +209,114 @@ describe("Sidebar", () => {
     fireEvent.keyDown(window, { key: "b", ctrlKey: true });
     await act(async () => {});
     expect(state()).toBe("expanded true false phone");
+  });
+
+  describe("closes the phone sheet when a menu link navigates", () => {
+    async function openSheet(ui: React.ReactElement, width = 375) {
+      stubViewport(width);
+      render(ui);
+      await act(async () => {});
+      fireEvent.click(triggerButton());
+      await act(async () => {});
+    }
+
+    const isOpen = () => state()?.split(" ")[2] === "true";
+
+    it.each([
+      [
+        "a menu link",
+        "Home",
+        <SidebarMenuButton key="home" render={<a href="#home" />}>
+          Home
+        </SidebarMenuButton>,
+      ],
+      [
+        "a router link",
+        "Router",
+        <SidebarMenuButton key="router" render={<RouterLink href="#router" />}>
+          Router
+        </SidebarMenuButton>,
+      ],
+      [
+        "a menu link with a tooltip",
+        "Tip",
+        <SidebarMenuButton key="tip" tooltip="Tip" render={<a href="#tip" />}>
+          Tip
+        </SidebarMenuButton>,
+      ],
+      [
+        "a sub-menu link",
+        "Chapter 12",
+        <SidebarMenuSub key="sub">
+          <SidebarMenuSubItem>
+            <SidebarMenuSubButton href="#c12">Chapter 12</SidebarMenuSubButton>
+          </SidebarMenuSubItem>
+        </SidebarMenuSub>,
+      ],
+    ])("closes on %s", async (_, name, link) => {
+      await openSheet(<Menu>{link}</Menu>);
+      expect(isOpen()).toBe(true);
+      fireEvent.click(screen.getByRole("link", { name }));
+      await act(async () => {});
+      expect(isOpen()).toBe(false);
+    });
+
+    it("stays open on a modifier-click, a new tab, a prevented click and a plain button", async () => {
+      await openSheet(
+        <Menu>
+          <SidebarMenuButton render={<a href="#home" />}>Home</SidebarMenuButton>
+          <SidebarMenuButton render={<a href="#tab" target="_blank" rel="noreferrer" />}>
+            Tab
+          </SidebarMenuButton>
+          <SidebarMenuButton
+            render={<RouterLink href="#kept" />}
+            onClick={(event) => event.preventDefault()}
+          >
+            Kept
+          </SidebarMenuButton>
+          <SidebarMenuButton>Filter</SidebarMenuButton>
+        </Menu>,
+      );
+      const home = screen.getByRole("link", { name: "Home" });
+      fireEvent.click(home, { ctrlKey: true });
+      fireEvent.click(home, { metaKey: true });
+      fireEvent.click(home, { shiftKey: true });
+      fireEvent.click(screen.getByRole("link", { name: "Tab" }));
+      fireEvent.click(screen.getByRole("link", { name: "Kept" }));
+      fireEvent.click(screen.getByRole("button", { name: "Filter" }));
+      await act(async () => {});
+      expect(isOpen()).toBe(true);
+    });
+
+    it("stays open when the link's onClick calls preventBaseUIHandler", async () => {
+      await openSheet(
+        <Menu>
+          <SidebarMenuButton
+            render={<RouterLink href="#keep" />}
+            // mergeProps adds the method at run time; the prop's type is React's plain event.
+            onClick={(event) =>
+              (event as typeof event & { preventBaseUIHandler: () => void }).preventBaseUIHandler()
+            }
+          >
+            Keep
+          </SidebarMenuButton>
+        </Menu>,
+      );
+      fireEvent.click(screen.getByRole("link", { name: "Keep" }));
+      await act(async () => {});
+      expect(isOpen()).toBe(true);
+    });
+
+    it("leaves the desktop sidebar alone", () => {
+      render(
+        <Menu>
+          <SidebarMenuButton render={<a href="#home" />}>Home</SidebarMenuButton>
+        </Menu>,
+      );
+      fireEvent.click(screen.getByRole("link", { name: "Home" }));
+      expect(state()).toBe("expanded true false desk");
+      expect(sidebarRoot()?.dataset.state).toBe("expanded");
+    });
   });
 
   it("swaps the rail for the sheet when the viewport crosses the breakpoint", async () => {

@@ -539,6 +539,35 @@ function MenuButtonFrame({ active, outline }: { active: boolean; outline?: boole
   );
 }
 
+/**
+ * Closes the phone sheet when a menu link inside it navigates, so a client-side route change
+ * (a sidebar in a persistent layout) does not leave the sheet over the new page. Runs after the
+ * user's onClick and before a router link's own (which prevents the default to navigate), so a
+ * prevented click, a modifier-click, a new-tab or download link and a plain button keep it open.
+ */
+function useCloseMobileOnNavigate() {
+  const { isMobile, setOpenMobile } = useSidebar();
+  return (event: React.MouseEvent<HTMLElement>) => {
+    const link = event.currentTarget;
+    if (
+      !isMobile ||
+      event.defaultPrevented ||
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey ||
+      !(link instanceof HTMLAnchorElement) ||
+      !link.hasAttribute("href") ||
+      link.hasAttribute("download") ||
+      (link.target !== "" && link.target !== "_self")
+    ) {
+      return;
+    }
+    setOpenMobile(false);
+  };
+}
+
 function SidebarMenuButton({
   render,
   isActive = false,
@@ -554,11 +583,13 @@ function SidebarMenuButton({
     tooltip?: string | React.ComponentProps<typeof TooltipContent>;
   } & VariantProps<typeof sidebarMenuButtonVariants>) {
   const { isMobile, state } = useSidebar();
+  const closeMobileOnNavigate = useCloseMobileOnNavigate();
   const comp = useRender({
     defaultTagName: "button",
     props: mergeProps<"button">(
       {
         className: cn(sidebarMenuButtonVariants({ variant, size }), className),
+        onClick: closeMobileOnNavigate,
         children: (
           <>
             <MenuButtonFrame active={isActive} outline={variant === "outline"} />
@@ -727,10 +758,12 @@ function SidebarMenuSubButton({
     size?: "sm" | "md";
     isActive?: boolean;
   }) {
+  const closeMobileOnNavigate = useCloseMobileOnNavigate();
   return useRender({
     defaultTagName: "a",
     props: mergeProps<"a">(
       {
+        onClick: closeMobileOnNavigate,
         className: cn(
           "relative isolate flex h-7 min-w-0 -translate-x-px items-center gap-2 overflow-hidden rounded-md px-2 text-sidebar-foreground ring-sidebar-ring outline-hidden group-data-[collapsible=icon]:hidden hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 active:bg-sidebar-accent active:text-sidebar-accent-foreground disabled:pointer-events-none disabled:opacity-100 disabled:halftone-light disabled:text-muted-foreground aria-disabled:pointer-events-none aria-disabled:opacity-100 aria-disabled:halftone-light aria-disabled:text-muted-foreground data-[size=md]:text-sm data-[size=sm]:text-xs data-active:bg-sidebar-primary data-active:text-sidebar-primary-foreground has-[>[data-inked=true]]:bg-transparent! [&>span:last-child:not([data-slot=ink-frame])]:truncate [&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:text-sidebar-accent-foreground data-active:[&>svg]:text-sidebar-primary-foreground",
           className,
