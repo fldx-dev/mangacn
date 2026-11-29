@@ -21,7 +21,7 @@ import {
   SidebarRail,
 } from "@/components/ui/sidebar";
 import { NavMain } from "./nav-main";
-import { NavProjects } from "./nav-projects";
+import { NavProjects, type NavProjectsActions } from "./nav-projects";
 import { NavUser, type NavUserActions } from "./nav-user";
 import { TeamSwitcher } from "./team-switcher";
 
@@ -191,6 +191,23 @@ const data = {
   ],
 };
 
+// The sample's menus are drawn whole, as stock draws them, so their items do nothing; once you
+// pass your own projects or user, only the items you give a handler are drawn.
+const inert = () => {};
+const sampleProjectActions: NavProjectsActions = {
+  onView: inert,
+  onShare: inert,
+  onDelete: inert,
+  onMore: inert,
+};
+const sampleUserActions: NavUserActions = {
+  onUpgrade: inert,
+  onAccount: inert,
+  onBilling: inert,
+  onNotifications: inert,
+  onLogout: inert,
+};
+
 export interface AppSidebarProps extends React.ComponentProps<typeof Sidebar> {
   /**
    * The landmark's name.
@@ -205,7 +222,20 @@ export interface AppSidebarProps extends React.ComponentProps<typeof Sidebar> {
   projects?: SidebarProject[];
   /** The signed-in user. @default the sample editor */
   user?: SidebarUser;
-  /** What the user menu's items do. Without them the items do nothing. */
+  /**
+   * The main navigation group's label.
+   * @default "Studio"
+   */
+  navMainLabel?: string;
+  /**
+   * What the projects' menu items and the More row do; only those given a handler are drawn.
+   * @default inert sample handlers while `projects` is the sample, else none
+   */
+  projectActions?: NavProjectsActions;
+  /**
+   * What the user menu's items do; only those given a handler are drawn.
+   * @default inert sample handlers while `user` is the sample, else none
+   */
   userActions?: NavUserActions;
 }
 
@@ -215,8 +245,10 @@ export function AppSidebar({
   label = "Studio",
   teams = data.teams,
   navMain = data.navMain,
-  projects = data.projects,
-  user = data.user,
+  projects,
+  user,
+  navMainLabel,
+  projectActions,
   userActions,
   ...props
 }: AppSidebarProps) {
@@ -226,11 +258,17 @@ export function AppSidebar({
         <TeamSwitcher teams={teams} />
       </SidebarHeader>
       <SidebarContent>
-        <NavMain items={navMain} />
-        <NavProjects projects={projects} />
+        <NavMain items={navMain} label={navMainLabel} />
+        <NavProjects
+          projects={projects ?? data.projects}
+          {...(projectActions ?? (projects ? undefined : sampleProjectActions))}
+        />
       </SidebarContent>
       <SidebarFooter>
-        <NavUser user={user} {...userActions} />
+        <NavUser
+          user={user ?? data.user}
+          {...(userActions ?? (user ? undefined : sampleUserActions))}
+        />
       </SidebarFooter>
       <SidebarRail />
     </Sidebar>

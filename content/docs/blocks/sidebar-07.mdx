@@ -33,7 +33,16 @@ The page is a server component and the five sidebar files are client components,
 />
 ```
 
-The account menu's items (Upgrade to Pro, Account, Billing, Notifications, Log out) do nothing until `userActions` gives them handlers, such as `userActions={{ onLogout }}`; `NavUser` takes the same handlers as props. The page is a server component and cannot pass functions to the client sidebar, so pass `userActions` from a client component of your own that renders `AppSidebar`.
+`navMainLabel` labels the main navigation's group (`Studio` by default). The Projects group is not drawn when `projects` is empty.
+
+The sample's menus are drawn whole, as stock draws them, and their items do nothing. Once you pass your own `projects` or `user`, only the menu items given a handler are drawn:
+
+- `projectActions` gives each project's menu `onView`, `onShare` and `onDelete`, each called with the project, and the More row under the list `onMore`. A project gets no menu without one of the three, and the More row is not drawn without `onMore`.
+- `userActions` gives the account menu `onUpgrade`, `onAccount`, `onBilling`, `onNotifications` and `onLogout`, such as `userActions={{ onLogout }}`. With none, the user is shown without a menu. `NavUser` takes the same handlers as props.
+
+The page is a server component and cannot pass functions to the client sidebar, so pass `projectActions` and `userActions` from a client component of your own that renders `AppSidebar`.
+
+Collapsed to icons, the team switcher shows the current team's name as a tooltip. Give each team a name of its own: the switcher keys its menu by name and remembers the chosen team by it.
 
 <PropsTable item="sidebar-07" name="AppSidebarProps" />
 
@@ -46,6 +55,10 @@ The account menu's items (Upgrade to Pro, Account, Billing, Notifications, Log o
 <PropsTable item="sidebar-07" name="SidebarProject" />
 
 <PropsTable item="sidebar-07" name="SidebarUser" />
+
+### Project menu
+
+<PropsTable item="sidebar-07" name="NavProjectsActions" />
 
 ### Account menu
 

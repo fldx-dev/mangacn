@@ -22,7 +22,8 @@ import {
 
 // Based on shadcn/ui sidebar-07 (MIT, https://ui.shadcn.com), base-nova style, fetched 2026-11-12.
 // The studio switcher. Where stock fills a square and boxes each logo, a team's logo sits in an
-// avatar's inked circle, so the avatar draws it.
+// avatar's inked circle, so the avatar draws it. Collapsed to icons, the team's name is the
+// button's tooltip. Teams are keyed and remembered by name, so each needs a name of its own.
 
 export function TeamSwitcher({
   teams,
@@ -45,7 +46,7 @@ export function TeamSwitcher({
     <SidebarMenu>
       <SidebarMenuItem>
         <DropdownMenu>
-          <DropdownMenuTrigger render={<SidebarMenuButton size="lg" />}>
+          <DropdownMenuTrigger render={<SidebarMenuButton size="lg" tooltip={activeTeam.name} />}>
             <Avatar>
               <AvatarFallback>{activeTeam.logo}</AvatarFallback>
             </Avatar>

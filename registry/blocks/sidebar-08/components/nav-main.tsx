@@ -22,7 +22,10 @@ import { Link } from "@/lib/link";
 
 export function NavMain({
   items,
+  label = "Studio",
 }: {
+  /** The group's label. */
+  label?: string;
   items: {
     title: string;
     url: string;
@@ -36,7 +39,7 @@ export function NavMain({
 }) {
   return (
     <SidebarGroup>
-      <SidebarGroupLabel>Studio</SidebarGroupLabel>
+      <SidebarGroupLabel>{label}</SidebarGroupLabel>
       <SidebarMenu>
         {items.map((item) => (
           <Collapsible key={item.title} defaultOpen={item.isActive} render={<SidebarMenuItem />}>

@@ -4960,6 +4960,15 @@
         "name": "AppSidebarProps",
         "entries": [
           {
+            "name": "side",
+            "description": "",
+            "type": "\"left\" | \"right\" | undefined",
+            "simplifiedType": "\"left\" | \"right\"",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          },
+          {
             "name": "label",
             "description": "The landmark's name.",
             "type": "string | undefined",
@@ -5030,20 +5039,44 @@
             "deprecated": false
           },
           {
-            "name": "userActions",
-            "description": "What the user menu's items do. Without them the items do nothing.",
-            "type": "NavUserActions | undefined",
-            "simplifiedType": "NavUserActions",
-            "tags": [],
+            "name": "navMainLabel",
+            "description": "The main navigation group's label.",
+            "type": "string | undefined",
+            "simplifiedType": "string",
+            "tags": [
+              {
+                "name": "default",
+                "text": "\"Studio\""
+              }
+            ],
             "required": false,
             "deprecated": false
           },
           {
-            "name": "side",
-            "description": "",
-            "type": "\"left\" | \"right\" | undefined",
-            "simplifiedType": "\"left\" | \"right\"",
-            "tags": [],
+            "name": "projectActions",
+            "description": "What the projects' menu items and the More row do; only those given a handler are drawn.",
+            "type": "NavProjectsActions | undefined",
+            "simplifiedType": "NavProjectsActions",
+            "tags": [
+              {
+                "name": "default",
+                "text": "inert sample handlers while `projects` is the sample, else none"
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "userActions",
+            "description": "What the user menu's items do; only those given a handler are drawn.",
+            "type": "NavUserActions | undefined",
+            "simplifiedType": "NavUserActions",
+            "tags": [
+              {
+                "name": "default",
+                "text": "inert sample handlers while `user` is the sample, else none"
+              }
+            ],
             "required": false,
             "deprecated": false
           },
@@ -5068,11 +5101,56 @@
         ]
       }
     ],
+    "NavProjectsActions": [
+      {
+        "id": "nav-projects.tsx-NavProjectsActions",
+        "name": "NavProjectsActions",
+        "description": "What a project's menu and the More row do; an item without its handler is not drawn.",
+        "entries": [
+          {
+            "name": "onView",
+            "description": "\"View Project\", with the project it was opened from.",
+            "type": "((project: NavProject) => void) | undefined",
+            "simplifiedType": "(project: NavProject) => void",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "onShare",
+            "description": "\"Share Project\", with the project it was opened from.",
+            "type": "((project: NavProject) => void) | undefined",
+            "simplifiedType": "(project: NavProject) => void",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "onDelete",
+            "description": "\"Delete Project\", with the project it was opened from.",
+            "type": "((project: NavProject) => void) | undefined",
+            "simplifiedType": "(project: NavProject) => void",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "onMore",
+            "description": "The \"More\" row under the list.",
+            "type": "(() => void) | undefined",
+            "simplifiedType": "() => void",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          }
+        ]
+      }
+    ],
     "NavUserActions": [
       {
         "id": "nav-user.tsx-NavUserActions",
         "name": "NavUserActions",
-        "description": "What the account menu's items do; an item without its handler does nothing.",
+        "description": "What the account menu's items do; an item without its handler is not drawn.",
         "entries": [
           {
             "name": "onUpgrade",
@@ -5292,6 +5370,33 @@
         "name": "AppSidebarProps",
         "entries": [
           {
+            "name": "side",
+            "description": "",
+            "type": "\"left\" | \"right\" | undefined",
+            "simplifiedType": "\"left\" | \"right\"",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "variant",
+            "description": "",
+            "type": "\"floating\" | \"inset\" | \"sidebar\" | undefined",
+            "simplifiedType": "\"floating\" | \"inset\" | \"sidebar\"",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "collapsible",
+            "description": "",
+            "type": "\"icon\" | \"none\" | \"offcanvas\" | undefined",
+            "simplifiedType": "\"icon\" | \"none\" | \"offcanvas\"",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          },
+          {
             "name": "label",
             "description": "The landmark's name.",
             "type": "string | undefined",
@@ -5376,37 +5481,88 @@
             "deprecated": false
           },
           {
+            "name": "navMainLabel",
+            "description": "The main navigation group's label.",
+            "type": "string | undefined",
+            "simplifiedType": "string",
+            "tags": [
+              {
+                "name": "default",
+                "text": "\"Studio\""
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "projectActions",
+            "description": "What the projects' menu items and the More row do; only those given a handler are drawn.",
+            "type": "NavProjectsActions | undefined",
+            "simplifiedType": "NavProjectsActions",
+            "tags": [
+              {
+                "name": "default",
+                "text": "inert sample handlers while `projects` is the sample, else none"
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
             "name": "userActions",
-            "description": "What the user menu's items do. Without them the items do nothing.",
+            "description": "What the user menu's items do; only those given a handler are drawn.",
             "type": "NavUserActions | undefined",
             "simplifiedType": "NavUserActions",
+            "tags": [
+              {
+                "name": "default",
+                "text": "inert sample handlers while `user` is the sample, else none"
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          }
+        ]
+      }
+    ],
+    "NavProjectsActions": [
+      {
+        "id": "nav-projects.tsx-NavProjectsActions",
+        "name": "NavProjectsActions",
+        "description": "What a project's menu and the More row do; an item without its handler is not drawn.",
+        "entries": [
+          {
+            "name": "onView",
+            "description": "\"View Project\", with the project it was opened from.",
+            "type": "((project: NavProject) => void) | undefined",
+            "simplifiedType": "(project: NavProject) => void",
             "tags": [],
             "required": false,
             "deprecated": false
           },
           {
-            "name": "side",
-            "description": "",
-            "type": "\"left\" | \"right\" | undefined",
-            "simplifiedType": "\"left\" | \"right\"",
+            "name": "onShare",
+            "description": "\"Share Project\", with the project it was opened from.",
+            "type": "((project: NavProject) => void) | undefined",
+            "simplifiedType": "(project: NavProject) => void",
             "tags": [],
             "required": false,
             "deprecated": false
           },
           {
-            "name": "variant",
-            "description": "",
-            "type": "\"floating\" | \"inset\" | \"sidebar\" | undefined",
-            "simplifiedType": "\"floating\" | \"inset\" | \"sidebar\"",
+            "name": "onDelete",
+            "description": "\"Delete Project\", with the project it was opened from.",
+            "type": "((project: NavProject) => void) | undefined",
+            "simplifiedType": "(project: NavProject) => void",
             "tags": [],
             "required": false,
             "deprecated": false
           },
           {
-            "name": "collapsible",
-            "description": "",
-            "type": "\"icon\" | \"none\" | \"offcanvas\" | undefined",
-            "simplifiedType": "\"icon\" | \"none\" | \"offcanvas\"",
+            "name": "onMore",
+            "description": "The \"More\" row under the list.",
+            "type": "(() => void) | undefined",
+            "simplifiedType": "() => void",
             "tags": [],
             "required": false,
             "deprecated": false
@@ -5418,7 +5574,7 @@
       {
         "id": "nav-user.tsx-NavUserActions",
         "name": "NavUserActions",
-        "description": "What the account menu's items do; an item without its handler does nothing.",
+        "description": "What the account menu's items do; an item without its handler is not drawn.",
         "entries": [
           {
             "name": "onUpgrade",
