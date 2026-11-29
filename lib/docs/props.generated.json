@@ -8439,10 +8439,15 @@
           },
           {
             "name": "onCalendarToggle",
-            "description": "A calendar's row was clicked, with its group: flip its `checked` to show or hide it.",
+            "description": "A calendar's row was clicked, with its group: flip its `checked` to show or hide it. Without\nit your calendars are plain rows, not buttons.",
             "type": "((calendar: CalendarGroup, item: CalendarItem) => void) | undefined",
             "simplifiedType": "(calendar: CalendarGroup, item: CalendarItem) => void",
-            "tags": [],
+            "tags": [
+              {
+                "name": "default",
+                "text": "an inert sample handler while `calendars` is the sample, else none"
+              }
+            ],
             "required": false,
             "deprecated": false
           },
@@ -9611,10 +9616,15 @@
           },
           {
             "name": "onCalendarToggle",
-            "description": "A calendar's row was clicked, with its group: flip its `checked` to show or hide it.",
+            "description": "A calendar's row was clicked, with its group: flip its `checked` to show or hide it. Without\nit your calendars are plain rows, not buttons.",
             "type": "((calendar: CalendarGroup, item: CalendarItem) => void) | undefined",
             "simplifiedType": "(calendar: CalendarGroup, item: CalendarItem) => void",
-            "tags": [],
+            "tags": [
+              {
+                "name": "default",
+                "text": "an inert sample handler while `calendars` is the sample, else none"
+              }
+            ],
             "required": false,
             "deprecated": false
           },

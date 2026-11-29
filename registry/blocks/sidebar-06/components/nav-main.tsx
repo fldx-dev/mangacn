@@ -23,6 +23,11 @@ import { Link } from "@/lib/link";
 export function NavMain({
   items,
 }: {
+  /**
+   * The group's label. Not drawn here (these links have no group label); it is accepted so the
+   * AppSidebar of every sidebar block that installs this file compiles against it.
+   */
+  label?: string;
   items: {
     title: string;
     url: string;

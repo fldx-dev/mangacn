@@ -31,7 +31,10 @@ export interface CalendarGroup {
 
 export interface CalendarsProps {
   calendars: CalendarGroup[];
-  /** A calendar's row was clicked, with its group: show or hide it by flipping `checked`. */
+  /**
+   * A calendar's row was clicked, with its group: show or hide it by flipping `checked`. Without
+   * it the rows are plain, not buttons.
+   */
   onToggle?: (calendar: CalendarGroup, item: CalendarItem) => void;
 }
 
@@ -54,10 +57,18 @@ export function Calendars({ calendars, onToggle }: CalendarsProps) {
                   <SidebarMenu>
                     {calendar.items.map((item) => (
                       <SidebarMenuItem key={item.name}>
-                        <SidebarMenuButton onClick={() => onToggle?.(calendar, item)}>
-                          {item.checked ? <SquareCheckIcon /> : <SquareIcon />}
-                          {item.name}
-                        </SidebarMenuButton>
+                        {onToggle ? (
+                          <SidebarMenuButton onClick={() => onToggle(calendar, item)}>
+                            {item.checked ? <SquareCheckIcon /> : <SquareIcon />}
+                            {item.name}
+                          </SidebarMenuButton>
+                        ) : (
+                          // Not a button: the menu button's layout without its hover and press.
+                          <div className="flex h-8 w-full items-center gap-2 overflow-hidden rounded-md p-2 text-left text-sm [&_svg]:size-4 [&_svg]:shrink-0">
+                            {item.checked ? <SquareCheckIcon /> : <SquareIcon />}
+                            {item.name}
+                          </div>
+                        )}
                       </SidebarMenuItem>
                     ))}
                   </SidebarMenu>

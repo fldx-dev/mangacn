@@ -294,6 +294,12 @@ describe("sidebar-15 data", () => {
     expect(groupLabels()).toEqual([]);
   });
 
+  it("draws your calendars on the right as plain rows without onCalendarToggle", () => {
+    render(rightShell({ calendars }));
+    expect(screen.getByText("Deadlines")).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Deadlines" })).toBeNull();
+  });
+
   it("follows a changed date on the right and reports the picked day", () => {
     const onDateChange = vi.fn();
     const today = new Date(2027, 2, 3);

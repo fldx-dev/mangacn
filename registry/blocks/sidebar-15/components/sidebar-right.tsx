@@ -91,7 +91,11 @@ export interface SidebarRightProps extends React.ComponentProps<typeof Sidebar> 
   userActions?: NavUserActions;
   /** The groups of calendars, the first open. @default the sample studio's calendars */
   calendars?: CalendarGroup[];
-  /** A calendar's row was clicked, with its group: flip its `checked` to show or hide it. */
+  /**
+   * A calendar's row was clicked, with its group: flip its `checked` to show or hide it. Without
+   * it your calendars are plain rows, not buttons.
+   * @default an inert sample handler while `calendars` is the sample, else none
+   */
   onCalendarToggle?: (calendar: CalendarGroup, item: CalendarItem) => void;
   /**
    * What the footer's "New Calendar" does; it is drawn only with this handler.
@@ -142,7 +146,10 @@ export function SidebarRight({
       <SidebarContent>
         <DatePicker today={today} date={date} onDateChange={onDateChange} />
         {groups.length > 0 ? <SidebarSeparator className="mx-0" /> : null}
-        <Calendars calendars={groups} onToggle={onCalendarToggle} />
+        <Calendars
+          calendars={groups}
+          onToggle={onCalendarToggle ?? (calendars ? undefined : inert)}
+        />
       </SidebarContent>
       {newCalendar ? (
         <SidebarFooter>

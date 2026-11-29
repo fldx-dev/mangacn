@@ -128,7 +128,7 @@ describe("sidebar-12 data", () => {
     </SidebarProvider>
   );
   const ticked = (name: string) =>
-    screen.getByRole("button", { name }).querySelector("svg")?.getAttribute("class");
+    screen.getByText(name).closest("li")?.querySelector("svg")?.getAttribute("class");
 
   it("draws the label, user and calendars it is given, ticking the checked ones", () => {
     render(shell({ label: "Agenda", user, calendars }));
@@ -138,6 +138,20 @@ describe("sidebar-12 data", () => {
     expect(ticked("Deadlines")).toContain("lucide-square-check");
     expect(ticked("Meetings")).not.toContain("lucide-square-check");
     expect(screen.queryByRole("button", { name: "Studio" })).toBeNull();
+  });
+
+  it("draws your calendars as plain rows without onCalendarToggle, buttons with it; the sample's as buttons", async () => {
+    render(shell({ calendars }));
+    expect(screen.queryByRole("button", { name: "Deadlines" })).toBeNull();
+    expect(screen.getByText("Deadlines").closest("li > div")?.className).not.toMatch(/hover:/);
+    cleanup();
+    await expectNoA11yViolations(shell({ calendars }));
+    cleanup();
+    render(shell({ calendars, onCalendarToggle: vi.fn() }));
+    expect(screen.getByRole("button", { name: "Deadlines" })).toBeTruthy();
+    cleanup();
+    render(<Page />);
+    expect(screen.getByRole("button", { name: "Serial deadlines" })).toBeTruthy();
   });
 
   it("draws New Calendar and the whole account menu for the sample, not for yours without handlers", async () => {
