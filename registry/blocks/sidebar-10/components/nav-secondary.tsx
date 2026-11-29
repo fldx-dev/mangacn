@@ -25,6 +25,9 @@ export function NavSecondary({
     badge?: React.ReactNode;
   }[];
 } & React.ComponentPropsWithoutRef<typeof SidebarGroup>) {
+  if (items.length === 0) {
+    return null;
+  }
   return (
     <SidebarGroup {...props}>
       <SidebarGroupContent>
