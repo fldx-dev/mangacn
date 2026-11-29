@@ -490,8 +490,8 @@ export const EXPECTED_CONTENT: Record<
       file: "components/app-sidebar.tsx",
       includes: [
         "export function AppSidebar(",
-        'import { NavUser } from "./nav-user"',
-        'aria-label="Mailboxes"',
+        'import { NavUser, type NavUserActions } from "./nav-user"',
+        'label = "Mailboxes"',
       ],
     },
     { file: "components/nav-user.tsx", includes: ["export function NavUser("] },
@@ -507,7 +507,10 @@ export const EXPECTED_CONTENT: Record<
     },
     {
       file: "components/app-sidebar.tsx",
-      includes: ["export function AppSidebar(", 'import { NavWorkspaces } from "./nav-workspaces"'],
+      includes: [
+        "export function AppSidebar(",
+        'import { type NavWorkspace, NavWorkspaces, type NavWorkspacesActions } from "./nav-workspaces"',
+      ],
     },
     { file: "components/nav-actions.tsx", includes: ["export function NavActions("] },
     { file: "components/nav-favorites.tsx", includes: ["export function NavFavorites("] },
@@ -627,7 +630,7 @@ export const EXPECTED_CONTENT: Record<
       file: "components/sidebar-left.tsx",
       includes: [
         "export function SidebarLeft(",
-        'import { NavWorkspaces } from "./nav-workspaces"',
+        'import { type NavWorkspace, NavWorkspaces, type NavWorkspacesActions } from "./nav-workspaces"',
       ],
     },
     {

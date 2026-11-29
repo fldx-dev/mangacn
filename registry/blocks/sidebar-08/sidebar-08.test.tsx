@@ -8,6 +8,7 @@ import { installedPageSource } from "@/lib/registry/page-source";
 import { expectNoA11yViolations, expectVariantsAccessible } from "@/lib/test/axe";
 import { SidebarProvider } from "@/registry/ui/sidebar/sidebar";
 import { AppSidebar } from "./components/app-sidebar";
+import { NavProjects } from "./components/nav-projects";
 import { NavUser } from "./components/nav-user";
 import Page from "./page";
 
@@ -219,6 +220,24 @@ describe("sidebar-08 controls", () => {
       .getAllByRole("menuitem")
       .map((i) => i.textContent);
     expect(userItems).toEqual(["Upgrade to Pro", "Account", "Billing", "Notifications", "Log out"]);
+  });
+
+  it("labels the projects group with NavProjects' label, Projects by default", () => {
+    const groupLabel = () =>
+      document.querySelector('[data-slot="sidebar-group-label"]')?.textContent;
+    render(
+      <SidebarProvider>
+        <NavProjects projects={projects} label="Series" />
+      </SidebarProvider>,
+    );
+    expect(groupLabel()).toBe("Series");
+    cleanup();
+    render(
+      <SidebarProvider>
+        <NavProjects projects={projects} />
+      </SidebarProvider>,
+    );
+    expect(groupLabel()).toBe("Projects");
   });
 
   it("hides the Projects group when projects is empty", () => {

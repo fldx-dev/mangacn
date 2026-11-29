@@ -1,10 +1,13 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import type * as React from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { hasUseClientDirective } from "@/lib/registry/client";
 import { installedPageSource } from "@/lib/registry/page-source";
 import { expectNoA11yViolations, expectVariantsAccessible } from "@/lib/test/axe";
+import { SidebarProvider } from "@/registry/ui/sidebar/sidebar";
+import { AppSidebar } from "./components/app-sidebar";
 import Page from "./page";
 
 const source = (file: string) => readFileSync(path.join(__dirname, file), "utf8");
@@ -102,6 +105,120 @@ describe("sidebar-09 page", () => {
 
   it("has no axe violations as a whole page", async () => {
     await expectNoA11yViolations(<Page />);
+  });
+});
+
+describe("sidebar-09 data", () => {
+  const mailboxes = [
+    { title: "Letters", url: "/letters", icon: <span /> },
+    { title: "Archive", url: "/archive", icon: <span />, isActive: true },
+  ];
+  const mails = [
+    {
+      name: "Ren Okada",
+      email: "ren@example.com",
+      subject: "Proofs",
+      date: "Today",
+      teaser: "Attached.",
+    },
+  ];
+  const user = { name: "Sora Ito", email: "sora@example.com", avatar: "" };
+  const shell = (props: React.ComponentProps<typeof AppSidebar>) => (
+    <SidebarProvider>
+      <AppSidebar {...props} />
+    </SidebarProvider>
+  );
+  const rail = () => screen.getByRole("navigation", { name: "Post" });
+
+  it("draws the label, brand, mailboxes, letters and user it is given, opening the active mailbox", () => {
+    render(
+      shell({
+        label: "Post",
+        brand: { name: "Comet Works", logo: <span />, plan: "Free", url: "/home" },
+        navMain: mailboxes,
+        mails,
+        user,
+      }),
+    );
+    expect(
+      within(rail())
+        .getByRole("link", { name: /Comet Works/ })
+        .getAttribute("href"),
+    ).toBe("/home");
+    expect(
+      within(rail()).getByRole("button", { name: "Archive" }).getAttribute("data-active"),
+    ).not.toBeNull();
+    const list = screen.getByRole("navigation", { name: "Archive messages" });
+    expect(
+      within(list)
+        .getAllByRole("link")
+        .map((l) => l.getAttribute("href")),
+    ).toEqual(["mailto:ren@example.com"]);
+    expect(screen.getByText("Sora Ito")).toBeTruthy();
+    expect(screen.queryByRole("button", { name: /Sora Ito/ })).toBeNull();
+  });
+
+  it("runs onMailboxChange with the mailbox and keeps your letters, not the sample's", () => {
+    const onMailboxChange = vi.fn();
+    render(shell({ label: "Post", navMain: mailboxes, mails, onMailboxChange }));
+    fireEvent.click(within(rail()).getByRole("button", { name: "Letters" }));
+    expect(onMailboxChange).toHaveBeenCalledWith(mailboxes[0]);
+    const list = screen.getByRole("navigation", { name: "Letters messages" });
+    expect(within(list).getAllByRole("link")).toHaveLength(1);
+  });
+
+  it("follows changed mailboxes and letters: keeps the open one while listed, else the first", () => {
+    const { rerender } = render(shell({ label: "Post", navMain: mailboxes, mails }));
+    fireEvent.click(within(rail()).getByRole("button", { name: "Letters" }));
+    rerender(
+      shell({
+        label: "Post",
+        navMain: [mailboxes[1], mailboxes[0]],
+        mails: [...mails, ...mails.map((m) => ({ ...m, email: "b@example.com" }))],
+      }),
+    );
+    expect(screen.getByRole("navigation", { name: "Letters messages" })).toBeTruthy();
+    expect(
+      within(screen.getByRole("navigation", { name: "Letters messages" })).getAllByRole("link"),
+    ).toHaveLength(2);
+    rerender(shell({ label: "Post", navMain: [mailboxes[1]], mails: [] }));
+    const list = screen.getByRole("navigation", { name: "Archive messages" });
+    expect(within(list).queryAllByRole("link")).toHaveLength(0);
+  });
+
+  it("draws the sample's account menu whole by default, and only the items given a handler for yours", async () => {
+    render(<Page />);
+    fireEvent.click(screen.getByRole("button", { name: /Hana Mori/ }));
+    let menu = await screen.findByRole("menu", {}, { timeout: 2000 });
+    expect(within(menu).getAllByRole("menuitem")).toHaveLength(5);
+    cleanup();
+    const onUpgrade = vi.fn();
+    render(shell({ user, userActions: { onUpgrade } }));
+    fireEvent.click(screen.getByRole("button", { name: /Sora Ito/ }));
+    menu = await screen.findByRole("menu");
+    expect(
+      within(menu)
+        .getAllByRole("menuitem")
+        .map((i) => i.textContent),
+    ).toEqual(["Upgrade to Pro"]);
+    fireEvent.click(within(menu).getByRole("menuitem", { name: "Upgrade to Pro" }));
+    expect(onUpgrade).toHaveBeenCalledTimes(1);
+  });
+
+  it("shows your user without a menu as a plain row, with no axe violations", async () => {
+    await expectNoA11yViolations(shell({ user }));
+  });
+
+  it("draws no mailboxes or letters for empty arrays, and opens the isActive mailbox once they load", () => {
+    const { rerender } = render(shell({ label: "Post", navMain: [], mails: [] }));
+    expect(within(rail()).queryAllByRole("button", { name: /Letters|Archive|Inbox/ })).toEqual([]);
+    const list = screen.getByRole("navigation", { name: "Mailbox messages" });
+    expect(within(list).queryAllByRole("link")).toHaveLength(0);
+    rerender(shell({ label: "Post", navMain: mailboxes, mails }));
+    expect(
+      within(rail()).getByRole("button", { name: "Archive" }).getAttribute("data-active"),
+    ).not.toBeNull();
+    expect(screen.getByRole("navigation", { name: "Archive messages" })).toBeTruthy();
   });
 });
 

@@ -17,14 +17,28 @@ import {
 // The studio's calendars, one collapsible group each, the first open. Where stock draws a filled
 // box with a check for the calendars shown, a ticked or empty square icon marks them.
 
-export function Calendars({
-  calendars,
-}: {
-  calendars: {
-    name: string;
-    items: string[];
-  }[];
-}) {
+/** A calendar in a group; `checked` ones are shown, with a ticked square. */
+export interface CalendarItem {
+  name: string;
+  checked?: boolean;
+}
+
+/** A group of calendars, one collapsible section. */
+export interface CalendarGroup {
+  name: string;
+  items: CalendarItem[];
+}
+
+export interface CalendarsProps {
+  calendars: CalendarGroup[];
+  /**
+   * A calendar's row was clicked, with its group: show or hide it by flipping `checked`. Without
+   * it the rows are plain, not buttons.
+   */
+  onToggle?: (calendar: CalendarGroup, item: CalendarItem) => void;
+}
+
+export function Calendars({ calendars, onToggle }: CalendarsProps) {
   return (
     <>
       {calendars.map((calendar, index) => (
@@ -41,12 +55,20 @@ export function Calendars({
               <CollapsibleContent>
                 <SidebarGroupContent>
                   <SidebarMenu>
-                    {calendar.items.map((item, index) => (
-                      <SidebarMenuItem key={item}>
-                        <SidebarMenuButton>
-                          {index < 2 ? <SquareCheckIcon /> : <SquareIcon />}
-                          {item}
-                        </SidebarMenuButton>
+                    {calendar.items.map((item) => (
+                      <SidebarMenuItem key={item.name}>
+                        {onToggle ? (
+                          <SidebarMenuButton onClick={() => onToggle(calendar, item)}>
+                            {item.checked ? <SquareCheckIcon /> : <SquareIcon />}
+                            {item.name}
+                          </SidebarMenuButton>
+                        ) : (
+                          // Not a button: the menu button's layout without its hover and press.
+                          <div className="flex h-8 w-full items-center gap-2 overflow-hidden rounded-md p-2 text-left text-sm [&_svg]:size-4 [&_svg]:shrink-0">
+                            {item.checked ? <SquareCheckIcon /> : <SquareIcon />}
+                            {item.name}
+                          </div>
+                        )}
                       </SidebarMenuItem>
                     ))}
                   </SidebarMenu>

@@ -11,7 +11,7 @@ import {
 import { Link } from "@/lib/link";
 
 // Based on shadcn/ui sidebar-16 (MIT, https://ui.shadcn.com), base-nova style, fetched 2026-11-18.
-// The small links at the foot of the sidebar's content.
+// The small links at the foot of the sidebar's content; nothing is drawn without one.
 
 export function NavSecondary({
   items,
@@ -23,6 +23,9 @@ export function NavSecondary({
     icon: React.ReactNode;
   }[];
 } & React.ComponentPropsWithoutRef<typeof SidebarGroup>) {
+  if (items.length === 0) {
+    return null;
+  }
   return (
     <SidebarGroup {...props}>
       <SidebarGroupContent>

@@ -18,3 +18,25 @@ The page is a server component and `app-sidebar.tsx` is a client component, as i
 ## Preview
 
 <BlockPreview item="sidebar-11" />
+
+## Props
+
+`AppSidebar` takes the sidebar's own props and the data it draws. Every prop defaults to the chapter's sample, so the page renders as above until you pass your own in `app/(mangacn-examples)/examples/sidebar-11/page.tsx` or your own route. `label` names the navigation landmark (`Chapter files` by default), and `changesLabel` and `filesLabel` label the two groups; a group whose array is empty is not drawn.
+
+```tsx
+<AppSidebar
+  changes={[{ file: "src/index.ts", state: "M" }]}
+  tree={[["src", ["lib", "util.ts"], "index.ts"], "README.md"]}
+  activeFile="src/lib/util.ts"
+  openFolders={["src", "src/lib"]}
+  onSelectFile={(path) => router.push(`/files/${path}`)}
+/>
+```
+
+The tree is stock's shape: a file is its name, a folder is `[name, ...children]`. `activeFile` and `openFolders` name files and folders by path from the tree's root (`src/lib/util.ts`), so two files of the same name in different folders are told apart; names must be unique among their siblings. Folders in `openFolders` are open from the start and then open and close on their own. `onSelectFile` is called with a tree file's path, or with a change's `file`.
+
+<PropsTable item="sidebar-11" name="AppSidebarProps" />
+
+### Data
+
+<PropsTable item="sidebar-11" name="SidebarChange" />

@@ -7239,6 +7239,3113 @@
       }
     ]
   },
+  "sidebar-09": {
+    "AppSidebarProps": [
+      {
+        "id": "app-sidebar.tsx-AppSidebarProps",
+        "name": "AppSidebarProps",
+        "entries": [
+          {
+            "name": "label",
+            "description": "The rail's landmark name.",
+            "type": "string | undefined",
+            "simplifiedType": "string",
+            "tags": [
+              {
+                "name": "default",
+                "text": "\"Mailboxes\""
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "brand",
+            "description": "The studio at the top of the rail.",
+            "type": "SidebarBrand | undefined",
+            "simplifiedType": "SidebarBrand",
+            "tags": [
+              {
+                "name": "default",
+                "text": "the sample studio, linking to \"/\""
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "navMain",
+            "description": "The mailboxes on the rail.",
+            "type": "SidebarMailbox[] | undefined",
+            "simplifiedType": "SidebarMailbox[]",
+            "tags": [
+              {
+                "name": "default",
+                "text": "Inbox, Drafts, Sent, Junk and Trash"
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "onMailboxChange",
+            "description": "A mailbox was opened from the rail: load its letters into `mails`.",
+            "type": "((mailbox: SidebarMailbox) => void) | undefined",
+            "simplifiedType": "(mailbox: SidebarMailbox) => void",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "mails",
+            "description": "The open mailbox's letters. Without them the sample's letters are shuffled on each mailbox,\nas in stock.",
+            "type": "SidebarMail[] | undefined",
+            "simplifiedType": "SidebarMail[]",
+            "tags": [
+              {
+                "name": "default",
+                "text": "the sample letters"
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "user",
+            "description": "The signed-in user.",
+            "type": "SidebarUser | undefined",
+            "simplifiedType": "SidebarUser",
+            "tags": [
+              {
+                "name": "default",
+                "text": "the sample artist"
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "userActions",
+            "description": "What the user menu's items do; only those given a handler are drawn.",
+            "type": "NavUserActions | undefined",
+            "simplifiedType": "NavUserActions",
+            "tags": [
+              {
+                "name": "default",
+                "text": "inert sample handlers while `user` is the sample, else none"
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "side",
+            "description": "",
+            "type": "\"left\" | \"right\" | undefined",
+            "simplifiedType": "\"left\" | \"right\"",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "variant",
+            "description": "",
+            "type": "\"floating\" | \"inset\" | \"sidebar\" | undefined",
+            "simplifiedType": "\"floating\" | \"inset\" | \"sidebar\"",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "collapsible",
+            "description": "",
+            "type": "\"icon\" | \"none\" | \"offcanvas\" | undefined",
+            "simplifiedType": "\"icon\" | \"none\" | \"offcanvas\"",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          }
+        ]
+      }
+    ],
+    "NavUserActions": [
+      {
+        "id": "nav-user.tsx-NavUserActions",
+        "name": "NavUserActions",
+        "description": "What the account menu's items do; an item without its handler is not drawn.",
+        "entries": [
+          {
+            "name": "onUpgrade",
+            "description": "\"Upgrade to Pro\".",
+            "type": "(() => void) | undefined",
+            "simplifiedType": "() => void",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "onAccount",
+            "description": "\"Account\".",
+            "type": "(() => void) | undefined",
+            "simplifiedType": "() => void",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "onBilling",
+            "description": "\"Billing\".",
+            "type": "(() => void) | undefined",
+            "simplifiedType": "() => void",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "onNotifications",
+            "description": "\"Notifications\".",
+            "type": "(() => void) | undefined",
+            "simplifiedType": "() => void",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "onLogout",
+            "description": "\"Log out\".",
+            "type": "(() => void) | undefined",
+            "simplifiedType": "() => void",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          }
+        ]
+      }
+    ],
+    "SidebarBrand": [
+      {
+        "id": "app-sidebar.tsx-SidebarBrand",
+        "name": "SidebarBrand",
+        "description": "The studio at the top of the rail: its mark, name and plan, linking home.",
+        "entries": [
+          {
+            "name": "name",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "logo",
+            "description": "",
+            "type": "React.ReactNode",
+            "simplifiedType": "React.ReactNode",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "plan",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "url",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          }
+        ]
+      }
+    ],
+    "SidebarMail": [
+      {
+        "id": "app-sidebar.tsx-SidebarMail",
+        "name": "SidebarMail",
+        "description": "A letter in the open mailbox's list, a mail link; `email` keys it, so each needs its own.",
+        "entries": [
+          {
+            "name": "name",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "email",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "subject",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "date",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "teaser",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          }
+        ]
+      }
+    ],
+    "SidebarMailbox": [
+      {
+        "id": "app-sidebar.tsx-SidebarMailbox",
+        "name": "SidebarMailbox",
+        "description": "A mailbox on the rail.",
+        "entries": [
+          {
+            "name": "title",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "url",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "icon",
+            "description": "",
+            "type": "React.ReactNode",
+            "simplifiedType": "React.ReactNode",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "isActive",
+            "description": "Open until another is chosen; else the first mailbox is.",
+            "type": "boolean | undefined",
+            "simplifiedType": "boolean",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          }
+        ]
+      }
+    ],
+    "SidebarUser": [
+      {
+        "id": "app-sidebar.tsx-SidebarUser",
+        "name": "SidebarUser",
+        "description": "The signed-in user at the foot of the rail. With `avatar` empty (`\"\"`) it shows initials.",
+        "entries": [
+          {
+            "name": "name",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "email",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "avatar",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          }
+        ]
+      }
+    ]
+  },
+  "sidebar-10": {
+    "AppSidebarProps": [
+      {
+        "id": "app-sidebar.tsx-AppSidebarProps",
+        "name": "AppSidebarProps",
+        "entries": [
+          {
+            "name": "label",
+            "description": "The landmark's name.",
+            "type": "string | undefined",
+            "simplifiedType": "string",
+            "tags": [
+              {
+                "name": "default",
+                "text": "\"Notebook\""
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "teams",
+            "description": "The teams in the header's switcher; the first is the current one.",
+            "type": "SidebarTeam[] | undefined",
+            "simplifiedType": "SidebarTeam[]",
+            "tags": [
+              {
+                "name": "default",
+                "text": "the sample studios"
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "onAddTeam",
+            "description": "What the team menu's \"Add team\" item does; it is drawn only with this handler.",
+            "type": "(() => void) | undefined",
+            "simplifiedType": "() => void",
+            "tags": [
+              {
+                "name": "default",
+                "text": "an inert sample handler while `teams` is the sample, else none"
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "navMain",
+            "description": "The main links under the switcher.",
+            "type": "SidebarNavItem[] | undefined",
+            "simplifiedType": "SidebarNavItem[]",
+            "tags": [
+              {
+                "name": "default",
+                "text": "Search, Ask AI, Home and Inbox"
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "favorites",
+            "description": "The favourite notes; the group is not drawn when empty.",
+            "type": "NavFavorite[] | undefined",
+            "simplifiedType": "NavFavorite[]",
+            "tags": [
+              {
+                "name": "default",
+                "text": "the sample notes"
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "favoritesLabel",
+            "description": "The favourites group's label.",
+            "type": "string | undefined",
+            "simplifiedType": "string",
+            "tags": [
+              {
+                "name": "default",
+                "text": "\"Favorites\""
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "favoriteActions",
+            "description": "What the favourites' menu items and the More row do; only those given a handler are drawn.",
+            "type": "NavFavoritesActions | undefined",
+            "simplifiedType": "NavFavoritesActions",
+            "tags": [
+              {
+                "name": "default",
+                "text": "inert sample handlers while `favorites` is the sample, else none"
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "workspaces",
+            "description": "The workspaces with their pages; the group is not drawn when empty.",
+            "type": "NavWorkspace[] | undefined",
+            "simplifiedType": "NavWorkspace[]",
+            "tags": [
+              {
+                "name": "default",
+                "text": "the sample series"
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "workspacesLabel",
+            "description": "The workspaces group's label.",
+            "type": "string | undefined",
+            "simplifiedType": "string",
+            "tags": [
+              {
+                "name": "default",
+                "text": "\"Workspaces\""
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "workspaceActions",
+            "description": "What each workspace's add button and the More row do; only those given a handler are drawn.",
+            "type": "NavWorkspacesActions | undefined",
+            "simplifiedType": "NavWorkspacesActions",
+            "tags": [
+              {
+                "name": "default",
+                "text": "inert sample handlers while `workspaces` is the sample, else none"
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "navSecondary",
+            "description": "The links at the foot.",
+            "type": "SidebarLink[] | undefined",
+            "simplifiedType": "SidebarLink[]",
+            "tags": [
+              {
+                "name": "default",
+                "text": "Calendar, Settings, Templates, Trash and Help"
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "side",
+            "description": "",
+            "type": "\"left\" | \"right\" | undefined",
+            "simplifiedType": "\"left\" | \"right\"",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "variant",
+            "description": "",
+            "type": "\"floating\" | \"inset\" | \"sidebar\" | undefined",
+            "simplifiedType": "\"floating\" | \"inset\" | \"sidebar\"",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "collapsible",
+            "description": "",
+            "type": "\"icon\" | \"none\" | \"offcanvas\" | undefined",
+            "simplifiedType": "\"icon\" | \"none\" | \"offcanvas\"",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          }
+        ]
+      }
+    ],
+    "NavAction": [
+      {
+        "id": "nav-actions.tsx-NavAction",
+        "name": "NavAction",
+        "description": "An action in the page actions' popover.",
+        "entries": [
+          {
+            "name": "label",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "icon",
+            "description": "",
+            "type": "React.ReactNode",
+            "simplifiedType": "React.ReactNode",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "onClick",
+            "description": "",
+            "type": "() => void",
+            "simplifiedType": "() => void",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          }
+        ]
+      }
+    ],
+    "NavActionsProps": [
+      {
+        "id": "nav-actions.tsx-NavActionsProps",
+        "name": "NavActionsProps",
+        "entries": [
+          {
+            "name": "lastEdited",
+            "description": "The note's last edit, beside the buttons from md up; `null` draws none.",
+            "type": "React.ReactNode",
+            "simplifiedType": "React.ReactNode",
+            "tags": [
+              {
+                "name": "default",
+                "text": "\"Edit Oct 08\""
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "onFavorite",
+            "description": "What the star (\"Add to favorites\") does; it is drawn only with this handler.",
+            "type": "(() => void) | undefined",
+            "simplifiedType": "() => void",
+            "tags": [
+              {
+                "name": "default",
+                "text": "an inert sample handler while `actions` is the sample, else none"
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "actions",
+            "description": "The popover's actions in groups, parted by a rule; empty groups are dropped, and with no\naction the popover's button is not drawn.",
+            "type": "NavAction[][] | undefined",
+            "simplifiedType": "NavAction[][]",
+            "tags": [
+              {
+                "name": "default",
+                "text": "the sample's four groups, each action inert"
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          }
+        ]
+      }
+    ],
+    "NavFavorite": [
+      {
+        "id": "nav-favorites.tsx-NavFavorite",
+        "name": "NavFavorite",
+        "description": "A favourite note.",
+        "entries": [
+          {
+            "name": "name",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "url",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "emoji",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          }
+        ]
+      }
+    ],
+    "NavFavoritesActions": [
+      {
+        "id": "nav-favorites.tsx-NavFavoritesActions",
+        "name": "NavFavoritesActions",
+        "description": "What a favourite's menu and the More row do; an item without its handler is not drawn.",
+        "entries": [
+          {
+            "name": "onRemove",
+            "description": "\"Remove from Favorites\", with the favourite it was opened from.",
+            "type": "((favorite: NavFavorite) => void) | undefined",
+            "simplifiedType": "(favorite: NavFavorite) => void",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "onCopyLink",
+            "description": "\"Copy Link\", with the favourite it was opened from.",
+            "type": "((favorite: NavFavorite) => void) | undefined",
+            "simplifiedType": "(favorite: NavFavorite) => void",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "onOpenInNewTab",
+            "description": "\"Open in New Tab\", with the favourite it was opened from.",
+            "type": "((favorite: NavFavorite) => void) | undefined",
+            "simplifiedType": "(favorite: NavFavorite) => void",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "onDelete",
+            "description": "\"Delete\", with the favourite it was opened from.",
+            "type": "((favorite: NavFavorite) => void) | undefined",
+            "simplifiedType": "(favorite: NavFavorite) => void",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "onMore",
+            "description": "The \"More\" row under the list.",
+            "type": "(() => void) | undefined",
+            "simplifiedType": "() => void",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          }
+        ]
+      }
+    ],
+    "NavWorkspace": [
+      {
+        "id": "nav-workspaces.tsx-NavWorkspace",
+        "name": "NavWorkspace",
+        "description": "A workspace: a link of its own, with its pages under it.",
+        "entries": [
+          {
+            "name": "name",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "url",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "emoji",
+            "description": "",
+            "type": "React.ReactNode",
+            "simplifiedType": "React.ReactNode",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "pages",
+            "description": "",
+            "type": "NavWorkspacePage[]",
+            "simplifiedType": "NavWorkspacePage[]",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          }
+        ]
+      }
+    ],
+    "NavWorkspacePage": [
+      {
+        "id": "nav-workspaces.tsx-NavWorkspacePage",
+        "name": "NavWorkspacePage",
+        "description": "A page of a workspace.",
+        "entries": [
+          {
+            "name": "name",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "url",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "emoji",
+            "description": "",
+            "type": "React.ReactNode",
+            "simplifiedType": "React.ReactNode",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          }
+        ]
+      }
+    ],
+    "NavWorkspacesActions": [
+      {
+        "id": "nav-workspaces.tsx-NavWorkspacesActions",
+        "name": "NavWorkspacesActions",
+        "description": "What a workspace's add button and the More row do; neither is drawn without its handler.",
+        "entries": [
+          {
+            "name": "onAddPage",
+            "description": "The workspace's \"Add a page\" button, with its workspace.",
+            "type": "((workspace: NavWorkspace) => void) | undefined",
+            "simplifiedType": "(workspace: NavWorkspace) => void",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "onMore",
+            "description": "The \"More\" row under the list.",
+            "type": "(() => void) | undefined",
+            "simplifiedType": "() => void",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          }
+        ]
+      }
+    ],
+    "SidebarLink": [
+      {
+        "id": "app-sidebar.tsx-SidebarLink",
+        "name": "SidebarLink",
+        "description": "A link at the foot of the sidebar, with an optional badge.",
+        "entries": [
+          {
+            "name": "title",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "url",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "icon",
+            "description": "",
+            "type": "React.ReactNode",
+            "simplifiedType": "React.ReactNode",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "badge",
+            "description": "",
+            "type": "React.ReactNode",
+            "simplifiedType": "React.ReactNode",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          }
+        ]
+      }
+    ],
+    "SidebarNavItem": [
+      {
+        "id": "app-sidebar.tsx-SidebarNavItem",
+        "name": "SidebarNavItem",
+        "description": "A link of the main navigation, under the team switcher.",
+        "entries": [
+          {
+            "name": "title",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "url",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "icon",
+            "description": "",
+            "type": "React.ReactNode",
+            "simplifiedType": "React.ReactNode",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "isActive",
+            "description": "Marked as the open page.",
+            "type": "boolean | undefined",
+            "simplifiedType": "boolean",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          }
+        ]
+      }
+    ],
+    "SidebarTeam": [
+      {
+        "id": "app-sidebar.tsx-SidebarTeam",
+        "name": "SidebarTeam",
+        "description": "A team in the header's switcher.",
+        "entries": [
+          {
+            "name": "name",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "logo",
+            "description": "",
+            "type": "React.ReactNode",
+            "simplifiedType": "React.ReactNode",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "plan",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          }
+        ]
+      }
+    ]
+  },
+  "sidebar-11": {
+    "AppSidebarProps": [
+      {
+        "id": "app-sidebar.tsx-AppSidebarProps",
+        "name": "AppSidebarProps",
+        "entries": [
+          {
+            "name": "label",
+            "description": "The landmark's name.",
+            "type": "string | undefined",
+            "simplifiedType": "string",
+            "tags": [
+              {
+                "name": "default",
+                "text": "\"Chapter files\""
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "changes",
+            "description": "The changed files with their state; the group is not drawn when empty.",
+            "type": "SidebarChange[] | undefined",
+            "simplifiedType": "SidebarChange[]",
+            "tags": [
+              {
+                "name": "default",
+                "text": "the sample's three"
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "changesLabel",
+            "description": "The changes group's label.",
+            "type": "string | undefined",
+            "simplifiedType": "string",
+            "tags": [
+              {
+                "name": "default",
+                "text": "\"Changes\""
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "tree",
+            "description": "The file tree; the group is not drawn when empty.",
+            "type": "TreeItem[] | undefined",
+            "simplifiedType": "TreeItem[]",
+            "tags": [
+              {
+                "name": "default",
+                "text": "the sample chapter's files"
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "filesLabel",
+            "description": "The tree group's label.",
+            "type": "string | undefined",
+            "simplifiedType": "string",
+            "tags": [
+              {
+                "name": "default",
+                "text": "\"Files\""
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "activeFile",
+            "description": "The path of the open file, marked active.",
+            "type": "string | undefined",
+            "simplifiedType": "string",
+            "tags": [
+              {
+                "name": "default",
+                "text": "\"chapter-12/pages/p02.clip\""
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "openFolders",
+            "description": "The paths of the folders open from the start.",
+            "type": "string[] | undefined",
+            "simplifiedType": "string[]",
+            "tags": [
+              {
+                "name": "default",
+                "text": "[\"chapter-12\", \"chapter-12/pages\"]"
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "onSelectFile",
+            "description": "A file was clicked, in the tree (with its path) or in the changes (with its `file`).",
+            "type": "((path: string) => void) | undefined",
+            "simplifiedType": "(path: string) => void",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "side",
+            "description": "",
+            "type": "\"left\" | \"right\" | undefined",
+            "simplifiedType": "\"left\" | \"right\"",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "variant",
+            "description": "",
+            "type": "\"floating\" | \"inset\" | \"sidebar\" | undefined",
+            "simplifiedType": "\"floating\" | \"inset\" | \"sidebar\"",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "collapsible",
+            "description": "",
+            "type": "\"icon\" | \"none\" | \"offcanvas\" | undefined",
+            "simplifiedType": "\"icon\" | \"none\" | \"offcanvas\"",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          }
+        ]
+      }
+    ],
+    "SidebarChange": [
+      {
+        "id": "app-sidebar.tsx-SidebarChange",
+        "name": "SidebarChange",
+        "description": "A changed file: its path and its state's letter (M, U, …).",
+        "entries": [
+          {
+            "name": "file",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "state",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          }
+        ]
+      }
+    ]
+  },
+  "sidebar-12": {
+    "AppSidebarProps": [
+      {
+        "id": "app-sidebar.tsx-AppSidebarProps",
+        "name": "AppSidebarProps",
+        "entries": [
+          {
+            "name": "label",
+            "description": "The landmark's name.",
+            "type": "string | undefined",
+            "simplifiedType": "string",
+            "tags": [
+              {
+                "name": "default",
+                "text": "\"Schedule\""
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "user",
+            "description": "The signed-in user.",
+            "type": "SidebarUser | undefined",
+            "simplifiedType": "SidebarUser",
+            "tags": [
+              {
+                "name": "default",
+                "text": "the sample editor"
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "userActions",
+            "description": "What the user menu's items do; only those given a handler are drawn.",
+            "type": "NavUserActions | undefined",
+            "simplifiedType": "NavUserActions",
+            "tags": [
+              {
+                "name": "default",
+                "text": "inert sample handlers while `user` is the sample, else none"
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "calendars",
+            "description": "The groups of calendars, the first open.",
+            "type": "CalendarGroup[] | undefined",
+            "simplifiedType": "CalendarGroup[]",
+            "tags": [
+              {
+                "name": "default",
+                "text": "the sample studio's calendars"
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "onCalendarToggle",
+            "description": "A calendar's row was clicked, with its group: flip its `checked` to show or hide it. Without\nit your calendars are plain rows, not buttons.",
+            "type": "((calendar: CalendarGroup, item: CalendarItem) => void) | undefined",
+            "simplifiedType": "(calendar: CalendarGroup, item: CalendarItem) => void",
+            "tags": [
+              {
+                "name": "default",
+                "text": "an inert sample handler while `calendars` is the sample, else none"
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "onNewCalendar",
+            "description": "What the footer's \"New Calendar\" does; it is drawn only with this handler.",
+            "type": "(() => void) | undefined",
+            "simplifiedType": "() => void",
+            "tags": [
+              {
+                "name": "default",
+                "text": "an inert sample handler while `calendars` is the sample, else none"
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "today",
+            "description": "The month's underlined day, the month shown first and the first pick.",
+            "type": "Date | undefined",
+            "simplifiedType": "Date",
+            "tags": [
+              {
+                "name": "default",
+                "text": "12 October 2026"
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "date",
+            "description": "The picked day; pass it to control the pick, else the month keeps its own.",
+            "type": "Date | undefined",
+            "simplifiedType": "Date",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "onDateChange",
+            "description": "A day was picked, or the picked day unpicked (`undefined`).",
+            "type": "((date: Date | undefined) => void) | undefined",
+            "simplifiedType": "(date: Date | undefined) => void",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "side",
+            "description": "",
+            "type": "\"left\" | \"right\" | undefined",
+            "simplifiedType": "\"left\" | \"right\"",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "variant",
+            "description": "",
+            "type": "\"floating\" | \"inset\" | \"sidebar\" | undefined",
+            "simplifiedType": "\"floating\" | \"inset\" | \"sidebar\"",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "collapsible",
+            "description": "",
+            "type": "\"icon\" | \"none\" | \"offcanvas\" | undefined",
+            "simplifiedType": "\"icon\" | \"none\" | \"offcanvas\"",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          }
+        ]
+      }
+    ],
+    "CalendarGroup": [
+      {
+        "id": "calendars.tsx-CalendarGroup",
+        "name": "CalendarGroup",
+        "description": "A group of calendars, one collapsible section.",
+        "entries": [
+          {
+            "name": "name",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "items",
+            "description": "",
+            "type": "CalendarItem[]",
+            "simplifiedType": "CalendarItem[]",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          }
+        ]
+      }
+    ],
+    "CalendarItem": [
+      {
+        "id": "calendars.tsx-CalendarItem",
+        "name": "CalendarItem",
+        "description": "A calendar in a group; `checked` ones are shown, with a ticked square.",
+        "entries": [
+          {
+            "name": "name",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "checked",
+            "description": "",
+            "type": "boolean | undefined",
+            "simplifiedType": "boolean",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          }
+        ]
+      }
+    ],
+    "NavUserActions": [
+      {
+        "id": "nav-user.tsx-NavUserActions",
+        "name": "NavUserActions",
+        "description": "What the account menu's items do; an item without its handler is not drawn.",
+        "entries": [
+          {
+            "name": "onUpgrade",
+            "description": "\"Upgrade to Pro\".",
+            "type": "(() => void) | undefined",
+            "simplifiedType": "() => void",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "onAccount",
+            "description": "\"Account\".",
+            "type": "(() => void) | undefined",
+            "simplifiedType": "() => void",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "onBilling",
+            "description": "\"Billing\".",
+            "type": "(() => void) | undefined",
+            "simplifiedType": "() => void",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "onNotifications",
+            "description": "\"Notifications\".",
+            "type": "(() => void) | undefined",
+            "simplifiedType": "() => void",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "onLogout",
+            "description": "\"Log out\".",
+            "type": "(() => void) | undefined",
+            "simplifiedType": "() => void",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          }
+        ]
+      }
+    ],
+    "SidebarUser": [
+      {
+        "id": "app-sidebar.tsx-SidebarUser",
+        "name": "SidebarUser",
+        "description": "The signed-in user in the header. With `avatar` empty (`\"\"`) the avatar shows their initials.",
+        "entries": [
+          {
+            "name": "name",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "email",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "avatar",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          }
+        ]
+      }
+    ]
+  },
+  "sidebar-13": {
+    "SettingsDialogProps": [
+      {
+        "id": "settings-dialog.tsx-SettingsDialogProps",
+        "name": "SettingsDialogProps",
+        "entries": [
+          {
+            "name": "label",
+            "description": "The section sidebar's landmark name.",
+            "type": "string | undefined",
+            "simplifiedType": "string",
+            "tags": [
+              {
+                "name": "default",
+                "text": "\"Settings sections\""
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "sections",
+            "description": "The sections in the dialog's sidebar; with none, the sidebar is not drawn.",
+            "type": "SettingsSection[] | undefined",
+            "simplifiedType": "SettingsSection[]",
+            "tags": [
+              {
+                "name": "default",
+                "text": "the reader's twelve sections"
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "activeSection",
+            "description": "The name of the open section: marked in the sidebar and named in the breadcrumb.",
+            "type": "string | undefined",
+            "simplifiedType": "string",
+            "tags": [
+              {
+                "name": "default",
+                "text": "\"Reading & pages\""
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "onSectionChange",
+            "description": "A section was clicked in the sidebar, with the section: open it via `activeSection`.",
+            "type": "((section: SettingsSection) => void) | undefined",
+            "simplifiedType": "(section: SettingsSection) => void",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "title",
+            "description": "The dialog's title (for screen readers) and the breadcrumb's first step.",
+            "type": "string | undefined",
+            "simplifiedType": "string",
+            "tags": [
+              {
+                "name": "default",
+                "text": "\"Settings\""
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "description",
+            "description": "The dialog's description, for screen readers.",
+            "type": "string | undefined",
+            "simplifiedType": "string",
+            "tags": [
+              {
+                "name": "default",
+                "text": "\"Customize your settings here.\""
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "triggerLabel",
+            "description": "The button that opens the dialog.",
+            "type": "React.ReactNode",
+            "simplifiedType": "React.ReactNode",
+            "tags": [
+              {
+                "name": "default",
+                "text": "\"Open Dialog\""
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "children",
+            "description": "The open section's content.",
+            "type": "React.ReactNode",
+            "simplifiedType": "React.ReactNode",
+            "tags": [
+              {
+                "name": "default",
+                "text": "ten blank manga panels"
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          }
+        ]
+      }
+    ],
+    "SettingsSection": [
+      {
+        "id": "settings-dialog.tsx-SettingsSection",
+        "name": "SettingsSection",
+        "description": "A section of the settings, in the dialog's sidebar.",
+        "entries": [
+          {
+            "name": "name",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "icon",
+            "description": "",
+            "type": "React.ReactNode",
+            "simplifiedType": "React.ReactNode",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          }
+        ]
+      }
+    ]
+  },
+  "sidebar-14": {
+    "AppSidebarProps": [
+      {
+        "id": "app-sidebar.tsx-AppSidebarProps",
+        "name": "AppSidebarProps",
+        "entries": [
+          {
+            "name": "label",
+            "description": "The landmark's name.",
+            "type": "string | undefined",
+            "simplifiedType": "string",
+            "tags": [
+              {
+                "name": "default",
+                "text": "\"Table of contents\""
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "navMain",
+            "description": "The sections with their pages; the group is not drawn when empty.",
+            "type": "SidebarSection[] | undefined",
+            "simplifiedType": "SidebarSection[]",
+            "tags": [
+              {
+                "name": "default",
+                "text": "the handbook"
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "navMainLabel",
+            "description": "The group's label.",
+            "type": "string | undefined",
+            "simplifiedType": "string",
+            "tags": [
+              {
+                "name": "default",
+                "text": "\"Table of Contents\""
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "side",
+            "description": "",
+            "type": "\"left\" | \"right\" | undefined",
+            "simplifiedType": "\"left\" | \"right\"",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "variant",
+            "description": "",
+            "type": "\"floating\" | \"inset\" | \"sidebar\" | undefined",
+            "simplifiedType": "\"floating\" | \"inset\" | \"sidebar\"",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "collapsible",
+            "description": "",
+            "type": "\"icon\" | \"none\" | \"offcanvas\" | undefined",
+            "simplifiedType": "\"icon\" | \"none\" | \"offcanvas\"",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          }
+        ]
+      }
+    ],
+    "SidebarPage": [
+      {
+        "id": "app-sidebar.tsx-SidebarPage",
+        "name": "SidebarPage",
+        "description": "A page of a section, a link; `isActive` marks the current page.",
+        "entries": [
+          {
+            "name": "title",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "url",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "isActive",
+            "description": "",
+            "type": "boolean | undefined",
+            "simplifiedType": "boolean",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          }
+        ]
+      }
+    ],
+    "SidebarSection": [
+      {
+        "id": "app-sidebar.tsx-SidebarSection",
+        "name": "SidebarSection",
+        "description": "A section of the contents: a link, with its pages beneath it.",
+        "entries": [
+          {
+            "name": "title",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "url",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "items",
+            "description": "",
+            "type": "SidebarPage[] | undefined",
+            "simplifiedType": "SidebarPage[]",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          }
+        ]
+      }
+    ]
+  },
+  "sidebar-15": {
+    "CalendarGroup": [
+      {
+        "id": "calendars.tsx-CalendarGroup",
+        "name": "CalendarGroup",
+        "description": "A group of calendars, one collapsible section.",
+        "entries": [
+          {
+            "name": "name",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "items",
+            "description": "",
+            "type": "CalendarItem[]",
+            "simplifiedType": "CalendarItem[]",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          }
+        ]
+      }
+    ],
+    "CalendarItem": [
+      {
+        "id": "calendars.tsx-CalendarItem",
+        "name": "CalendarItem",
+        "description": "A calendar in a group; `checked` ones are shown, with a ticked square.",
+        "entries": [
+          {
+            "name": "name",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "checked",
+            "description": "",
+            "type": "boolean | undefined",
+            "simplifiedType": "boolean",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          }
+        ]
+      }
+    ],
+    "NavFavorite": [
+      {
+        "id": "nav-favorites.tsx-NavFavorite",
+        "name": "NavFavorite",
+        "description": "A favourite note.",
+        "entries": [
+          {
+            "name": "name",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "url",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "emoji",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          }
+        ]
+      }
+    ],
+    "NavFavoritesActions": [
+      {
+        "id": "nav-favorites.tsx-NavFavoritesActions",
+        "name": "NavFavoritesActions",
+        "description": "What a favourite's menu and the More row do; an item without its handler is not drawn.",
+        "entries": [
+          {
+            "name": "onRemove",
+            "description": "\"Remove from Favorites\", with the favourite it was opened from.",
+            "type": "((favorite: NavFavorite) => void) | undefined",
+            "simplifiedType": "(favorite: NavFavorite) => void",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "onCopyLink",
+            "description": "\"Copy Link\", with the favourite it was opened from.",
+            "type": "((favorite: NavFavorite) => void) | undefined",
+            "simplifiedType": "(favorite: NavFavorite) => void",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "onOpenInNewTab",
+            "description": "\"Open in New Tab\", with the favourite it was opened from.",
+            "type": "((favorite: NavFavorite) => void) | undefined",
+            "simplifiedType": "(favorite: NavFavorite) => void",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "onDelete",
+            "description": "\"Delete\", with the favourite it was opened from.",
+            "type": "((favorite: NavFavorite) => void) | undefined",
+            "simplifiedType": "(favorite: NavFavorite) => void",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "onMore",
+            "description": "The \"More\" row under the list.",
+            "type": "(() => void) | undefined",
+            "simplifiedType": "() => void",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          }
+        ]
+      }
+    ],
+    "NavUserActions": [
+      {
+        "id": "nav-user.tsx-NavUserActions",
+        "name": "NavUserActions",
+        "description": "What the account menu's items do; an item without its handler is not drawn.",
+        "entries": [
+          {
+            "name": "onUpgrade",
+            "description": "\"Upgrade to Pro\".",
+            "type": "(() => void) | undefined",
+            "simplifiedType": "() => void",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "onAccount",
+            "description": "\"Account\".",
+            "type": "(() => void) | undefined",
+            "simplifiedType": "() => void",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "onBilling",
+            "description": "\"Billing\".",
+            "type": "(() => void) | undefined",
+            "simplifiedType": "() => void",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "onNotifications",
+            "description": "\"Notifications\".",
+            "type": "(() => void) | undefined",
+            "simplifiedType": "() => void",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "onLogout",
+            "description": "\"Log out\".",
+            "type": "(() => void) | undefined",
+            "simplifiedType": "() => void",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          }
+        ]
+      }
+    ],
+    "NavWorkspace": [
+      {
+        "id": "nav-workspaces.tsx-NavWorkspace",
+        "name": "NavWorkspace",
+        "description": "A workspace: a link of its own, with its pages under it.",
+        "entries": [
+          {
+            "name": "name",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "url",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "emoji",
+            "description": "",
+            "type": "React.ReactNode",
+            "simplifiedType": "React.ReactNode",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "pages",
+            "description": "",
+            "type": "NavWorkspacePage[]",
+            "simplifiedType": "NavWorkspacePage[]",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          }
+        ]
+      }
+    ],
+    "NavWorkspacePage": [
+      {
+        "id": "nav-workspaces.tsx-NavWorkspacePage",
+        "name": "NavWorkspacePage",
+        "description": "A page of a workspace.",
+        "entries": [
+          {
+            "name": "name",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "url",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "emoji",
+            "description": "",
+            "type": "React.ReactNode",
+            "simplifiedType": "React.ReactNode",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          }
+        ]
+      }
+    ],
+    "NavWorkspacesActions": [
+      {
+        "id": "nav-workspaces.tsx-NavWorkspacesActions",
+        "name": "NavWorkspacesActions",
+        "description": "What a workspace's add button and the More row do; neither is drawn without its handler.",
+        "entries": [
+          {
+            "name": "onAddPage",
+            "description": "The workspace's \"Add a page\" button, with its workspace.",
+            "type": "((workspace: NavWorkspace) => void) | undefined",
+            "simplifiedType": "(workspace: NavWorkspace) => void",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "onMore",
+            "description": "The \"More\" row under the list.",
+            "type": "(() => void) | undefined",
+            "simplifiedType": "() => void",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          }
+        ]
+      }
+    ],
+    "SidebarLeftProps": [
+      {
+        "id": "sidebar-left.tsx-SidebarLeftProps",
+        "name": "SidebarLeftProps",
+        "entries": [
+          {
+            "name": "label",
+            "description": "The landmark's name.",
+            "type": "string | undefined",
+            "simplifiedType": "string",
+            "tags": [
+              {
+                "name": "default",
+                "text": "\"Notebook\""
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "teams",
+            "description": "The teams in the header's switcher; the first is the current one.",
+            "type": "SidebarTeam[] | undefined",
+            "simplifiedType": "SidebarTeam[]",
+            "tags": [
+              {
+                "name": "default",
+                "text": "the sample studios"
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "onAddTeam",
+            "description": "What the team menu's \"Add team\" item does; it is drawn only with this handler.",
+            "type": "(() => void) | undefined",
+            "simplifiedType": "() => void",
+            "tags": [
+              {
+                "name": "default",
+                "text": "an inert sample handler while `teams` is the sample, else none"
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "navMain",
+            "description": "The main links under the switcher.",
+            "type": "SidebarNavItem[] | undefined",
+            "simplifiedType": "SidebarNavItem[]",
+            "tags": [
+              {
+                "name": "default",
+                "text": "Search, Ask AI, Home and Inbox"
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "favorites",
+            "description": "The favourite notes; the group is not drawn when empty.",
+            "type": "NavFavorite[] | undefined",
+            "simplifiedType": "NavFavorite[]",
+            "tags": [
+              {
+                "name": "default",
+                "text": "the sample notes"
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "favoritesLabel",
+            "description": "The favourites group's label.",
+            "type": "string | undefined",
+            "simplifiedType": "string",
+            "tags": [
+              {
+                "name": "default",
+                "text": "\"Favorites\""
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "favoriteActions",
+            "description": "What the favourites' menu items and the More row do; only those given a handler are drawn.",
+            "type": "NavFavoritesActions | undefined",
+            "simplifiedType": "NavFavoritesActions",
+            "tags": [
+              {
+                "name": "default",
+                "text": "inert sample handlers while `favorites` is the sample, else none"
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "workspaces",
+            "description": "The workspaces with their pages; the group is not drawn when empty.",
+            "type": "NavWorkspace[] | undefined",
+            "simplifiedType": "NavWorkspace[]",
+            "tags": [
+              {
+                "name": "default",
+                "text": "the sample series"
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "workspacesLabel",
+            "description": "The workspaces group's label.",
+            "type": "string | undefined",
+            "simplifiedType": "string",
+            "tags": [
+              {
+                "name": "default",
+                "text": "\"Workspaces\""
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "workspaceActions",
+            "description": "What each workspace's add button and the More row do; only those given a handler are drawn.",
+            "type": "NavWorkspacesActions | undefined",
+            "simplifiedType": "NavWorkspacesActions",
+            "tags": [
+              {
+                "name": "default",
+                "text": "inert sample handlers while `workspaces` is the sample, else none"
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "navSecondary",
+            "description": "The links at the foot.",
+            "type": "SidebarLink[] | undefined",
+            "simplifiedType": "SidebarLink[]",
+            "tags": [
+              {
+                "name": "default",
+                "text": "Calendar, Settings, Templates, Trash and Help"
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "side",
+            "description": "",
+            "type": "\"left\" | \"right\" | undefined",
+            "simplifiedType": "\"left\" | \"right\"",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "variant",
+            "description": "",
+            "type": "\"floating\" | \"inset\" | \"sidebar\" | undefined",
+            "simplifiedType": "\"floating\" | \"inset\" | \"sidebar\"",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "collapsible",
+            "description": "",
+            "type": "\"icon\" | \"none\" | \"offcanvas\" | undefined",
+            "simplifiedType": "\"icon\" | \"none\" | \"offcanvas\"",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          }
+        ]
+      }
+    ],
+    "SidebarLink": [
+      {
+        "id": "sidebar-left.tsx-SidebarLink",
+        "name": "SidebarLink",
+        "description": "A link at the foot of the sidebar, with an optional badge.",
+        "entries": [
+          {
+            "name": "title",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "url",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "icon",
+            "description": "",
+            "type": "React.ReactNode",
+            "simplifiedType": "React.ReactNode",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "badge",
+            "description": "",
+            "type": "React.ReactNode",
+            "simplifiedType": "React.ReactNode",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          }
+        ]
+      }
+    ],
+    "SidebarNavItem": [
+      {
+        "id": "sidebar-left.tsx-SidebarNavItem",
+        "name": "SidebarNavItem",
+        "description": "A link of the main navigation, under the team switcher.",
+        "entries": [
+          {
+            "name": "title",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "url",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "icon",
+            "description": "",
+            "type": "React.ReactNode",
+            "simplifiedType": "React.ReactNode",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "isActive",
+            "description": "Marked as the open page.",
+            "type": "boolean | undefined",
+            "simplifiedType": "boolean",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          }
+        ]
+      }
+    ],
+    "SidebarRightProps": [
+      {
+        "id": "sidebar-right.tsx-SidebarRightProps",
+        "name": "SidebarRightProps",
+        "entries": [
+          {
+            "name": "label",
+            "description": "The landmark's name.",
+            "type": "string | undefined",
+            "simplifiedType": "string",
+            "tags": [
+              {
+                "name": "default",
+                "text": "\"Schedule\""
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "user",
+            "description": "The signed-in user.",
+            "type": "SidebarUser | undefined",
+            "simplifiedType": "SidebarUser",
+            "tags": [
+              {
+                "name": "default",
+                "text": "the sample editor"
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "userActions",
+            "description": "What the user menu's items do; only those given a handler are drawn.",
+            "type": "NavUserActions | undefined",
+            "simplifiedType": "NavUserActions",
+            "tags": [
+              {
+                "name": "default",
+                "text": "inert sample handlers while `user` is the sample, else none"
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "calendars",
+            "description": "The groups of calendars, the first open.",
+            "type": "CalendarGroup[] | undefined",
+            "simplifiedType": "CalendarGroup[]",
+            "tags": [
+              {
+                "name": "default",
+                "text": "the sample studio's calendars"
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "onCalendarToggle",
+            "description": "A calendar's row was clicked, with its group: flip its `checked` to show or hide it. Without\nit your calendars are plain rows, not buttons.",
+            "type": "((calendar: CalendarGroup, item: CalendarItem) => void) | undefined",
+            "simplifiedType": "(calendar: CalendarGroup, item: CalendarItem) => void",
+            "tags": [
+              {
+                "name": "default",
+                "text": "an inert sample handler while `calendars` is the sample, else none"
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "onNewCalendar",
+            "description": "What the footer's \"New Calendar\" does; it is drawn only with this handler.",
+            "type": "(() => void) | undefined",
+            "simplifiedType": "() => void",
+            "tags": [
+              {
+                "name": "default",
+                "text": "an inert sample handler while `calendars` is the sample, else none"
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "today",
+            "description": "The month's underlined day, the month shown first and the first pick.",
+            "type": "Date | undefined",
+            "simplifiedType": "Date",
+            "tags": [
+              {
+                "name": "default",
+                "text": "12 October 2026"
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "date",
+            "description": "The picked day; pass it to control the pick, else the month keeps its own.",
+            "type": "Date | undefined",
+            "simplifiedType": "Date",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "onDateChange",
+            "description": "A day was picked, or the picked day unpicked (`undefined`).",
+            "type": "((date: Date | undefined) => void) | undefined",
+            "simplifiedType": "(date: Date | undefined) => void",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "side",
+            "description": "",
+            "type": "\"left\" | \"right\" | undefined",
+            "simplifiedType": "\"left\" | \"right\"",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "variant",
+            "description": "",
+            "type": "\"floating\" | \"inset\" | \"sidebar\" | undefined",
+            "simplifiedType": "\"floating\" | \"inset\" | \"sidebar\"",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "collapsible",
+            "description": "",
+            "type": "\"icon\" | \"none\" | \"offcanvas\" | undefined",
+            "simplifiedType": "\"icon\" | \"none\" | \"offcanvas\"",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          }
+        ]
+      }
+    ],
+    "SidebarTeam": [
+      {
+        "id": "sidebar-left.tsx-SidebarTeam",
+        "name": "SidebarTeam",
+        "description": "A team in the header's switcher.",
+        "entries": [
+          {
+            "name": "name",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "logo",
+            "description": "",
+            "type": "React.ReactNode",
+            "simplifiedType": "React.ReactNode",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "plan",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          }
+        ]
+      }
+    ],
+    "SidebarUser": [
+      {
+        "id": "sidebar-right.tsx-SidebarUser",
+        "name": "SidebarUser",
+        "description": "The signed-in user in the header. With `avatar` empty (`\"\"`) the avatar shows their initials.",
+        "entries": [
+          {
+            "name": "name",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "email",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "avatar",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          }
+        ]
+      }
+    ]
+  },
+  "sidebar-16": {
+    "AppSidebarProps": [
+      {
+        "id": "app-sidebar.tsx-AppSidebarProps",
+        "name": "AppSidebarProps",
+        "entries": [
+          {
+            "name": "side",
+            "description": "",
+            "type": "\"left\" | \"right\" | undefined",
+            "simplifiedType": "\"left\" | \"right\"",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "variant",
+            "description": "",
+            "type": "\"floating\" | \"inset\" | \"sidebar\" | undefined",
+            "simplifiedType": "\"floating\" | \"inset\" | \"sidebar\"",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "collapsible",
+            "description": "",
+            "type": "\"icon\" | \"none\" | \"offcanvas\" | undefined",
+            "simplifiedType": "\"icon\" | \"none\" | \"offcanvas\"",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "label",
+            "description": "The landmark's name.",
+            "type": "string | undefined",
+            "simplifiedType": "string",
+            "tags": [
+              {
+                "name": "default",
+                "text": "\"Studio\""
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "brand",
+            "description": "The studio in the header.",
+            "type": "SidebarBrand | undefined",
+            "simplifiedType": "SidebarBrand",
+            "tags": [
+              {
+                "name": "default",
+                "text": "the sample studio, linking to \"/dashboard\""
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "navMain",
+            "description": "The main navigation's sections.",
+            "type": "SidebarNavItem[] | undefined",
+            "simplifiedType": "SidebarNavItem[]",
+            "tags": [
+              {
+                "name": "default",
+                "text": "the sample workflow"
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "navMainLabel",
+            "description": "The main navigation group's label.",
+            "type": "string | undefined",
+            "simplifiedType": "string",
+            "tags": [
+              {
+                "name": "default",
+                "text": "\"Studio\""
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "projects",
+            "description": "The projects; the group is not drawn when empty.",
+            "type": "SidebarProject[] | undefined",
+            "simplifiedType": "SidebarProject[]",
+            "tags": [
+              {
+                "name": "default",
+                "text": "the sample series"
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "projectsLabel",
+            "description": "The projects group's label.",
+            "type": "string | undefined",
+            "simplifiedType": "string",
+            "tags": [
+              {
+                "name": "default",
+                "text": "\"Series\""
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "projectActions",
+            "description": "What the projects' menu items and the More row do; only those given a handler are drawn.",
+            "type": "NavProjectsActions | undefined",
+            "simplifiedType": "NavProjectsActions",
+            "tags": [
+              {
+                "name": "default",
+                "text": "inert sample handlers while `projects` is the sample, else none"
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "navSecondary",
+            "description": "The secondary links at the foot of the content.",
+            "type": "SidebarLink[] | undefined",
+            "simplifiedType": "SidebarLink[]",
+            "tags": [
+              {
+                "name": "default",
+                "text": "Support and Feedback"
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "user",
+            "description": "The signed-in user.",
+            "type": "SidebarUser | undefined",
+            "simplifiedType": "SidebarUser",
+            "tags": [
+              {
+                "name": "default",
+                "text": "the sample editor"
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "userActions",
+            "description": "What the user menu's items do; only those given a handler are drawn.",
+            "type": "NavUserActions | undefined",
+            "simplifiedType": "NavUserActions",
+            "tags": [
+              {
+                "name": "default",
+                "text": "inert sample handlers while `user` is the sample, else none"
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          }
+        ]
+      }
+    ],
+    "NavProjectsActions": [
+      {
+        "id": "nav-projects.tsx-NavProjectsActions",
+        "name": "NavProjectsActions",
+        "description": "What a project's menu and the More row do; an item without its handler is not drawn.",
+        "entries": [
+          {
+            "name": "onView",
+            "description": "\"View Series\", with the project it was opened from.",
+            "type": "((project: NavProject) => void) | undefined",
+            "simplifiedType": "(project: NavProject) => void",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "onShare",
+            "description": "\"Share Series\", with the project it was opened from.",
+            "type": "((project: NavProject) => void) | undefined",
+            "simplifiedType": "(project: NavProject) => void",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "onDelete",
+            "description": "\"Delete Series\", with the project it was opened from.",
+            "type": "((project: NavProject) => void) | undefined",
+            "simplifiedType": "(project: NavProject) => void",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "onMore",
+            "description": "The \"More\" row under the list.",
+            "type": "(() => void) | undefined",
+            "simplifiedType": "() => void",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          }
+        ]
+      }
+    ],
+    "NavUserActions": [
+      {
+        "id": "nav-user.tsx-NavUserActions",
+        "name": "NavUserActions",
+        "description": "What the account menu's items do; an item without its handler is not drawn.",
+        "entries": [
+          {
+            "name": "onUpgrade",
+            "description": "\"Upgrade to Pro\".",
+            "type": "(() => void) | undefined",
+            "simplifiedType": "() => void",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "onAccount",
+            "description": "\"Account\".",
+            "type": "(() => void) | undefined",
+            "simplifiedType": "() => void",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "onBilling",
+            "description": "\"Billing\".",
+            "type": "(() => void) | undefined",
+            "simplifiedType": "() => void",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "onNotifications",
+            "description": "\"Notifications\".",
+            "type": "(() => void) | undefined",
+            "simplifiedType": "() => void",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "onLogout",
+            "description": "\"Log out\".",
+            "type": "(() => void) | undefined",
+            "simplifiedType": "() => void",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          }
+        ]
+      }
+    ],
+    "SidebarBrand": [
+      {
+        "id": "app-sidebar.tsx-SidebarBrand",
+        "name": "SidebarBrand",
+        "description": "The studio in the header: its mark, name and plan, linking home.",
+        "entries": [
+          {
+            "name": "name",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "logo",
+            "description": "",
+            "type": "React.ReactNode",
+            "simplifiedType": "React.ReactNode",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "plan",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "url",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          }
+        ]
+      }
+    ],
+    "SidebarLink": [
+      {
+        "id": "app-sidebar.tsx-SidebarLink",
+        "name": "SidebarLink",
+        "description": "A link of the secondary navigation, at the foot of the content.",
+        "entries": [
+          {
+            "name": "title",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "url",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "icon",
+            "description": "",
+            "type": "React.ReactNode",
+            "simplifiedType": "React.ReactNode",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          }
+        ]
+      }
+    ],
+    "SidebarNavItem": [
+      {
+        "id": "app-sidebar.tsx-SidebarNavItem",
+        "name": "SidebarNavItem",
+        "description": "A section of the main navigation: a link, with a chevron that opens its pages when it has any.",
+        "entries": [
+          {
+            "name": "title",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "url",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "icon",
+            "description": "",
+            "type": "React.ReactNode",
+            "simplifiedType": "React.ReactNode",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "isActive",
+            "description": "Opened from the start.",
+            "type": "boolean | undefined",
+            "simplifiedType": "boolean",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "items",
+            "description": "",
+            "type": "{ title: string; url: string; }[] | undefined",
+            "simplifiedType": "{ title: string; url: string; }[]",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          }
+        ]
+      }
+    ],
+    "SidebarProject": [
+      {
+        "id": "app-sidebar.tsx-SidebarProject",
+        "name": "SidebarProject",
+        "description": "A project (here a series), each with a menu of its own.",
+        "entries": [
+          {
+            "name": "name",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "url",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "icon",
+            "description": "",
+            "type": "React.ReactNode",
+            "simplifiedType": "React.ReactNode",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          }
+        ]
+      }
+    ],
+    "SidebarUser": [
+      {
+        "id": "app-sidebar.tsx-SidebarUser",
+        "name": "SidebarUser",
+        "description": "The signed-in user in the footer. With `avatar` empty (`\"\"`) the avatar shows their initials.",
+        "entries": [
+          {
+            "name": "name",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "email",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "avatar",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          }
+        ]
+      }
+    ],
+    "SiteHeaderCrumb": [
+      {
+        "id": "site-header.tsx-SiteHeaderCrumb",
+        "name": "SiteHeaderCrumb",
+        "description": "A step of the header's breadcrumb; the last is the current page and is not a link.",
+        "entries": [
+          {
+            "name": "title",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "url",
+            "description": "Its link; the last crumb, the current page, has none.",
+            "type": "string | undefined",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          }
+        ]
+      }
+    ],
+    "SiteHeaderProps": [
+      {
+        "id": "site-header.tsx-SiteHeaderProps",
+        "name": "SiteHeaderProps",
+        "entries": [
+          {
+            "name": "breadcrumbs",
+            "description": "Where the editor is, outermost first; none draws no breadcrumb.",
+            "type": "SiteHeaderCrumb[] | undefined",
+            "simplifiedType": "SiteHeaderCrumb[]",
+            "tags": [
+              {
+                "name": "default",
+                "text": "the sample's Moonlit Ronin › Storyboards"
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "searchLabel",
+            "description": "The search form's name for screen readers.",
+            "type": "string | undefined",
+            "simplifiedType": "string",
+            "tags": [
+              {
+                "name": "default",
+                "text": "\"Search the studio\""
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "searchPlaceholder",
+            "description": "The search field's placeholder.",
+            "type": "string | undefined",
+            "simplifiedType": "string",
+            "tags": [
+              {
+                "name": "default",
+                "text": "\"Search the studio...\""
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "onSearch",
+            "description": "Called with the query when the search is submitted, in place of the browser's submission.",
+            "type": "((query: string) => void) | undefined",
+            "simplifiedType": "(query: string) => void",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          }
+        ]
+      }
+    ]
+  },
   "signup-01": {
     "SignupFormProps": [
       {

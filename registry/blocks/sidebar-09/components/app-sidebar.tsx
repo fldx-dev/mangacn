@@ -21,7 +21,7 @@ import {
 } from "@/components/ui/sidebar";
 import { Switch } from "@/components/ui/switch";
 import { Link } from "@/lib/link";
-import { NavUser } from "./nav-user";
+import { NavUser, type NavUserActions } from "./nav-user";
 
 // Based on shadcn/ui sidebar-09 (MIT, https://ui.shadcn.com), base-nova style, fetched 2026-11-18.
 // Stock's nested sidebars, mail-style, with a manga studio's post in stock's shape: an icon rail
@@ -30,8 +30,47 @@ import { NavUser } from "./nav-user";
 // stock draws rules, a fill for the logo and a hover fill, mangacn's separators, an avatar and
 // an underline do, so every line is the items'.
 
+/** The studio at the top of the rail: its mark, name and plan, linking home. */
+export interface SidebarBrand {
+  name: string;
+  logo: React.ReactNode;
+  plan: string;
+  url: string;
+}
+
+/** The signed-in user at the foot of the rail. With `avatar` empty (`""`) it shows initials. */
+export interface SidebarUser {
+  name: string;
+  email: string;
+  avatar: string;
+}
+
+/** A mailbox on the rail. */
+export interface SidebarMailbox {
+  title: string;
+  url: string;
+  icon: React.ReactNode;
+  /** Open until another is chosen; else the first mailbox is. */
+  isActive?: boolean;
+}
+
+/** A letter in the open mailbox's list, a mail link; `email` keys it, so each needs its own. */
+export interface SidebarMail {
+  name: string;
+  email: string;
+  subject: string;
+  date: string;
+  teaser: string;
+}
+
 // This is sample data
 const data = {
+  brand: {
+    name: "Inkpot Studio",
+    logo: <PenToolIcon className="size-4" />,
+    plan: "Weekly serial",
+    url: "/",
+  },
   user: {
     name: "Hana Mori",
     email: "hana@example.com",
@@ -154,11 +193,67 @@ const data = {
   ],
 };
 
-export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
+// The sample's account menu is drawn whole, as stock draws it, so its items do nothing; once you
+// pass your own user, only the items you give a handler are drawn.
+const inert = () => {};
+const sampleUserActions: NavUserActions = {
+  onUpgrade: inert,
+  onAccount: inert,
+  onBilling: inert,
+  onNotifications: inert,
+  onLogout: inert,
+};
+
+export interface AppSidebarProps extends React.ComponentProps<typeof Sidebar> {
+  /**
+   * The rail's landmark name.
+   * @default "Mailboxes"
+   */
+  label?: string;
+  /** The studio at the top of the rail. @default the sample studio, linking to "/" */
+  brand?: SidebarBrand;
+  /** The mailboxes on the rail. @default Inbox, Drafts, Sent, Junk and Trash */
+  navMain?: SidebarMailbox[];
+  /**
+   * A mailbox was opened from the rail: load its letters into `mails`.
+   */
+  onMailboxChange?: (mailbox: SidebarMailbox) => void;
+  /**
+   * The open mailbox's letters. Without them the sample's letters are shuffled on each mailbox,
+   * as in stock.
+   * @default the sample letters
+   */
+  mails?: SidebarMail[];
+  /** The signed-in user. @default the sample artist */
+  user?: SidebarUser;
+  /**
+   * What the user menu's items do; only those given a handler are drawn.
+   * @default inert sample handlers while `user` is the sample, else none
+   */
+  userActions?: NavUserActions;
+}
+
+export function AppSidebar({
+  label = "Mailboxes",
+  brand = data.brand,
+  navMain = data.navMain,
+  onMailboxChange,
+  mails,
+  user,
+  userActions,
+  ...props
+}: AppSidebarProps) {
   // Note: I'm using state to show active item.
   // IRL you should use the url/router.
-  const [activeItem, setActiveItem] = React.useState(data.navMain[0]);
-  const [mails, setMails] = React.useState(data.mails);
+  // The open mailbox by title, so a new `navMain` keeps it while it is listed, else the one with
+  // `isActive`, else the first.
+  const [activeTitle, setActiveTitle] = React.useState<string>();
+  const activeItem =
+    navMain.find((item) => item.title === activeTitle) ??
+    navMain.find((item) => item.isActive) ??
+    navMain[0];
+  const [sampleMails, setSampleMails] = React.useState(data.mails);
+  const shownMails = mails ?? sampleMails;
   const { setOpen } = useSidebar();
   return (
     <Sidebar
@@ -172,21 +267,23 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       <Sidebar
         collapsible="none"
         role="navigation"
-        aria-label="Mailboxes"
+        aria-label={label}
         className="w-[calc(var(--sidebar-width-icon)+1px)]!"
       >
         <SidebarHeader>
           <SidebarMenu>
             <SidebarMenuItem>
-              <SidebarMenuButton size="lg" className="md:h-8 md:p-0" render={<Link href="/" />}>
+              <SidebarMenuButton
+                size="lg"
+                className="md:h-8 md:p-0"
+                render={<Link href={brand.url} />}
+              >
                 <Avatar>
-                  <AvatarFallback>
-                    <PenToolIcon className="size-4" />
-                  </AvatarFallback>
+                  <AvatarFallback>{brand.logo}</AvatarFallback>
                 </Avatar>
                 <div className="grid flex-1 text-left text-sm leading-tight">
-                  <span className="truncate font-medium">Inkpot Studio</span>
-                  <span className="truncate text-xs">Weekly serial</span>
+                  <span className="truncate font-medium">{brand.name}</span>
+                  <span className="truncate text-xs">{brand.plan}</span>
                 </div>
               </SidebarMenuButton>
             </SidebarMenuItem>
@@ -196,7 +293,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
           <SidebarGroup>
             <SidebarGroupContent className="px-1.5 md:px-0">
               <SidebarMenu>
-                {data.navMain.map((item) => (
+                {navMain.map((item) => (
                   <SidebarMenuItem key={item.title}>
                     <SidebarMenuButton
                       tooltip={{
@@ -204,9 +301,14 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                         hidden: false,
                       }}
                       onClick={() => {
-                        setActiveItem(item);
-                        const mail = [...data.mails].sort(() => Math.random() - 0.5);
-                        setMails(mail.slice(0, Math.max(5, Math.floor(Math.random() * 10) + 1)));
+                        setActiveTitle(item.title);
+                        onMailboxChange?.(item);
+                        if (!mails) {
+                          const mail = [...data.mails].sort(() => Math.random() - 0.5);
+                          setSampleMails(
+                            mail.slice(0, Math.max(5, Math.floor(Math.random() * 10) + 1)),
+                          );
+                        }
                         setOpen(true);
                       }}
                       isActive={activeItem?.title === item.title}
@@ -222,7 +324,10 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
           </SidebarGroup>
         </SidebarContent>
         <SidebarFooter>
-          <NavUser user={data.user} />
+          <NavUser
+            user={user ?? data.user}
+            {...(userActions ?? (user ? undefined : sampleUserActions))}
+          />
         </SidebarFooter>
       </Sidebar>
       <Separator orientation="vertical" className="hidden md:block" />
@@ -249,7 +354,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         <SidebarContent>
           <SidebarGroup className="px-0">
             <SidebarGroupContent>
-              {mails.map((mail, index) => (
+              {shownMails.map((mail, index) => (
                 <React.Fragment key={mail.email}>
                   {index > 0 ? <SidebarSeparator className="mx-0" /> : null}
                   <a

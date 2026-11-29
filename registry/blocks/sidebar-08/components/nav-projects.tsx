@@ -45,9 +45,18 @@ export interface NavProjectsActions {
 
 export interface NavProjectsProps extends NavProjectsActions {
   projects: NavProject[];
+  /** The group's label. */
+  label?: string;
 }
 
-export function NavProjects({ projects, onView, onShare, onDelete, onMore }: NavProjectsProps) {
+export function NavProjects({
+  projects,
+  label = "Projects",
+  onView,
+  onShare,
+  onDelete,
+  onMore,
+}: NavProjectsProps) {
   const { isMobile } = useSidebar();
   if (projects.length === 0) {
     return null;
@@ -55,7 +64,7 @@ export function NavProjects({ projects, onView, onShare, onDelete, onMore }: Nav
   const hasMenu = Boolean(onView || onShare || onDelete);
   return (
     <SidebarGroup className="group-data-[collapsible=icon]:hidden">
-      <SidebarGroupLabel>Projects</SidebarGroupLabel>
+      <SidebarGroupLabel>{label}</SidebarGroupLabel>
       <SidebarMenu>
         {projects.map((item) => (
           <SidebarMenuItem key={item.name}>

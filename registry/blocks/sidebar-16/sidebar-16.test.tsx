@@ -1,10 +1,14 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import type * as React from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { hasUseClientDirective } from "@/lib/registry/client";
 import { installedPageSource } from "@/lib/registry/page-source";
 import { expectNoA11yViolations, expectVariantsAccessible } from "@/lib/test/axe";
+import { SidebarProvider } from "@/registry/ui/sidebar/sidebar";
+import { AppSidebar } from "./components/app-sidebar";
+import { SiteHeader } from "./components/site-header";
 import Page from "./page";
 
 const source = (file: string) => readFileSync(path.join(__dirname, file), "utf8");
@@ -120,6 +124,195 @@ describe("sidebar-16 page", () => {
 
   it("has no axe violations as a whole page", async () => {
     await expectNoA11yViolations(<Page />);
+  });
+});
+
+describe("sidebar-16 data", () => {
+  const projects = [
+    { name: "Comet Run", url: "/comet", icon: <span /> },
+    { name: "Tide Line", url: "/tide", icon: <span /> },
+  ];
+  const user = { name: "Sora Ito", email: "sora@example.com", avatar: "" };
+  const shell = (props: React.ComponentProps<typeof AppSidebar>) => (
+    <SidebarProvider>
+      <AppSidebar {...props} />
+    </SidebarProvider>
+  );
+  const groupLabels = () =>
+    [...document.querySelectorAll('[data-slot="sidebar-group-label"]')].map((l) => l.textContent);
+  const menuItems = (menu: HTMLElement) =>
+    within(menu)
+      .getAllByRole("menuitem")
+      .map((i) => i.textContent);
+
+  it("draws the brand, label, sections, series, links and user it is given", () => {
+    render(
+      shell({
+        label: "Workspace",
+        brand: { name: "Comet Works", logo: <span />, plan: "Free", url: "/home" },
+        navMain: [{ title: "Boards", url: "/boards", icon: <span />, items: [] }],
+        navMainLabel: "Work",
+        projects,
+        projectsLabel: "Projects",
+        navSecondary: [{ title: "Help", url: "/help", icon: <span /> }],
+        user,
+      }),
+    );
+    expect(screen.getByRole("navigation", { name: "Workspace" })).toBeTruthy();
+    expect(screen.getByRole("link", { name: /Comet Works/ }).getAttribute("href")).toBe("/home");
+    expect(screen.getByRole("link", { name: "Boards" }).getAttribute("href")).toBe("/boards");
+    expect(screen.queryByRole("button", { name: "Toggle Boards" })).toBeNull();
+    expect(screen.getByRole("link", { name: "Tide Line" }).getAttribute("href")).toBe("/tide");
+    expect(screen.getByRole("link", { name: "Help" }).getAttribute("href")).toBe("/help");
+    expect(screen.getByText("Sora Ito")).toBeTruthy();
+    expect(groupLabels()).toEqual(["Work", "Projects"]);
+    expect(screen.queryByText("Moonlit Ronin")).toBeNull();
+  });
+
+  it("draws the sample's menus whole by default: every series item, More, every account item", async () => {
+    render(<Page />);
+    expect(groupLabels()).toEqual(["Studio", "Series"]);
+    expect(screen.getByRole("button", { name: "More" })).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "More for Moonlit Ronin" }));
+    const projectMenu = await screen.findByRole("menu");
+    expect(menuItems(projectMenu)).toEqual(["View Series", "Share Series", "Delete Series"]);
+    fireEvent.keyDown(projectMenu, { key: "Escape" });
+    fireEvent.click(screen.getByRole("button", { name: /Hana Mori/ }));
+    const userMenu = await screen.findByRole("menu", {}, { timeout: 2000 });
+    expect(menuItems(userMenu)).toEqual([
+      "Upgrade to Pro",
+      "Account",
+      "Billing",
+      "Notifications",
+      "Log out",
+    ]);
+  });
+
+  it("hides the series group and the secondary links when their arrays are empty", () => {
+    render(shell({ projects: [], navSecondary: [] }));
+    expect(groupLabels()).toEqual(["Studio"]);
+    expect(screen.queryByRole("button", { name: "More" })).toBeNull();
+    expect(screen.queryByRole("link", { name: "Support" })).toBeNull();
+  });
+
+  it("draws no series menu and no More row for your projects without handlers", () => {
+    render(shell({ projects }));
+    expect(screen.getByRole("link", { name: "Comet Run" })).toBeTruthy();
+    expect(screen.queryByRole("button", { name: /More for/ })).toBeNull();
+    expect(screen.queryByRole("button", { name: "More" })).toBeNull();
+  });
+
+  it("runs View, Share and Delete each with the project its menu was opened from, and More", async () => {
+    const onView = vi.fn();
+    const onShare = vi.fn();
+    const onDelete = vi.fn();
+    const onMore = vi.fn();
+    render(shell({ projects, projectActions: { onView, onShare, onDelete, onMore } }));
+    const cases = [
+      [onView, "View Series", projects[0]],
+      [onShare, "Share Series", projects[1]],
+      [onDelete, "Delete Series", projects[0]],
+    ] as const;
+    for (const [handler, name, project] of cases) {
+      fireEvent.click(screen.getByRole("button", { name: `More for ${project.name}` }));
+      fireEvent.click(await screen.findByRole("menuitem", { name }));
+      expect(handler, name).toHaveBeenCalledTimes(1);
+      expect(handler, name).toHaveBeenCalledWith(project);
+    }
+    fireEvent.click(screen.getByRole("button", { name: "More" }));
+    expect(onMore).toHaveBeenCalledTimes(1);
+  });
+
+  it("draws only the series items given a handler, the separator only before Delete", async () => {
+    render(shell({ projects, projectActions: { onShare: vi.fn() } }));
+    fireEvent.click(screen.getByRole("button", { name: "More for Comet Run" }));
+    const menu = await screen.findByRole("menu");
+    expect(menuItems(menu)).toEqual(["Share Series"]);
+    expect(menu.querySelector('[data-slot="dropdown-menu-separator"]')).toBeNull();
+  });
+
+  it("draws only the account items given a handler, and runs them", async () => {
+    const onAccount = vi.fn();
+    const onLogout = vi.fn();
+    render(shell({ user, userActions: { onAccount, onLogout } }));
+    fireEvent.click(screen.getByRole("button", { name: /Sora Ito/ }));
+    const menu = await screen.findByRole("menu");
+    expect(menuItems(menu)).toEqual(["Account", "Log out"]);
+    fireEvent.click(within(menu).getByRole("menuitem", { name: "Log out" }));
+    expect(onLogout).toHaveBeenCalledTimes(1);
+    expect(onAccount).not.toHaveBeenCalled();
+  });
+
+  it("shows your user as a plain row without a menu when no account item has a handler", async () => {
+    render(shell({ user }));
+    expect(screen.getByText("Sora Ito")).toBeTruthy();
+    expect(screen.queryByRole("button", { name: /Sora Ito/ })).toBeNull();
+    cleanup();
+    await expectNoA11yViolations(shell({ user }));
+  });
+
+  it("follows changed projects, user and breadcrumbs", () => {
+    const { rerender } = render(shell({ projects, user }));
+    rerender(
+      shell({
+        projects: [{ name: "Night Bus", url: "/bus", icon: <span /> }],
+        user: { ...user, name: "Mio Hara" },
+      }),
+    );
+    expect(screen.getByRole("link", { name: "Night Bus" })).toBeTruthy();
+    expect(screen.queryByRole("link", { name: "Comet Run" })).toBeNull();
+    expect(screen.getByText("Mio Hara")).toBeTruthy();
+    const header = (breadcrumbs: React.ComponentProps<typeof SiteHeader>["breadcrumbs"]) => (
+      <SidebarProvider>
+        <SiteHeader breadcrumbs={breadcrumbs} />
+      </SidebarProvider>
+    );
+    cleanup();
+    const view = render(header([{ title: "Inks" }]));
+    view.rerender(header([{ title: "Tones" }]));
+    const crumbs = screen.getByRole("navigation", { name: "breadcrumb" });
+    expect(within(crumbs).getByText("Tones").getAttribute("aria-current")).toBe("page");
+    expect(within(crumbs).queryByText("Inks")).toBeNull();
+  });
+
+  it("names the search and hands onSearch the query instead of submitting", () => {
+    const onSearch = vi.fn();
+    render(
+      <SidebarProvider>
+        <SiteHeader searchLabel="Search files" searchPlaceholder="Find…" onSearch={onSearch} />
+      </SidebarProvider>,
+    );
+    const form = screen.getByRole("form", { name: "Search files" });
+    const field = within(form).getByRole("textbox", { name: "Search" });
+    expect(field.getAttribute("placeholder")).toBe("Find…");
+    fireEvent.change(field, { target: { value: "ronin" } });
+    fireEvent.submit(form);
+    expect(onSearch).toHaveBeenCalledWith("ronin");
+  });
+
+  it("draws the breadcrumb it is given, the last crumb the page, and none for an empty one", () => {
+    const header = (breadcrumbs: React.ComponentProps<typeof SiteHeader>["breadcrumbs"]) => (
+      <SidebarProvider>
+        <SiteHeader breadcrumbs={breadcrumbs} />
+      </SidebarProvider>
+    );
+    render(
+      header([
+        { title: "Comet Run", url: "/comet" },
+        { title: "Chapter 2", url: "/comet/2" },
+        { title: "Inks" },
+      ]),
+    );
+    const crumbs = screen.getByRole("navigation", { name: "breadcrumb" });
+    // The page is stock's disabled `role="link"` span, so only the steps before it have an href.
+    expect([...crumbs.querySelectorAll("a[href]")].map((l) => l.getAttribute("href"))).toEqual([
+      "/comet",
+      "/comet/2",
+    ]);
+    expect(within(crumbs).getByText("Inks").getAttribute("aria-current")).toBe("page");
+    cleanup();
+    render(header([]));
+    expect(screen.queryByRole("navigation", { name: "breadcrumb" })).toBeNull();
   });
 });
 

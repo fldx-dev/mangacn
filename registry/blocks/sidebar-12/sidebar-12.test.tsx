@@ -1,10 +1,13 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import type * as React from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { hasUseClientDirective } from "@/lib/registry/client";
 import { installedPageSource } from "@/lib/registry/page-source";
 import { expectNoA11yViolations, expectVariantsAccessible } from "@/lib/test/axe";
+import { SidebarProvider } from "@/registry/ui/sidebar/sidebar";
+import { AppSidebar } from "./components/app-sidebar";
 import Page from "./page";
 
 const source = (file: string) => readFileSync(path.join(__dirname, file), "utf8");
@@ -110,6 +113,103 @@ describe("sidebar-12 page", () => {
 
   it("has no axe violations as a whole page", async () => {
     await expectNoA11yViolations(<Page />);
+  });
+});
+
+describe("sidebar-12 data", () => {
+  const user = { name: "Sora Ito", email: "sora@example.com", avatar: "" };
+  const calendars = [
+    { name: "Work", items: [{ name: "Deadlines", checked: true }, { name: "Meetings" }] },
+    { name: "Home", items: [{ name: "Birthdays" }] },
+  ];
+  const shell = (props: React.ComponentProps<typeof AppSidebar>) => (
+    <SidebarProvider>
+      <AppSidebar {...props} />
+    </SidebarProvider>
+  );
+  const ticked = (name: string) =>
+    screen.getByText(name).closest("li")?.querySelector("svg")?.getAttribute("class");
+
+  it("draws the label, user and calendars it is given, ticking the checked ones", () => {
+    render(shell({ label: "Agenda", user, calendars }));
+    expect(screen.getByRole("navigation", { name: "Agenda" })).toBeTruthy();
+    expect(screen.getByText("Sora Ito")).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Work" }).getAttribute("aria-expanded")).toBe("true");
+    expect(ticked("Deadlines")).toContain("lucide-square-check");
+    expect(ticked("Meetings")).not.toContain("lucide-square-check");
+    expect(screen.queryByRole("button", { name: "Studio" })).toBeNull();
+  });
+
+  it("draws your calendars as plain rows without onCalendarToggle, buttons with it; the sample's as buttons", async () => {
+    render(shell({ calendars }));
+    expect(screen.queryByRole("button", { name: "Deadlines" })).toBeNull();
+    expect(screen.getByText("Deadlines").closest("li > div")?.className).not.toMatch(/hover:/);
+    cleanup();
+    await expectNoA11yViolations(shell({ calendars }));
+    cleanup();
+    render(shell({ calendars, onCalendarToggle: vi.fn() }));
+    expect(screen.getByRole("button", { name: "Deadlines" })).toBeTruthy();
+    cleanup();
+    render(<Page />);
+    expect(screen.getByRole("button", { name: "Serial deadlines" })).toBeTruthy();
+  });
+
+  it("draws New Calendar and the whole account menu for the sample, not for yours without handlers", async () => {
+    render(<Page />);
+    expect(screen.getByRole("button", { name: "New Calendar" })).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: /Hana Mori/ }));
+    const menu = await screen.findByRole("menu", {}, { timeout: 2000 });
+    expect(within(menu).getAllByRole("menuitem")).toHaveLength(5);
+    cleanup();
+    render(shell({ user, calendars }));
+    expect(screen.queryByRole("button", { name: "New Calendar" })).toBeNull();
+    expect(screen.queryByRole("button", { name: /Sora Ito/ })).toBeNull();
+  });
+
+  it("hides the calendar groups, and the rule above them, when calendars is empty", () => {
+    render(shell({ calendars: [] }));
+    expect(screen.queryByRole("button", { name: "Studio" })).toBeNull();
+    const content = document.querySelector('[data-slot="sidebar-content"]') as HTMLElement;
+    expect(content.querySelector('[data-slot="sidebar-separator"]')).toBeNull();
+  });
+
+  it("runs onCalendarToggle with the group and the calendar, and onNewCalendar", () => {
+    const onCalendarToggle = vi.fn();
+    const onNewCalendar = vi.fn();
+    render(shell({ calendars, onCalendarToggle, onNewCalendar }));
+    fireEvent.click(screen.getByRole("button", { name: "Meetings" }));
+    expect(onCalendarToggle).toHaveBeenCalledWith(calendars[0], calendars[0].items[1]);
+    fireEvent.click(screen.getByRole("button", { name: "New Calendar" }));
+    expect(onNewCalendar).toHaveBeenCalledTimes(1);
+  });
+
+  it("draws only the account items given a handler, and runs them", async () => {
+    const onLogout = vi.fn();
+    render(shell({ user, userActions: { onLogout } }));
+    fireEvent.click(screen.getByRole("button", { name: /Sora Ito/ }));
+    const menu = await screen.findByRole("menu");
+    expect(
+      within(menu)
+        .getAllByRole("menuitem")
+        .map((i) => i.textContent),
+    ).toEqual(["Log out"]);
+    fireEvent.click(within(menu).getByRole("menuitem", { name: "Log out" }));
+    expect(onLogout).toHaveBeenCalledTimes(1);
+  });
+
+  it("follows a changed date, reports the picked day and opens on today's month", () => {
+    const onDateChange = vi.fn();
+    const today = new Date(2027, 2, 3);
+    const { rerender } = render(shell({ today, date: new Date(2027, 2, 10), onDateChange }));
+    expect(screen.getByRole("grid").getAttribute("aria-label")).toMatch(/March 2027/);
+    const march = (n: number) =>
+      screen.getByRole("button", { name: new RegExp(`March ${n}, 2027`) });
+    expect(march(10).dataset.selectedSingle).toBe("true");
+    rerender(shell({ today, date: new Date(2027, 2, 15), onDateChange }));
+    expect(march(15).dataset.selectedSingle).toBe("true");
+    expect(march(10).dataset.selectedSingle).not.toBe("true");
+    fireEvent.click(march(20));
+    expect(onDateChange).toHaveBeenCalledWith(new Date(2027, 2, 20));
   });
 });
 

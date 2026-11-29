@@ -20,8 +20,22 @@ import { Link } from "@/lib/link";
 // its pages beneath it on the submenu's ink guide rule. No state of its own, so no client
 // directive: the sidebar primitive it renders is the client part.
 
+/** A page of a section, a link; `isActive` marks the current page. */
+export interface SidebarPage {
+  title: string;
+  url: string;
+  isActive?: boolean;
+}
+
+/** A section of the contents: a link, with its pages beneath it. */
+export interface SidebarSection {
+  title: string;
+  url: string;
+  items?: SidebarPage[];
+}
+
 // This is sample data.
-const data = {
+const data: { navMain: SidebarSection[] } = {
   navMain: [
     {
       title: "Getting started",
@@ -161,40 +175,62 @@ const data = {
   ],
 };
 
+export interface AppSidebarProps extends React.ComponentProps<typeof Sidebar> {
+  /**
+   * The landmark's name.
+   * @default "Table of contents"
+   */
+  label?: string;
+  /** The sections with their pages; the group is not drawn when empty. @default the handbook */
+  navMain?: SidebarSection[];
+  /**
+   * The group's label.
+   * @default "Table of Contents"
+   */
+  navMainLabel?: string;
+}
+
 // The sidebar is the page's navigation landmark, named, so nothing on the page sits outside one
 // (the inset beside it is the `main`); on a phone it is the sheet, a dialog named "Sidebar".
-export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
+export function AppSidebar({
+  label = "Table of contents",
+  navMain = data.navMain,
+  navMainLabel = "Table of Contents",
+  ...props
+}: AppSidebarProps) {
   return (
-    <Sidebar role="navigation" aria-label="Table of contents" {...props}>
+    <Sidebar role="navigation" aria-label={label} {...props}>
       <SidebarContent>
-        <SidebarGroup>
-          <SidebarGroupLabel>Table of Contents</SidebarGroupLabel>
-          <SidebarGroupContent>
-            <SidebarMenu>
-              {data.navMain.map((item) => (
-                <SidebarMenuItem key={item.title}>
-                  <SidebarMenuButton render={<Link href={item.url} className="font-medium" />}>
-                    {item.title}
-                  </SidebarMenuButton>
-                  {item.items?.length ? (
-                    <SidebarMenuSub>
-                      {item.items.map((item) => (
-                        <SidebarMenuSubItem key={item.title}>
-                          <SidebarMenuSubButton
-                            isActive={item.isActive}
-                            render={<Link href={item.url} />}
-                          >
-                            {item.title}
-                          </SidebarMenuSubButton>
-                        </SidebarMenuSubItem>
-                      ))}
-                    </SidebarMenuSub>
-                  ) : null}
-                </SidebarMenuItem>
-              ))}
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
+        {navMain.length > 0 ? (
+          <SidebarGroup>
+            <SidebarGroupLabel>{navMainLabel}</SidebarGroupLabel>
+            <SidebarGroupContent>
+              <SidebarMenu>
+                {navMain.map((item) => (
+                  <SidebarMenuItem key={item.title}>
+                    <SidebarMenuButton render={<Link href={item.url} className="font-medium" />}>
+                      {item.title}
+                    </SidebarMenuButton>
+                    {item.items?.length ? (
+                      <SidebarMenuSub>
+                        {item.items.map((item) => (
+                          <SidebarMenuSubItem key={item.title}>
+                            <SidebarMenuSubButton
+                              isActive={item.isActive}
+                              render={<Link href={item.url} />}
+                            >
+                              {item.title}
+                            </SidebarMenuSubButton>
+                          </SidebarMenuSubItem>
+                        ))}
+                      </SidebarMenuSub>
+                    ) : null}
+                  </SidebarMenuItem>
+                ))}
+              </SidebarMenu>
+            </SidebarGroupContent>
+          </SidebarGroup>
+        ) : null}
       </SidebarContent>
       <SidebarRail />
     </Sidebar>
