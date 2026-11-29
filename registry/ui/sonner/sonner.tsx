@@ -99,8 +99,24 @@ function keyFor(toast: HTMLElement) {
   return key;
 }
 
-const Toaster = ({ ...props }: ToasterProps) => {
-  const { theme = "system" } = useTheme();
+// Without a next-themes provider, follow the `.dark` class the mangacn theme switches on.
+function subscribeToDarkClass(onChange: () => void) {
+  const observer = new MutationObserver(onChange);
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+  return () => observer.disconnect();
+}
+const darkClassTheme = () =>
+  document.documentElement.classList.contains("dark") ? "dark" : "light";
+
+const Toaster = ({ theme: themeProp, ...props }: ToasterProps) => {
+  // next-themes returns an empty `themes` list only when no ThemeProvider is above.
+  const { theme: providerTheme = "system", themes } = useTheme();
+  const classTheme = React.useSyncExternalStore(
+    subscribeToDarkClass,
+    darkClassTheme,
+    () => "light",
+  );
+  const theme = themeProp ?? (themes.length > 0 ? providerTheme : classTheme);
   const [section, setSection] = React.useState<HTMLElement | null>(null);
   const toasts = useToastElements(section);
 

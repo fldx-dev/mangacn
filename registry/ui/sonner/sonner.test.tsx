@@ -1,11 +1,12 @@
 import { act, cleanup, render, screen, waitFor } from "@testing-library/react";
+import { ThemeProvider } from "next-themes";
 import { toast } from "sonner";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { expectVariantsAccessible } from "@/lib/test/axe";
 import { stubResizeObserver } from "@/lib/test/resize-observer";
 import { Toaster } from "./sonner";
 
-// jsdom has no matchMedia; sonner reads it for `theme="system"` (no next-themes provider here).
+// jsdom has no matchMedia; sonner and next-themes read it for `theme="system"`.
 beforeEach(() => {
   vi.stubGlobal(
     "matchMedia",
@@ -151,6 +152,55 @@ describe("Sonner", () => {
     expect(element.dataset.xPosition).toBe("center");
     const close = screen.getByRole("button", { name: "Close toast" });
     expect(frameOf(close)?.getAttribute("data-shape")).toBe("ellipse");
+  });
+
+  describe("theme", () => {
+    afterEach(() => {
+      const html = document.documentElement;
+      html.classList.remove("dark");
+      html.removeAttribute("data-theme");
+      html.style.colorScheme = "";
+    });
+
+    const toasterTheme = async () => {
+      act(() => {
+        toast("Themed");
+      });
+      const [element] = await framedToasts(1);
+      return element.closest("[data-sonner-toaster]")?.getAttribute("data-sonner-theme");
+    };
+
+    it("without a ThemeProvider follows the .dark class on <html>, light by default", async () => {
+      render(<Toaster />);
+      expect(await toasterTheme()).toBe("light");
+      act(() => {
+        document.documentElement.classList.add("dark");
+      });
+      await waitFor(() =>
+        expect(
+          document.querySelector("[data-sonner-toaster]")?.getAttribute("data-sonner-theme"),
+        ).toBe("dark"),
+      );
+    });
+
+    it("uses the ThemeProvider's theme when one is above it", async () => {
+      render(
+        <ThemeProvider defaultTheme="dark" enableSystem={false}>
+          <Toaster />
+        </ThemeProvider>,
+      );
+      expect(await toasterTheme()).toBe("dark");
+    });
+
+    it("lets an explicit theme prop win over the ThemeProvider and the .dark class", async () => {
+      document.documentElement.classList.add("dark");
+      render(
+        <ThemeProvider defaultTheme="dark" enableSystem={false}>
+          <Toaster theme="light" />
+        </ThemeProvider>,
+      );
+      expect(await toasterTheme()).toBe("light");
+    });
   });
 
   // Every variant fires its toasts on mount; axe runs once they are on the page.
