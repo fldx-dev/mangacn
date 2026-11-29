@@ -1,3 +1,4 @@
+import type { BaseUIEvent } from "@base-ui/react/types";
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import type * as React from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -261,50 +262,70 @@ describe("Sidebar", () => {
       expect(isOpen()).toBe(false);
     });
 
-    it("stays open on a modifier-click, a new tab, a prevented click and a plain button", async () => {
-      await openSheet(
-        <Menu>
-          <SidebarMenuButton render={<a href="#home" />}>Home</SidebarMenuButton>
-          <SidebarMenuButton render={<a href="#tab" target="_blank" rel="noreferrer" />}>
-            Tab
-          </SidebarMenuButton>
-          <SidebarMenuButton
-            render={<RouterLink href="#kept" />}
-            onClick={(event) => event.preventDefault()}
-          >
-            Kept
-          </SidebarMenuButton>
-          <SidebarMenuButton>Filter</SidebarMenuButton>
-        </Menu>,
+    async function clickKeepsOpen(link: React.ReactElement, init?: MouseEventInit) {
+      await openSheet(<Menu>{link}</Menu>);
+      expect(isOpen()).toBe(true);
+      fireEvent.click(
+        document.querySelector('[data-slot="sidebar-menu-button"]') as HTMLElement,
+        init,
       );
-      const home = screen.getByRole("link", { name: "Home" });
-      fireEvent.click(home, { ctrlKey: true });
-      fireEvent.click(home, { metaKey: true });
-      fireEvent.click(home, { shiftKey: true });
-      fireEvent.click(screen.getByRole("link", { name: "Tab" }));
-      fireEvent.click(screen.getByRole("link", { name: "Kept" }));
-      fireEvent.click(screen.getByRole("button", { name: "Filter" }));
       await act(async () => {});
       expect(isOpen()).toBe(true);
+    }
+
+    it.each([
+      ["a ctrl-click", { ctrlKey: true }],
+      ["a meta-click", { metaKey: true }],
+      ["a shift-click", { shiftKey: true }],
+      ["an alt-click", { altKey: true }],
+      ["a middle click", { button: 1 }],
+    ])("stays open on %s", async (_, init) => {
+      await clickKeepsOpen(
+        <SidebarMenuButton render={<a href="#home" />}>Home</SidebarMenuButton>,
+        init,
+      );
+    });
+
+    it("stays open on a new-tab link", async () => {
+      await clickKeepsOpen(
+        <SidebarMenuButton render={<a href="#tab" target="_blank" rel="noreferrer" />}>
+          Tab
+        </SidebarMenuButton>,
+      );
+    });
+
+    it("stays open on a download link", async () => {
+      await clickKeepsOpen(
+        <SidebarMenuButton render={<a href="#file" download />}>File</SidebarMenuButton>,
+      );
+    });
+
+    it("stays open when the link's onClick prevents the default", async () => {
+      await clickKeepsOpen(
+        <SidebarMenuButton
+          render={<RouterLink href="#kept" />}
+          onClick={(event) => event.preventDefault()}
+        >
+          Kept
+        </SidebarMenuButton>,
+      );
+    });
+
+    it("stays open on a menu button that is not a link", async () => {
+      await clickKeepsOpen(<SidebarMenuButton>Filter</SidebarMenuButton>);
     });
 
     it("stays open when the link's onClick calls preventBaseUIHandler", async () => {
-      await openSheet(
-        <Menu>
-          <SidebarMenuButton
-            render={<RouterLink href="#keep" />}
-            // mergeProps adds the method at run time; the prop's type is React's plain event.
-            onClick={(event) =>
-              (event as typeof event & { preventBaseUIHandler: () => void }).preventBaseUIHandler()
-            }
-          >
-            Keep
-          </SidebarMenuButton>
-        </Menu>,
+      await clickKeepsOpen(
+        <SidebarMenuButton
+          render={<RouterLink href="#keep" />}
+          onClick={(event: BaseUIEvent<React.MouseEvent<HTMLButtonElement>>) =>
+            event.preventBaseUIHandler()
+          }
+        >
+          Keep
+        </SidebarMenuButton>,
       );
-      fireEvent.click(screen.getByRole("link", { name: "Keep" }));
-      await act(async () => {});
-      expect(isOpen()).toBe(true);
     });
 
     it("leaves the desktop sidebar alone", () => {

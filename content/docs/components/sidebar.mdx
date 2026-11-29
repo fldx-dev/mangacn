@@ -14,7 +14,7 @@ The app's side navigation for a reader or a library: a paper rail with one hand-
 
 ## Variants
 
-Each example fills its own stage, since a sidebar takes the whole window. In an app the page beside it goes in `SidebarInset`, a `main`; the examples use a `div`, because the stage around them is already the page's main. Below 768 px the rail becomes a sheet behind the trigger, and a link in `SidebarMenuButton` or `SidebarMenuSubButton` closes the sheet as it navigates, so a sidebar in a persistent layout does not stay open over the next page. A modifier-click, a `target="_blank"` link, a button and a click whose default is prevented keep it open; to navigate with the sheet still open, call `event.preventBaseUIHandler()` in the link's `onClick`.
+Each example fills its own stage, since a sidebar takes the whole window. In an app the page beside it goes in `SidebarInset`, a `main`; the examples use a `div`, because the stage around them is already the page's main. Below 768 px the rail becomes a sheet behind the trigger.
 
 A library with an active row, a badge, a chapter sub-menu, a footer and the rail, beside a page.
 
@@ -27,6 +27,23 @@ A studio's tools with `collapsible="icon"`, folded to a strip of icons that name
 `variant="floating"`, the sidebar as a heavy-outlined paper card off the window's edge, with a search field and a hand-drawn separator. `variant="inset"` draws that card around the page in `SidebarInset` instead.
 
 <VariantFrame item="sidebar" variant="floating" />
+
+## On a phone
+
+A link in `SidebarMenuButton` or `SidebarMenuSubButton` closes the sheet as it navigates, so a sidebar in a persistent layout does not stay open over the next page. A modifier-click, a middle click, a `target="_blank"` or `download` link, a button and a click whose default is prevented keep it open. The sheet closes on the click itself, so a navigation cancelled after it (a `next/link` `onNavigate` that calls `preventDefault()`, a router-level blocker) still closes it. To navigate with the sheet still open, call `preventBaseUIHandler()` on the event in the link's `onClick`; Base UI adds it at run time and types it as `BaseUIEvent`:
+
+```tsx
+import type { BaseUIEvent } from "@base-ui/react/types";
+
+<SidebarMenuButton
+  render={<Link href="/settings" />}
+  onClick={(event: BaseUIEvent<React.MouseEvent<HTMLButtonElement>>) =>
+    event.preventBaseUIHandler()
+  }
+>
+  Settings
+</SidebarMenuButton>
+```
 
 ## Props
 
