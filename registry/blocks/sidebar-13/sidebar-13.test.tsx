@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { hasUseClientDirective } from "@/lib/registry/client";
 import { installedPageSource } from "@/lib/registry/page-source";
 import { expectNoA11yViolations, expectVariantsAccessible } from "@/lib/test/axe";
+import { SettingsDialog } from "./components/settings-dialog";
 import Page from "./page";
 
 const source = (file: string) => readFileSync(path.join(__dirname, file), "utf8");
@@ -64,6 +65,80 @@ describe("sidebar-13 page", () => {
 
   it("has no axe violations with the settings open", async () => {
     await expectNoA11yViolations(<Page />, openDialog);
+  });
+});
+
+describe("sidebar-13 data", () => {
+  const sections = [
+    { name: "Profile", icon: <span /> },
+    { name: "Privacy", icon: <span /> },
+  ];
+
+  it("draws the sections, title, description, button and content it is given", async () => {
+    render(
+      <SettingsDialog
+        sections={sections}
+        activeSection="Privacy"
+        title="Preferences"
+        description="Your account's preferences."
+        triggerLabel="Preferences…"
+      >
+        <p>Privacy form</p>
+      </SettingsDialog>,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Preferences…" }));
+    const dialog = await screen.findByRole("dialog", { name: "Preferences" });
+    expect(dialog.getAttribute("aria-describedby")).toBeTruthy();
+    expect(within(dialog).getByText("Your account's preferences.")).toBeTruthy();
+    const nav = within(dialog).getByRole("navigation", { name: "Settings sections" });
+    expect(
+      within(nav)
+        .getAllByRole("link")
+        .map((l) => l.textContent),
+    ).toEqual(["Profile", "Privacy"]);
+    expect(within(nav).getByRole("link", { name: "Privacy" }).getAttribute("data-active")).not.toBe(
+      null,
+    );
+    const crumbs = within(dialog).getByRole("navigation", { name: "breadcrumb" });
+    expect(crumbs.textContent).toContain("Preferences");
+    expect(crumbs.textContent).toContain("Privacy");
+    expect(within(dialog).getByText("Privacy form")).toBeTruthy();
+    expect(dialog.querySelector('[data-slot="panel"]')).toBeNull();
+  });
+
+  it("runs onSectionChange with the section, and follows a changed activeSection", async () => {
+    const onSectionChange = vi.fn();
+    const { rerender } = render(
+      <SettingsDialog
+        sections={sections}
+        activeSection="Profile"
+        onSectionChange={onSectionChange}
+      />,
+    );
+    const dialog = await openDialog();
+    // The breadcrumb's page is a disabled link too; the sections are the sidebar's.
+    const link = (name: string) =>
+      within(within(dialog).getByRole("navigation", { name: "Settings sections" })).getByRole(
+        "link",
+        { name },
+      );
+    fireEvent.click(link("Privacy"));
+    expect(onSectionChange).toHaveBeenCalledWith(sections[1]);
+    rerender(
+      <SettingsDialog
+        sections={sections}
+        activeSection="Privacy"
+        onSectionChange={onSectionChange}
+      />,
+    );
+    expect(link("Privacy").getAttribute("data-active")).not.toBeNull();
+    expect(link("Profile").hasAttribute("data-active")).toBe(false);
+  });
+
+  it("draws no section sidebar when sections is empty", async () => {
+    render(<SettingsDialog sections={[]} />);
+    const dialog = await openDialog();
+    expect(within(dialog).queryByRole("navigation", { name: "Settings sections" })).toBeNull();
   });
 });
 
