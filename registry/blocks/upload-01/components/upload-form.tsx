@@ -111,18 +111,8 @@ export function UploadForm({ series, onPublish, className, ...props }: UploadFor
   // A new key per announcement, so the same text twice is announced twice.
   const [announcement, setAnnouncement] = React.useState({ key: 0, text: "" });
   const announce = (text: string) => setAnnouncement((last) => ({ key: last.key + 1, text }));
-  // What was last published, so the visible confirmation shows until the next edit.
-  const [published, setPublished] = React.useState<{
-    seriesId: string;
-    chapter: number;
-    title: string;
-    files: File[];
-  }>();
-  const publishedShown =
-    published?.seriesId === seriesId &&
-    published.chapter === chapter &&
-    published.title === title &&
-    published.files === files;
+  // Shown beside Publish until the next edit, so sighted users see the publish too.
+  const [published, setPublished] = React.useState(false);
 
   const stopTimer = React.useCallback(() => {
     if (timer.current !== null) clearInterval(timer.current);
@@ -190,11 +180,13 @@ export function UploadForm({ series, onPublish, className, ...props }: UploadFor
   };
 
   const changeFiles = (next: File[]) => {
+    setPublished(false);
     setFiles(next);
     setUploads((current) => new Map(next.map((file) => [file, current.get(file) ?? IDLE])));
   };
 
   const changeSeries = (next: string) => {
+    setPublished(false);
     setSeriesId(next);
     const picked = series.find((entry) => entry.id === next);
     if (picked) setChapter(picked.nextChapter);
@@ -204,7 +196,7 @@ export function UploadForm({ series, onPublish, className, ...props }: UploadFor
     event.preventDefault();
     const found = validateChapter(chapter, title);
     setErrors(found);
-    setPublished(undefined);
+    setPublished(false);
     const first = (["chapter", "title"] as const).find((key) => found[key]);
     if (first) {
       focus(first);
@@ -213,7 +205,7 @@ export function UploadForm({ series, onPublish, className, ...props }: UploadFor
     const number = chapter as number;
     onPublish?.({ seriesId, chapter: number, title: title.trim() }, files);
     announce(`Chapter ${number} published`);
-    setPublished({ seriesId, chapter: number, title, files });
+    setPublished(true);
   };
 
   const describedBy = (name: string, error?: string) =>
@@ -278,7 +270,10 @@ export function UploadForm({ series, onPublish, className, ...props }: UploadFor
                         required
                         locale="en-US"
                         value={chapter}
-                        onValueChange={setChapter}
+                        onValueChange={(next) => {
+                          setPublished(false);
+                          setChapter(next);
+                        }}
                         aria-invalid={errors.chapter ? true : undefined}
                         aria-describedby={describedBy("chapter", errors.chapter)}
                       />
@@ -295,7 +290,10 @@ export function UploadForm({ series, onPublish, className, ...props }: UploadFor
                       required
                       autoComplete="off"
                       value={title}
-                      onChange={(event) => setTitle(event.target.value)}
+                      onChange={(event) => {
+                        setPublished(false);
+                        setTitle(event.target.value);
+                      }}
                       aria-invalid={errors.title ? true : undefined}
                       aria-describedby={describedBy("title", errors.title)}
                     />
@@ -395,7 +393,7 @@ export function UploadForm({ series, onPublish, className, ...props }: UploadFor
                 Publish
               </Button>
               {/* Last in the DOM, first on screen: col-reverse on phones, order-first from sm. */}
-              {publishedShown ? (
+              {published ? (
                 <p
                   data-slot="upload-published"
                   className="text-sm font-medium sm:order-first sm:mr-auto"

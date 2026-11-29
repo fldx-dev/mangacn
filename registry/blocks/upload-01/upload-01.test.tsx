@@ -155,6 +155,9 @@ describe("UploadForm: the upload", () => {
     expect(published()?.classList.contains("sr-only")).toBe(false);
     fireEvent.change(screen.getByLabelText(/Title/), { target: { value: "The last stop!" } });
     expect(published()).toBeNull();
+    // Typing the published title back does not bring the confirmation back.
+    fireEvent.change(screen.getByLabelText(/Title/), { target: { value: "The last stop" } });
+    expect(published()).toBeNull();
     expect(onPublish).toHaveBeenCalledWith(
       { seriesId: "night-train", chapter: 13, title: "The last stop" },
       expect.any(Array),

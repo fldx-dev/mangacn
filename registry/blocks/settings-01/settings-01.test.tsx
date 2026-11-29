@@ -168,6 +168,9 @@ describe("SettingsForm", () => {
     expect(status().textContent).toBe("Settings saved");
     fireEvent.click(screen.getByRole("switch", { name: "Weekly digest" }));
     expect(saved()).toBeNull();
+    // Switching it back to the saved value does not bring the confirmation back.
+    fireEvent.click(screen.getByRole("switch", { name: "Weekly digest" }));
+    expect(saved()).toBeNull();
   });
 
   it("resets to the saved data and clears the errors", async () => {

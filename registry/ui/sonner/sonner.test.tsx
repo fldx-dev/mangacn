@@ -192,7 +192,8 @@ describe("Sonner", () => {
       expect(await toasterTheme()).toBe("dark");
     });
 
-    it("lets an explicit theme prop win over the ThemeProvider and the .dark class", async () => {
+    // A regression guard: the prop already won before the .dark fallback was added.
+    it("keeps an explicit theme prop over the ThemeProvider and the .dark class", async () => {
       document.documentElement.classList.add("dark");
       render(
         <ThemeProvider defaultTheme="dark" enableSystem={false}>

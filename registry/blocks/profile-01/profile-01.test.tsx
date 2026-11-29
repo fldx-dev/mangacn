@@ -237,6 +237,21 @@ describe("ProfileForm: the public profile", () => {
     expect(saved()).toBeNull();
   });
 
+  it("keeps the profile confirmation hidden after an edit is reverted, field or photo", () => {
+    const { container } = render(<ProfileForm defaultValues={profile} />);
+    const saved = () => container.querySelector('[data-slot="profile-saved"]');
+    const website = screen.getByLabelText("Website");
+    fireEvent.click(screen.getByRole("button", { name: "Save profile" }));
+    fireEvent.change(website, { target: { value: `${profile.website}x` } });
+    fireEvent.change(website, { target: { value: profile.website } });
+    expect(saved()).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Save profile" }));
+    expect(saved()).not.toBeNull();
+    pick([new File(["x"], "me.png", { type: "image/png" })]);
+    pick([]);
+    expect(saved()).toBeNull();
+  });
+
   it("describes the bio by its count and announces only at the limit", () => {
     render(<ProfileForm defaultValues={profile} />);
     const bio = screen.getByLabelText("Bio");
@@ -313,6 +328,8 @@ describe("ProfileForm: the password", () => {
     expect(saved()?.classList.contains("sr-only")).toBe(false);
     expect(announcer().textContent).toBe("Password changed");
     fireEvent.change(screen.getByLabelText(/Current password/), { target: { value: "x" } });
+    expect(saved()).toBeNull();
+    fireEvent.change(screen.getByLabelText(/Current password/), { target: { value: "" } });
     expect(saved()).toBeNull();
   });
 
