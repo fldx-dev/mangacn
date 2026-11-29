@@ -41,7 +41,7 @@ The sample's menus are drawn whole, as stock draws them, and their items do noth
 
 The page is a server component and cannot pass functions to the client sidebar, so pass the handlers from a client component of your own that renders it.
 
-`SiteHeader` takes `breadcrumbs`, outermost first: each step but the last links to its `url`, and the last is the current page. With none, no breadcrumb is drawn.
+`SiteHeader` takes `breadcrumbs`, outermost first: each step but the last links to its `url`, and the last is the current page. With none, no breadcrumb is drawn. `searchLabel`, `searchPlaceholder` and `onSearch` go to its `SearchForm`, which takes `label`, `placeholder` and `onSearch` like sidebar-01, sidebar-02 and sidebar-05's search form, which installs to the same `components/search-form.tsx`: with `onSearch` the form hands it the query instead of submitting.
 
 <PropsTable item="sidebar-16" name="AppSidebarProps" />
 

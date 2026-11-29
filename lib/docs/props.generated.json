@@ -6163,7 +6163,7 @@
           },
           {
             "name": "isActive",
-            "description": "Open from the start; else the first mailbox is.",
+            "description": "Open until another is chosen; else the first mailbox is.",
             "type": "boolean | undefined",
             "simplifiedType": "boolean",
             "tags": [],
@@ -7280,6 +7280,20 @@
         "id": "settings-dialog.tsx-SettingsDialogProps",
         "name": "SettingsDialogProps",
         "entries": [
+          {
+            "name": "label",
+            "description": "The section sidebar's landmark name.",
+            "type": "string | undefined",
+            "simplifiedType": "string",
+            "tags": [
+              {
+                "name": "default",
+                "text": "\"Settings sections\""
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
           {
             "name": "sections",
             "description": "The sections in the dialog's sidebar; with none, the sidebar is not drawn.",
@@ -8885,6 +8899,43 @@
                 "text": "the sample's Moonlit Ronin › Storyboards"
               }
             ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "searchLabel",
+            "description": "The search form's name for screen readers.",
+            "type": "string | undefined",
+            "simplifiedType": "string",
+            "tags": [
+              {
+                "name": "default",
+                "text": "\"Search the studio\""
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "searchPlaceholder",
+            "description": "The search field's placeholder.",
+            "type": "string | undefined",
+            "simplifiedType": "string",
+            "tags": [
+              {
+                "name": "default",
+                "text": "\"Search the studio...\""
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "onSearch",
+            "description": "Called with the query when the search is submitted, in place of the browser's submission.",
+            "type": "((query: string) => void) | undefined",
+            "simplifiedType": "(query: string) => void",
+            "tags": [],
             "required": false,
             "deprecated": false
           }

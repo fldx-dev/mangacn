@@ -34,6 +34,18 @@ export interface SiteHeaderProps {
    * @default the sample's Moonlit Ronin › Storyboards
    */
   breadcrumbs?: SiteHeaderCrumb[];
+  /**
+   * The search form's name for screen readers.
+   * @default "Search the studio"
+   */
+  searchLabel?: string;
+  /**
+   * The search field's placeholder.
+   * @default "Search the studio..."
+   */
+  searchPlaceholder?: string;
+  /** Called with the query when the search is submitted, in place of the browser's submission. */
+  onSearch?: (query: string) => void;
 }
 
 // This is sample data.
@@ -42,7 +54,12 @@ const sampleBreadcrumbs: SiteHeaderCrumb[] = [
   { title: "Storyboards" },
 ];
 
-export function SiteHeader({ breadcrumbs = sampleBreadcrumbs }: SiteHeaderProps) {
+export function SiteHeader({
+  breadcrumbs = sampleBreadcrumbs,
+  searchLabel,
+  searchPlaceholder,
+  onSearch,
+}: SiteHeaderProps) {
   const { toggleSidebar } = useSidebar();
 
   return (
@@ -76,7 +93,12 @@ export function SiteHeader({ breadcrumbs = sampleBreadcrumbs }: SiteHeaderProps)
             </BreadcrumbList>
           </Breadcrumb>
         ) : null}
-        <SearchForm className="w-full sm:ml-auto sm:w-auto" />
+        <SearchForm
+          className="w-full sm:ml-auto sm:w-auto"
+          label={searchLabel}
+          placeholder={searchPlaceholder}
+          onSearch={onSearch}
+        />
       </div>
       <Separator className="absolute inset-x-0 bottom-0" />
     </header>

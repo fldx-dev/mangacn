@@ -34,7 +34,7 @@ The page is a server component and `app-sidebar.tsx` and `nav-user.tsx` are clie
 />
 ```
 
-The open mailbox starts as the one with `isActive`, else the first, and is remembered by its title, so a changed `navMain` keeps it while it is listed. Without `mails`, choosing a mailbox shuffles the sample's letters, as stock does; with them, the list shows exactly your `mails`, and `onMailboxChange` tells you which mailbox to load. Each letter is a `mailto:` link keyed by its email, so give each its own.
+The open mailbox is the one last chosen, remembered by its title while `navMain` lists it, else the one with `isActive`, else the first; mailboxes loaded late open on their `isActive` one. Without `mails`, choosing a mailbox shuffles the sample's letters, as stock does; with them, the list shows exactly your `mails`, and `onMailboxChange` tells you which mailbox to load. Each letter is a `mailto:` link keyed by its email, so give each its own.
 
 The sample's account menu is drawn whole, as stock draws it, and its items do nothing. Once you pass your own `user`, only the items given a handler in `userActions` are drawn (`onUpgrade`, `onAccount`, `onBilling`, `onNotifications`, `onLogout`); with none, the user is shown as a plain row without a menu. The page is a server component and cannot pass functions to the client sidebar, so pass the handlers from a client component of your own that renders it.
 

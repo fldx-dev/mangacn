@@ -251,6 +251,45 @@ describe("sidebar-16 data", () => {
     await expectNoA11yViolations(shell({ user }));
   });
 
+  it("follows changed projects, user and breadcrumbs", () => {
+    const { rerender } = render(shell({ projects, user }));
+    rerender(
+      shell({
+        projects: [{ name: "Night Bus", url: "/bus", icon: <span /> }],
+        user: { ...user, name: "Mio Hara" },
+      }),
+    );
+    expect(screen.getByRole("link", { name: "Night Bus" })).toBeTruthy();
+    expect(screen.queryByRole("link", { name: "Comet Run" })).toBeNull();
+    expect(screen.getByText("Mio Hara")).toBeTruthy();
+    const header = (breadcrumbs: React.ComponentProps<typeof SiteHeader>["breadcrumbs"]) => (
+      <SidebarProvider>
+        <SiteHeader breadcrumbs={breadcrumbs} />
+      </SidebarProvider>
+    );
+    cleanup();
+    const view = render(header([{ title: "Inks" }]));
+    view.rerender(header([{ title: "Tones" }]));
+    const crumbs = screen.getByRole("navigation", { name: "breadcrumb" });
+    expect(within(crumbs).getByText("Tones").getAttribute("aria-current")).toBe("page");
+    expect(within(crumbs).queryByText("Inks")).toBeNull();
+  });
+
+  it("names the search and hands onSearch the query instead of submitting", () => {
+    const onSearch = vi.fn();
+    render(
+      <SidebarProvider>
+        <SiteHeader searchLabel="Search files" searchPlaceholder="Find…" onSearch={onSearch} />
+      </SidebarProvider>,
+    );
+    const form = screen.getByRole("form", { name: "Search files" });
+    const field = within(form).getByRole("textbox", { name: "Search" });
+    expect(field.getAttribute("placeholder")).toBe("Find…");
+    fireEvent.change(field, { target: { value: "ronin" } });
+    fireEvent.submit(form);
+    expect(onSearch).toHaveBeenCalledWith("ronin");
+  });
+
   it("draws the breadcrumb it is given, the last crumb the page, and none for an empty one", () => {
     const header = (breadcrumbs: React.ComponentProps<typeof SiteHeader>["breadcrumbs"]) => (
       <SidebarProvider>

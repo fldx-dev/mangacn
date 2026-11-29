@@ -208,6 +208,18 @@ describe("sidebar-09 data", () => {
   it("shows your user without a menu as a plain row, with no axe violations", async () => {
     await expectNoA11yViolations(shell({ user }));
   });
+
+  it("draws no mailboxes or letters for empty arrays, and opens the isActive mailbox once they load", () => {
+    const { rerender } = render(shell({ label: "Post", navMain: [], mails: [] }));
+    expect(within(rail()).queryAllByRole("button", { name: /Letters|Archive|Inbox/ })).toEqual([]);
+    const list = screen.getByRole("navigation", { name: "Mailbox messages" });
+    expect(within(list).queryAllByRole("link")).toHaveLength(0);
+    rerender(shell({ label: "Post", navMain: mailboxes, mails }));
+    expect(
+      within(rail()).getByRole("button", { name: "Archive" }).getAttribute("data-active"),
+    ).not.toBeNull();
+    expect(screen.getByRole("navigation", { name: "Archive messages" })).toBeTruthy();
+  });
 });
 
 describe("sidebar-09 files", () => {

@@ -59,6 +59,11 @@ export interface SettingsSection {
 
 export interface SettingsDialogProps {
   /**
+   * The section sidebar's landmark name.
+   * @default "Settings sections"
+   */
+  label?: string;
+  /**
    * The sections in the dialog's sidebar; with none, the sidebar is not drawn.
    * @default the reader's twelve sections
    */
@@ -110,6 +115,7 @@ const data = {
 const TONES = ["halftone", "lines", "cross", "none"] as const;
 
 export function SettingsDialog({
+  label = "Settings sections",
   sections = data.nav,
   activeSection = "Reading & pages",
   onSectionChange,
@@ -130,7 +136,7 @@ export function SettingsDialog({
             <Sidebar
               collapsible="none"
               role="navigation"
-              aria-label="Settings sections"
+              aria-label={label}
               className="hidden bg-transparent md:flex"
             >
               <SidebarContent>

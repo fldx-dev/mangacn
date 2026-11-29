@@ -50,7 +50,7 @@ export interface SidebarMailbox {
   title: string;
   url: string;
   icon: React.ReactNode;
-  /** Open from the start; else the first mailbox is. */
+  /** Open until another is chosen; else the first mailbox is. */
   isActive?: boolean;
 }
 
@@ -245,11 +245,13 @@ export function AppSidebar({
 }: AppSidebarProps) {
   // Note: I'm using state to show active item.
   // IRL you should use the url/router.
-  // The open mailbox by title, so a new `navMain` keeps it while it is listed, else the first.
-  const [activeTitle, setActiveTitle] = React.useState(
-    () => (navMain.find((item) => item.isActive) ?? navMain[0])?.title,
-  );
-  const activeItem = navMain.find((item) => item.title === activeTitle) ?? navMain[0];
+  // The open mailbox by title, so a new `navMain` keeps it while it is listed, else the one with
+  // `isActive`, else the first.
+  const [activeTitle, setActiveTitle] = React.useState<string>();
+  const activeItem =
+    navMain.find((item) => item.title === activeTitle) ??
+    navMain.find((item) => item.isActive) ??
+    navMain[0];
   const [sampleMails, setSampleMails] = React.useState(data.mails);
   const shownMails = mails ?? sampleMails;
   const { setOpen } = useSidebar();

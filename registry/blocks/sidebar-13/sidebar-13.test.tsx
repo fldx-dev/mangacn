@@ -140,6 +140,12 @@ describe("sidebar-13 data", () => {
     const dialog = await openDialog();
     expect(within(dialog).queryByRole("navigation", { name: "Settings sections" })).toBeNull();
   });
+
+  it("names the section sidebar with label", async () => {
+    render(<SettingsDialog label="Preference sections" />);
+    const dialog = await openDialog();
+    expect(within(dialog).getByRole("navigation", { name: "Preference sections" })).toBeTruthy();
+  });
 });
 
 describe("sidebar-13 files", () => {
