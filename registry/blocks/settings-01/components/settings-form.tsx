@@ -115,34 +115,43 @@ export function SettingsForm({
   const [deleteOpen, setDeleteOpen] = React.useState(false);
   // A new key per announcement, so saving twice is announced twice.
   const [announcement, setAnnouncement] = React.useState({ key: 0, text: "" });
+  // Shown next to Save until the next edit, so sighted users see the save too.
+  const [saved, setSaved] = React.useState(false);
   const displayNameRef = React.useRef<HTMLInputElement>(null);
   const emailRef = React.useRef<HTMLInputElement>(null);
 
   const announce = (text: string) => setAnnouncement((current) => ({ key: current.key + 1, text }));
-  const set = <K extends keyof Settings>(key: K, value: Settings[K]) =>
+  const set = <K extends keyof Settings>(key: K, value: Settings[K]) => {
+    setSaved(false);
     setValues((current) => ({ ...current, [key]: value }));
-  const setNotification = (key: keyof Settings["notifications"], checked: boolean) =>
+  };
+  const setNotification = (key: keyof Settings["notifications"], checked: boolean) => {
+    setSaved(false);
     setValues((current) => ({
       ...current,
       notifications: { ...current.notifications, [key]: checked },
     }));
+  };
 
   const save = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     // A hidden section's fields cannot be fixed, so they are not checked.
     const next = shown("account") ? validateSettings(values) : {};
     setErrors(next);
+    setSaved(false);
     if (next.displayName) displayNameRef.current?.focus();
     else if (next.email) emailRef.current?.focus();
     else {
       onSave?.(values);
       announce("Settings saved");
+      setSaved(true);
     }
   };
 
   const reset = () => {
     setValues(defaultValues);
     setErrors({});
+    setSaved(false);
   };
 
   const sectionHeading = (key: SettingsSection, title: string) => (
@@ -368,7 +377,12 @@ export function SettingsForm({
               </section>
             ) : null}
 
-            <div className="flex flex-col gap-3 md:flex-row md:justify-end">
+            <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-end">
+              {saved ? (
+                <p data-slot="settings-saved" className="text-sm font-medium md:mr-auto">
+                  Settings saved
+                </p>
+              ) : null}
               <Button type="button" variant="outline" onClick={reset}>
                 Reset
               </Button>

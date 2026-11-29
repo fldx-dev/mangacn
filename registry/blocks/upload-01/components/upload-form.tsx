@@ -111,6 +111,18 @@ export function UploadForm({ series, onPublish, className, ...props }: UploadFor
   // A new key per announcement, so the same text twice is announced twice.
   const [announcement, setAnnouncement] = React.useState({ key: 0, text: "" });
   const announce = (text: string) => setAnnouncement((last) => ({ key: last.key + 1, text }));
+  // What was last published, so the visible confirmation shows until the next edit.
+  const [published, setPublished] = React.useState<{
+    seriesId: string;
+    chapter: number;
+    title: string;
+    files: File[];
+  }>();
+  const publishedShown =
+    published?.seriesId === seriesId &&
+    published.chapter === chapter &&
+    published.title === title &&
+    published.files === files;
 
   const stopTimer = React.useCallback(() => {
     if (timer.current !== null) clearInterval(timer.current);
@@ -192,6 +204,7 @@ export function UploadForm({ series, onPublish, className, ...props }: UploadFor
     event.preventDefault();
     const found = validateChapter(chapter, title);
     setErrors(found);
+    setPublished(undefined);
     const first = (["chapter", "title"] as const).find((key) => found[key]);
     if (first) {
       focus(first);
@@ -200,6 +213,7 @@ export function UploadForm({ series, onPublish, className, ...props }: UploadFor
     const number = chapter as number;
     onPublish?.({ seriesId, chapter: number, title: title.trim() }, files);
     announce(`Chapter ${number} published`);
+    setPublished({ seriesId, chapter: number, title, files });
   };
 
   const describedBy = (name: string, error?: string) =>
@@ -358,7 +372,7 @@ export function UploadForm({ series, onPublish, className, ...props }: UploadFor
                 </Alert>
               ) : null}
             </CardContent>
-            <CardFooter className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+            <CardFooter className="flex flex-col-reverse gap-2 sm:flex-row sm:items-center sm:justify-end">
               <Button
                 type="button"
                 variant="outline"
@@ -380,6 +394,15 @@ export function UploadForm({ series, onPublish, className, ...props }: UploadFor
               <Button type="submit" className="w-full sm:w-auto" disabled={!canPublish}>
                 Publish
               </Button>
+              {/* Last in the DOM, first on screen: col-reverse on phones, order-first from sm. */}
+              {publishedShown ? (
+                <p
+                  data-slot="upload-published"
+                  className="text-sm font-medium sm:order-first sm:mr-auto"
+                >
+                  Chapter {chapter} published
+                </p>
+              ) : null}
             </CardFooter>
           </form>
         </Card>

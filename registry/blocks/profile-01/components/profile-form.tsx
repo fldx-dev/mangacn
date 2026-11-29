@@ -154,6 +154,11 @@ export function ProfileForm({
   // A new key per announcement, so saving twice is announced twice.
   const [announcement, setAnnouncement] = React.useState({ key: 0, text: "" });
   const announce = (text: string) => setAnnouncement((last) => ({ key: last.key + 1, text }));
+  // What was last saved, so the visible confirmation shows until the next edit.
+  const [savedProfile, setSavedProfile] = React.useState<{ values: Profile; photo: File | null }>();
+  const [passwordSaved, setPasswordSaved] = React.useState(false);
+  const profileSaved = savedProfile?.values === values && savedProfile.photo === photo;
+  const passwordShown = passwordSaved && !current && !next && !confirm;
   const set = <K extends keyof Profile>(key: K, value: Profile[K]) =>
     setValues((last) => ({ ...last, [key]: value }));
 
@@ -176,12 +181,14 @@ export function ProfileForm({
     }
     onSaveProfile?.(values, photo);
     announce("Profile saved");
+    setSavedProfile({ values, photo });
   };
 
   const savePassword = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const found = validatePassword(current, next, confirm);
     setPasswordErrors(found);
+    setPasswordSaved(false);
     const first = (["current", "next", "confirm"] as const).find((key) => found[key]);
     if (first) {
       focus(first);
@@ -192,6 +199,7 @@ export function ProfileForm({
     setNext("");
     setConfirm("");
     announce("Password changed");
+    setPasswordSaved(true);
   };
 
   /** aria-describedby for a control: its description, then its error when it has one. */
@@ -352,7 +360,12 @@ export function ProfileForm({
                       />
                       <FieldError id={fieldId("website-error")}>{errors.website}</FieldError>
                     </Field>
-                    <Field orientation="horizontal" className="justify-end">
+                    <Field orientation="horizontal" className="flex-wrap justify-end">
+                      {profileSaved ? (
+                        <p data-slot="profile-saved" className="text-sm font-medium md:mr-auto">
+                          Profile saved
+                        </p>
+                      ) : null}
                       <Button type="submit" className="w-full md:w-auto">
                         Save profile
                       </Button>
@@ -434,7 +447,12 @@ export function ProfileForm({
                         {passwordErrors.confirm}
                       </FieldError>
                     </Field>
-                    <Field orientation="horizontal" className="justify-end">
+                    <Field orientation="horizontal" className="flex-wrap justify-end">
+                      {passwordShown ? (
+                        <p data-slot="password-saved" className="text-sm font-medium md:mr-auto">
+                          Password changed
+                        </p>
+                      ) : null}
                       <Button type="submit" className="w-full md:w-auto">
                         Save password
                       </Button>

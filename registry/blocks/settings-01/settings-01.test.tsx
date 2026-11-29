@@ -158,6 +158,18 @@ describe("SettingsForm", () => {
     expect(name.getAttribute("aria-invalid")).toBeNull();
   });
 
+  it("shows a visible confirmation next to Save until the next edit, and still announces it", () => {
+    const { container } = render(<SettingsForm defaultValues={settings} />);
+    const saved = () => container.querySelector('[data-slot="settings-saved"]');
+    expect(saved()).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Save" }));
+    expect(saved()?.textContent).toBe("Settings saved");
+    expect(saved()?.classList.contains("sr-only")).toBe(false);
+    expect(status().textContent).toBe("Settings saved");
+    fireEvent.click(screen.getByRole("switch", { name: "Weekly digest" }));
+    expect(saved()).toBeNull();
+  });
+
   it("resets to the saved data and clears the errors", async () => {
     render(<SettingsForm defaultValues={settings} />);
     const name = screen.getByLabelText(/Display name/);
