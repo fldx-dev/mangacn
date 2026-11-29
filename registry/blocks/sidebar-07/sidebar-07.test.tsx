@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import type * as React from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { hasUseClientDirective } from "@/lib/registry/client";
 import { installedPageSource } from "@/lib/registry/page-source";
@@ -136,7 +137,7 @@ describe("sidebar-07 AppSidebar props", () => {
     expect(screen.getByRole("button", { name: /Ink Club/ })).toBeTruthy();
     expect(screen.getByRole("button", { name: "Boards" })).toBeTruthy();
     expect(screen.getByRole("link", { name: "Comet Run" }).getAttribute("href")).toBe("/comet");
-    expect(screen.getByRole("button", { name: /Sora Ito/ })).toBeTruthy();
+    expect(screen.getByText("Sora Ito")).toBeTruthy();
     expect(screen.queryByText("Inkpot Studio")).toBeNull();
     expect(screen.queryByText("Hana Mori")).toBeNull();
   });
@@ -202,6 +203,205 @@ describe("sidebar-07 AppSidebar props", () => {
     fireEvent.click(screen.getByRole("button", { name: /Sora Ito/ }));
     fireEvent.click(await screen.findByRole("menuitem", { name: "Log out" }));
     expect(onLogout).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("sidebar-07 controls", () => {
+  const projects = [
+    { name: "Comet Run", url: "/comet", icon: <span /> },
+    { name: "Tide Line", url: "/tide", icon: <span /> },
+  ];
+  const user = { name: "Sora Ito", email: "sora@example.com", avatar: "" };
+  const shell = (props: React.ComponentProps<typeof AppSidebar>) => (
+    <SidebarProvider>
+      <AppSidebar {...props} />
+    </SidebarProvider>
+  );
+
+  it("draws the sample's menus whole by default: every project item, More, every account item", async () => {
+    render(<Page />);
+    expect(screen.getByText("Projects")).toBeTruthy();
+    expect(screen.getByRole("button", { name: "More" })).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "More for Moonlit Ronin" }));
+    const projectMenu = await screen.findByRole("menu");
+    const projectItems = within(projectMenu)
+      .getAllByRole("menuitem")
+      .map((i) => i.textContent);
+    expect(projectItems).toEqual(["View Project", "Share Project", "Delete Project"]);
+    fireEvent.keyDown(projectMenu, { key: "Escape" });
+    fireEvent.click(screen.getByRole("button", { name: /Hana Mori/ }));
+    const userMenu = await screen.findByRole("menu", {}, { timeout: 2000 });
+    const userItems = within(userMenu)
+      .getAllByRole("menuitem")
+      .map((i) => i.textContent);
+    expect(userItems).toEqual(["Upgrade to Pro", "Account", "Billing", "Notifications", "Log out"]);
+  });
+
+  it("hides the Projects group when projects is empty", () => {
+    render(shell({ projects: [] }));
+    expect(screen.queryByText("Projects")).toBeNull();
+    expect(screen.queryByRole("button", { name: "More" })).toBeNull();
+  });
+
+  it("draws no project menu and no More row for your projects without handlers", () => {
+    render(shell({ projects }));
+    expect(screen.getByRole("link", { name: "Comet Run" })).toBeTruthy();
+    expect(screen.queryByRole("button", { name: /More for/ })).toBeNull();
+    expect(screen.queryByRole("button", { name: "More" })).toBeNull();
+  });
+
+  it("draws only the project items given a handler, and runs them with their project", async () => {
+    const onShare = vi.fn();
+    const onDelete = vi.fn();
+    render(shell({ projects, projectActions: { onShare, onDelete } }));
+    expect(screen.queryByRole("button", { name: "More" })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "More for Tide Line" }));
+    const menu = await screen.findByRole("menu");
+    const items = within(menu)
+      .getAllByRole("menuitem")
+      .map((i) => i.textContent);
+    expect(items).toEqual(["Share Project", "Delete Project"]);
+    fireEvent.click(within(menu).getByRole("menuitem", { name: "Delete Project" }));
+    expect(onDelete).toHaveBeenCalledTimes(1);
+    expect(onDelete).toHaveBeenCalledWith(projects[1]);
+    expect(onShare).not.toHaveBeenCalled();
+  });
+
+  it("draws More only with onMore, and runs it", () => {
+    const onMore = vi.fn();
+    render(shell({ projects, projectActions: { onMore } }));
+    expect(screen.queryByRole("button", { name: /More for/ })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "More" }));
+    expect(onMore).toHaveBeenCalledTimes(1);
+  });
+
+  it("draws only the account items given a handler", async () => {
+    const onBilling = vi.fn();
+    const onLogout = vi.fn();
+    render(shell({ user, userActions: { onBilling, onLogout } }));
+    fireEvent.click(screen.getByRole("button", { name: /Sora Ito/ }));
+    const menu = await screen.findByRole("menu");
+    const items = within(menu)
+      .getAllByRole("menuitem")
+      .map((i) => i.textContent);
+    expect(items).toEqual(["Billing", "Log out"]);
+    fireEvent.click(within(menu).getByRole("menuitem", { name: "Billing" }));
+    expect(onBilling).toHaveBeenCalledTimes(1);
+  });
+
+  it("shows your user without a menu when no account item has a handler", () => {
+    render(shell({ user }));
+    expect(screen.getByText("Sora Ito")).toBeTruthy();
+    expect(screen.queryByRole("button", { name: /Sora Ito/ })).toBeNull();
+  });
+
+  it("labels the main navigation group with navMainLabel, Studio by default", () => {
+    render(shell({ navMainLabel: "Workflow" }));
+    expect(document.querySelector('[data-slot="sidebar-group-label"]')?.textContent).toBe(
+      "Workflow",
+    );
+    cleanup();
+    render(shell({}));
+    expect(document.querySelector('[data-slot="sidebar-group-label"]')?.textContent).toBe("Studio");
+  });
+
+  it("runs View, Share and Delete each with the project its menu was opened from", async () => {
+    const onView = vi.fn();
+    const onShare = vi.fn();
+    const onDelete = vi.fn();
+    render(shell({ projects, projectActions: { onView, onShare, onDelete } }));
+    const cases = [
+      [onView, "View Project", projects[0]],
+      [onShare, "Share Project", projects[1]],
+      [onDelete, "Delete Project", projects[0]],
+    ] as const;
+    for (const [handler, name, project] of cases) {
+      fireEvent.click(screen.getByRole("button", { name: `More for ${project.name}` }));
+      fireEvent.click(await screen.findByRole("menuitem", { name }));
+      expect(handler, name).toHaveBeenCalledTimes(1);
+      expect(handler, name).toHaveBeenCalledWith(project);
+    }
+  });
+
+  it("draws the project menu's separator only between View/Share and Delete", async () => {
+    const separators = async (
+      projectActions: React.ComponentProps<typeof AppSidebar>["projectActions"],
+    ) => {
+      render(shell({ projects, projectActions }));
+      fireEvent.click(screen.getByRole("button", { name: "More for Comet Run" }));
+      const menu = await screen.findByRole("menu");
+      const count = menu.querySelectorAll('[data-slot="dropdown-menu-separator"]').length;
+      cleanup();
+      return count;
+    };
+    expect(await separators({ onView: vi.fn() })).toBe(0);
+    expect(await separators({ onDelete: vi.fn() })).toBe(0);
+    expect(await separators({ onView: vi.fn(), onDelete: vi.fn() })).toBe(1);
+  });
+
+  it("shows your user without a menu as a plain row: no hover or press feedback, no axe violations", async () => {
+    render(shell({ user }));
+    const row = screen.getByText("Sora Ito").closest('[data-slot="sidebar-menu-item"] > div');
+    expect(row?.tagName).toBe("DIV");
+    expect(row?.className).not.toMatch(/hover:|active:|focus-visible:/);
+    expect(row?.hasAttribute("data-sidebar")).toBe(false);
+    cleanup();
+    await expectNoA11yViolations(shell({ user }));
+  });
+
+  it("names the user button in a tooltip when collapsed to icons", async () => {
+    render(
+      <SidebarProvider defaultOpen={false}>
+        <AppSidebar />
+      </SidebarProvider>,
+    );
+    const button = screen.getByRole("button", { name: /Hana Mori/ });
+    fireEvent.pointerEnter(button, { pointerType: "mouse" });
+    fireEvent.mouseEnter(button);
+    fireEvent.mouseMove(button);
+    const tip = await screen.findByText("Hana Mori", { selector: '[data-slot="tooltip-content"]' });
+    expect(tip.hasAttribute("hidden")).toBe(false);
+  });
+
+  it("draws Add team by default and no ⌘ shortcut labels, as no keys are bound", async () => {
+    render(<Page />);
+    fireEvent.click(screen.getByRole("button", { name: /Inkpot Studio/ }));
+    const menu = await screen.findByRole("menu");
+    expect(within(menu).getByRole("menuitem", { name: "Add team" })).toBeTruthy();
+    expect(menu.textContent).not.toContain("⌘");
+    expect(menu.querySelector('[data-slot="dropdown-menu-shortcut"]')).toBeNull();
+  });
+
+  it("draws Add team for your teams only with onAddTeam, and runs it", async () => {
+    const teams = [{ name: "Ink Club", logo: <span />, plan: "Free" }];
+    render(shell({ teams }));
+    fireEvent.click(screen.getByRole("button", { name: /Ink Club/ }));
+    let menu = await screen.findByRole("menu");
+    expect(within(menu).queryByRole("menuitem", { name: "Add team" })).toBeNull();
+    expect(menu.querySelector('[data-slot="dropdown-menu-separator"]')).toBeNull();
+    cleanup();
+    const onAddTeam = vi.fn();
+    render(shell({ teams, onAddTeam }));
+    fireEvent.click(screen.getByRole("button", { name: /Ink Club/ }));
+    menu = await screen.findByRole("menu");
+    fireEvent.click(within(menu).getByRole("menuitem", { name: "Add team" }));
+    expect(onAddTeam).toHaveBeenCalledTimes(1);
+  });
+
+  it("names the team switcher in a tooltip when collapsed to icons", async () => {
+    render(
+      <SidebarProvider defaultOpen={false}>
+        <AppSidebar />
+      </SidebarProvider>,
+    );
+    const button = screen.getByRole("button", { name: /Inkpot Studio/ });
+    fireEvent.pointerEnter(button, { pointerType: "mouse" });
+    fireEvent.mouseEnter(button);
+    fireEvent.mouseMove(button);
+    const tip = await screen.findByText("Inkpot Studio", {
+      selector: '[data-slot="tooltip-content"]',
+    });
+    expect(tip.hasAttribute("hidden")).toBe(false);
   });
 });
 
