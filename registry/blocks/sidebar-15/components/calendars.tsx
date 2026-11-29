@@ -17,14 +17,25 @@ import {
 // The studio's calendars, one collapsible group each, the first open. Where stock draws a filled
 // box with a check for the calendars shown, a ticked or empty square icon marks them.
 
-export function Calendars({
-  calendars,
-}: {
-  calendars: {
-    name: string;
-    items: string[];
-  }[];
-}) {
+/** A calendar in a group; `checked` ones are shown, with a ticked square. */
+export interface CalendarItem {
+  name: string;
+  checked?: boolean;
+}
+
+/** A group of calendars, one collapsible section. */
+export interface CalendarGroup {
+  name: string;
+  items: CalendarItem[];
+}
+
+export interface CalendarsProps {
+  calendars: CalendarGroup[];
+  /** A calendar's row was clicked, with its group: show or hide it by flipping `checked`. */
+  onToggle?: (calendar: CalendarGroup, item: CalendarItem) => void;
+}
+
+export function Calendars({ calendars, onToggle }: CalendarsProps) {
   return (
     <>
       {calendars.map((calendar, index) => (
@@ -41,11 +52,11 @@ export function Calendars({
               <CollapsibleContent>
                 <SidebarGroupContent>
                   <SidebarMenu>
-                    {calendar.items.map((item, index) => (
-                      <SidebarMenuItem key={item}>
-                        <SidebarMenuButton>
-                          {index < 2 ? <SquareCheckIcon /> : <SquareIcon />}
-                          {item}
+                    {calendar.items.map((item) => (
+                      <SidebarMenuItem key={item.name}>
+                        <SidebarMenuButton onClick={() => onToggle?.(calendar, item)}>
+                          {item.checked ? <SquareCheckIcon /> : <SquareIcon />}
+                          {item.name}
                         </SidebarMenuButton>
                       </SidebarMenuItem>
                     ))}

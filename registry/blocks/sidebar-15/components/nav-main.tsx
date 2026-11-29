@@ -17,6 +17,9 @@ export function NavMain({
     isActive?: boolean;
   }[];
 }) {
+  if (items.length === 0) {
+    return null;
+  }
   return (
     <SidebarMenu>
       {items.map((item) => (
