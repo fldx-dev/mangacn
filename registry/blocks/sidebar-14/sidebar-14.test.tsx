@@ -1,10 +1,13 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import type * as React from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { hasUseClientDirective } from "@/lib/registry/client";
 import { installedPageSource } from "@/lib/registry/page-source";
 import { expectNoA11yViolations, expectVariantsAccessible } from "@/lib/test/axe";
+import { SidebarProvider } from "@/registry/ui/sidebar/sidebar";
+import { AppSidebar } from "./components/app-sidebar";
 import Page from "./page";
 
 const source = (file: string) => readFileSync(path.join(__dirname, file), "utf8");
@@ -95,6 +98,54 @@ describe("sidebar-14 page", () => {
 
   it("has no axe violations as a whole page", async () => {
     await expectNoA11yViolations(<Page />);
+  });
+});
+
+describe("sidebar-14 data", () => {
+  const shell = (props: React.ComponentProps<typeof AppSidebar>) => (
+    <SidebarProvider>
+      <AppSidebar {...props} />
+    </SidebarProvider>
+  );
+  const navMain = [
+    {
+      title: "Guide",
+      url: "/guide",
+      items: [
+        { title: "Install", url: "/guide/install" },
+        { title: "Usage", url: "/guide/usage", isActive: true },
+      ],
+    },
+    { title: "FAQ", url: "/faq" },
+  ];
+
+  it("draws the label, sections, pages and group label it is given, marking the current page", () => {
+    render(shell({ label: "Docs", navMain, navMainLabel: "Contents" }));
+    const nav = screen.getByRole("navigation", { name: "Docs" });
+    expect(nav.querySelector('[data-slot="sidebar-group-label"]')?.textContent).toBe("Contents");
+    expect(within(nav).getByRole("link", { name: "Guide" }).getAttribute("href")).toBe("/guide");
+    expect(within(nav).getByRole("link", { name: "Usage" }).getAttribute("data-active")).not.toBe(
+      null,
+    );
+    expect(within(nav).getByRole("link", { name: "Install" }).hasAttribute("data-active")).toBe(
+      false,
+    );
+    // A section without pages draws no submenu.
+    expect(nav.querySelectorAll('[data-slot="sidebar-menu-sub"]')).toHaveLength(1);
+    expect(within(nav).queryByRole("link", { name: "Thumbnails" })).toBeNull();
+  });
+
+  it("follows changed sections", () => {
+    const { rerender } = render(shell({ navMain }));
+    rerender(shell({ navMain: [{ title: "Changelog", url: "/changelog" }] }));
+    expect(screen.getByRole("link", { name: "Changelog" })).toBeTruthy();
+    expect(screen.queryByRole("link", { name: "Guide" })).toBeNull();
+  });
+
+  it("hides the group when navMain is empty", () => {
+    render(shell({ navMain: [] }));
+    expect(document.querySelector('[data-slot="sidebar-group"]')).toBeNull();
+    expect(screen.getByRole("navigation", { name: "Table of contents" })).toBeTruthy();
   });
 });
 
