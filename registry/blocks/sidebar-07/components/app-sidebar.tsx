@@ -223,6 +223,11 @@ export interface AppSidebarProps extends React.ComponentProps<typeof Sidebar> {
   /** The signed-in user. @default the sample editor */
   user?: SidebarUser;
   /**
+   * What the team menu's "Add team" item does; it is drawn only with this handler.
+   * @default an inert sample handler while `teams` is the sample, else none
+   */
+  onAddTeam?: () => void;
+  /**
    * The main navigation group's label.
    * @default "Studio"
    */
@@ -243,7 +248,8 @@ export interface AppSidebarProps extends React.ComponentProps<typeof Sidebar> {
 // (the inset beside it is the `main`); on a phone it is the sheet, a dialog named "Sidebar".
 export function AppSidebar({
   label = "Studio",
-  teams = data.teams,
+  teams,
+  onAddTeam,
   navMain = data.navMain,
   projects,
   user,
@@ -255,7 +261,10 @@ export function AppSidebar({
   return (
     <Sidebar collapsible="icon" role="navigation" aria-label={label} {...props}>
       <SidebarHeader>
-        <TeamSwitcher teams={teams} />
+        <TeamSwitcher
+          teams={teams ?? data.teams}
+          onAddTeam={onAddTeam ?? (teams ? undefined : inert)}
+        />
       </SidebarHeader>
       <SidebarContent>
         <NavMain items={navMain} label={navMainLabel} />

@@ -305,6 +305,89 @@ describe("sidebar-07 controls", () => {
     expect(document.querySelector('[data-slot="sidebar-group-label"]')?.textContent).toBe("Studio");
   });
 
+  it("runs View, Share and Delete each with the project its menu was opened from", async () => {
+    const onView = vi.fn();
+    const onShare = vi.fn();
+    const onDelete = vi.fn();
+    render(shell({ projects, projectActions: { onView, onShare, onDelete } }));
+    const cases = [
+      [onView, "View Project", projects[0]],
+      [onShare, "Share Project", projects[1]],
+      [onDelete, "Delete Project", projects[0]],
+    ] as const;
+    for (const [handler, name, project] of cases) {
+      fireEvent.click(screen.getByRole("button", { name: `More for ${project.name}` }));
+      fireEvent.click(await screen.findByRole("menuitem", { name }));
+      expect(handler, name).toHaveBeenCalledTimes(1);
+      expect(handler, name).toHaveBeenCalledWith(project);
+    }
+  });
+
+  it("draws the project menu's separator only between View/Share and Delete", async () => {
+    const separators = async (
+      projectActions: React.ComponentProps<typeof AppSidebar>["projectActions"],
+    ) => {
+      render(shell({ projects, projectActions }));
+      fireEvent.click(screen.getByRole("button", { name: "More for Comet Run" }));
+      const menu = await screen.findByRole("menu");
+      const count = menu.querySelectorAll('[data-slot="dropdown-menu-separator"]').length;
+      cleanup();
+      return count;
+    };
+    expect(await separators({ onView: vi.fn() })).toBe(0);
+    expect(await separators({ onDelete: vi.fn() })).toBe(0);
+    expect(await separators({ onView: vi.fn(), onDelete: vi.fn() })).toBe(1);
+  });
+
+  it("shows your user without a menu as a plain row: no hover or press feedback, no axe violations", async () => {
+    render(shell({ user }));
+    const row = screen.getByText("Sora Ito").closest('[data-slot="sidebar-menu-item"] > div');
+    expect(row?.tagName).toBe("DIV");
+    expect(row?.className).not.toMatch(/hover:|active:|focus-visible:/);
+    expect(row?.hasAttribute("data-sidebar")).toBe(false);
+    cleanup();
+    await expectNoA11yViolations(shell({ user }));
+  });
+
+  it("names the user button in a tooltip when collapsed to icons", async () => {
+    render(
+      <SidebarProvider defaultOpen={false}>
+        <AppSidebar />
+      </SidebarProvider>,
+    );
+    const button = screen.getByRole("button", { name: /Hana Mori/ });
+    fireEvent.pointerEnter(button, { pointerType: "mouse" });
+    fireEvent.mouseEnter(button);
+    fireEvent.mouseMove(button);
+    const tip = await screen.findByText("Hana Mori", { selector: '[data-slot="tooltip-content"]' });
+    expect(tip.hasAttribute("hidden")).toBe(false);
+  });
+
+  it("draws Add team by default and no ⌘ shortcut labels, as no keys are bound", async () => {
+    render(<Page />);
+    fireEvent.click(screen.getByRole("button", { name: /Inkpot Studio/ }));
+    const menu = await screen.findByRole("menu");
+    expect(within(menu).getByRole("menuitem", { name: "Add team" })).toBeTruthy();
+    expect(menu.textContent).not.toContain("⌘");
+    expect(menu.querySelector('[data-slot="dropdown-menu-shortcut"]')).toBeNull();
+  });
+
+  it("draws Add team for your teams only with onAddTeam, and runs it", async () => {
+    const teams = [{ name: "Ink Club", logo: <span />, plan: "Free" }];
+    render(shell({ teams }));
+    fireEvent.click(screen.getByRole("button", { name: /Ink Club/ }));
+    let menu = await screen.findByRole("menu");
+    expect(within(menu).queryByRole("menuitem", { name: "Add team" })).toBeNull();
+    expect(menu.querySelector('[data-slot="dropdown-menu-separator"]')).toBeNull();
+    cleanup();
+    const onAddTeam = vi.fn();
+    render(shell({ teams, onAddTeam }));
+    fireEvent.click(screen.getByRole("button", { name: /Ink Club/ }));
+    menu = await screen.findByRole("menu");
+    fireEvent.click(within(menu).getByRole("menuitem", { name: "Add team" }));
+    expect(onAddTeam).toHaveBeenCalledTimes(1);
+  });
+
   it("names the team switcher in a tooltip when collapsed to icons", async () => {
     render(
       <SidebarProvider defaultOpen={false}>

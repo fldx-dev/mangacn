@@ -4969,6 +4969,24 @@
             "deprecated": false
           },
           {
+            "name": "variant",
+            "description": "",
+            "type": "\"floating\" | \"inset\" | \"sidebar\" | undefined",
+            "simplifiedType": "\"floating\" | \"inset\" | \"sidebar\"",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "collapsible",
+            "description": "",
+            "type": "\"icon\" | \"none\" | \"offcanvas\" | undefined",
+            "simplifiedType": "\"icon\" | \"none\" | \"offcanvas\"",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          },
+          {
             "name": "label",
             "description": "The landmark's name.",
             "type": "string | undefined",
@@ -5039,6 +5057,20 @@
             "deprecated": false
           },
           {
+            "name": "onAddTeam",
+            "description": "What the team menu's \"Add team\" item does; it is drawn only with this handler.",
+            "type": "(() => void) | undefined",
+            "simplifiedType": "() => void",
+            "tags": [
+              {
+                "name": "default",
+                "text": "an inert sample handler while `teams` is the sample, else none"
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
             "name": "navMainLabel",
             "description": "The main navigation group's label.",
             "type": "string | undefined",
@@ -5077,24 +5109,6 @@
                 "text": "inert sample handlers while `user` is the sample, else none"
               }
             ],
-            "required": false,
-            "deprecated": false
-          },
-          {
-            "name": "variant",
-            "description": "",
-            "type": "\"floating\" | \"inset\" | \"sidebar\" | undefined",
-            "simplifiedType": "\"floating\" | \"inset\" | \"sidebar\"",
-            "tags": [],
-            "required": false,
-            "deprecated": false
-          },
-          {
-            "name": "collapsible",
-            "description": "",
-            "type": "\"icon\" | \"none\" | \"offcanvas\" | undefined",
-            "simplifiedType": "\"icon\" | \"none\" | \"offcanvas\"",
-            "tags": [],
             "required": false,
             "deprecated": false
           }
