@@ -5,6 +5,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { hasUseClientDirective } from "@/lib/registry/client";
 import { installedPageSource } from "@/lib/registry/page-source";
 import { expectNoA11yViolations, expectVariantsAccessible } from "@/lib/test/axe";
+import { SidebarProvider } from "@/registry/ui/sidebar/sidebar";
+import type { AppSidebarProps, SidebarNavItem } from "./components/app-sidebar";
+import { AppSidebar } from "./components/app-sidebar";
 import Page from "./page";
 
 const source = (file: string) => readFileSync(path.join(__dirname, file), "utf8");
@@ -121,6 +124,113 @@ describe("sidebar-02 page", () => {
 
   it("has no axe violations as a whole page", async () => {
     await expectNoA11yViolations(<Page />);
+  });
+});
+
+describe("sidebar-02 AppSidebar props", () => {
+  const sections: SidebarNavItem[] = [
+    {
+      title: "Series",
+      url: "/series",
+      items: [
+        { title: "Ongoing", url: "/series/ongoing" },
+        { title: "Completed", url: "/series/completed" },
+      ],
+    },
+    {
+      title: "Help",
+      url: "/help",
+      items: [{ title: "Contact", url: "/help/contact", isActive: true }],
+    },
+  ];
+  const shell = (props: AppSidebarProps) => (
+    <SidebarProvider>
+      <AppSidebar {...props} />
+    </SidebarProvider>
+  );
+
+  it("draws the label, brand, editions and sections it is given", () => {
+    render(
+      shell({
+        label: "Docs",
+        brand: { name: "Ink Docs", logo: <span /> },
+        versions: ["3.0", "3.1"],
+        defaultVersion: "3.1",
+        navMain: sections,
+      }),
+    );
+    const nav = screen.getByRole("navigation", { name: "Docs" });
+    expect(within(nav).getByRole("button", { name: /Ink Docs.*v3\.1/ })).toBeTruthy();
+    for (const title of ["Series", "Help"]) {
+      expect(within(nav).getByText(title)).toBeTruthy();
+    }
+    expect(within(nav).queryByText("Getting started")).toBeNull();
+    expect(within(nav).getByRole("link", { name: "Ongoing" }).getAttribute("href")).toBe(
+      "/series/ongoing",
+    );
+    expect(within(nav).getByRole("link", { name: "Contact" }).hasAttribute("data-active")).toBe(
+      true,
+    );
+    expect(within(nav).getByRole("link", { name: "Ongoing" }).hasAttribute("data-active")).toBe(
+      false,
+    );
+  });
+
+  it("draws no edition menu without versions, and no section without navMain entries", () => {
+    render(shell({ versions: [], navMain: [] }));
+    const nav = screen.getByRole("navigation", { name: "Handbook" });
+    expect(within(nav).queryByRole("button", { name: /Studio Handbook/ })).toBeNull();
+    expect(nav.querySelector('[data-slot="sidebar-group-label"]')).toBeNull();
+    expect(within(nav).queryByRole("link")).toBeNull();
+  });
+
+  it("runs onVersionChange with the edition chosen from the menu", async () => {
+    const onVersionChange = vi.fn();
+    render(shell({ onVersionChange }));
+    fireEvent.click(screen.getByRole("button", { name: /Studio Handbook/ }));
+    fireEvent.click(await screen.findByRole("menuitem", { name: /v1\.1\.0-alpha/ }));
+    expect(onVersionChange).toHaveBeenCalledExactlyOnceWith("1.1.0-alpha");
+    expect(await screen.findByRole("button", { name: /v1\.1\.0-alpha/ })).toBeTruthy();
+  });
+
+  it("keeps the chosen edition in the versions it is given, loaded late or changed", async () => {
+    const { rerender } = render(shell({ versions: [] }));
+    expect(screen.queryByRole("button", { name: /Studio Handbook/ })).toBeNull();
+    rerender(shell({ versions: ["1", "2"] }));
+    fireEvent.click(screen.getByRole("button", { name: /Studio Handbook.*v1/ }));
+    fireEvent.click(await screen.findByRole("menuitem", { name: "v2" }));
+    expect(await screen.findByRole("button", { name: /Studio Handbook.*v2/ })).toBeTruthy();
+    // The chosen edition stays while it is listed, then falls back to defaultVersion or the first.
+    rerender(shell({ versions: ["2", "3"] }));
+    expect(screen.getByRole("button", { name: /Studio Handbook.*v2/ })).toBeTruthy();
+    rerender(shell({ versions: ["3", "4"], defaultVersion: "4" }));
+    expect(screen.getByRole("button", { name: /Studio Handbook.*v4/ })).toBeTruthy();
+    rerender(shell({ versions: ["3"], defaultVersion: "4" }));
+    expect(screen.getByRole("button", { name: /Studio Handbook.*v3/ })).toBeTruthy();
+  });
+
+  it("draws the search field for your navMain only with onSearch", () => {
+    render(shell({ navMain: sections }));
+    expect(screen.queryByRole("form", { name: "Search the handbook" })).toBeNull();
+    expect(document.querySelector("#search")).toBeNull();
+  });
+
+  it("runs onSearch with the query, named and worded as it is given", () => {
+    const onSearch = vi.fn();
+    render(
+      shell({
+        navMain: sections,
+        onSearch,
+        searchLabel: "Search the docs",
+        searchPlaceholder: "Find a page...",
+      }),
+    );
+    const form = screen.getByRole("form", { name: "Search the docs" });
+    const field = within(form).getByLabelText("Search");
+    expect(field.getAttribute("placeholder")).toBe("Find a page...");
+    fireEvent.change(field, { target: { value: "inks" } });
+    fireEvent.submit(form);
+    expect(onSearch).toHaveBeenCalledExactlyOnceWith("inks");
   });
 });
 

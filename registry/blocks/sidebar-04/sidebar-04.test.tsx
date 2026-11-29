@@ -5,6 +5,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { hasUseClientDirective } from "@/lib/registry/client";
 import { installedPageSource } from "@/lib/registry/page-source";
 import { expectNoA11yViolations, expectVariantsAccessible } from "@/lib/test/axe";
+import { SidebarProvider } from "@/registry/ui/sidebar/sidebar";
+import type { AppSidebarProps, SidebarNavItem } from "./components/app-sidebar";
+import { AppSidebar } from "./components/app-sidebar";
 import Page from "./page";
 
 const source = (file: string) => readFileSync(path.join(__dirname, file), "utf8");
@@ -96,6 +99,70 @@ describe("sidebar-04 page", () => {
 
   it("has no axe violations as a whole page", async () => {
     await expectNoA11yViolations(<Page />);
+  });
+});
+
+describe("sidebar-04 AppSidebar props", () => {
+  const sections: SidebarNavItem[] = [
+    {
+      title: "Series",
+      url: "/series",
+      items: [
+        { title: "Ongoing", url: "/series/ongoing" },
+        { title: "Completed", url: "/series/completed" },
+      ],
+    },
+    {
+      title: "Help",
+      url: "/help",
+      items: [{ title: "Contact", url: "/help/contact", isActive: true }],
+    },
+  ];
+  const shell = (props: AppSidebarProps) => (
+    <SidebarProvider>
+      <AppSidebar {...props} />
+    </SidebarProvider>
+  );
+
+  it("draws the label, brand and sections it is given", () => {
+    render(
+      shell({
+        label: "Docs",
+        brand: { name: "Ink Docs", logo: <span />, version: "v3.1", url: "/docs" },
+        navMain: sections,
+      }),
+    );
+    const nav = screen.getByRole("navigation", { name: "Docs" });
+    const brand = within(nav).getByRole("link", { name: /Ink Docs.*v3\.1/ });
+    expect(brand.getAttribute("href")).toBe("/docs");
+    expect(within(nav).queryByText("Studio Handbook")).toBeNull();
+    expect(within(nav).queryByText("Getting started")).toBeNull();
+    expect(within(nav).getByRole("link", { name: "Series" }).getAttribute("href")).toBe("/series");
+    expect(within(nav).getByRole("link", { name: "Ongoing" }).getAttribute("href")).toBe(
+      "/series/ongoing",
+    );
+    expect(within(nav).getByRole("link", { name: "Contact" }).hasAttribute("data-active")).toBe(
+      true,
+    );
+  });
+
+  it("draws no sections' group when navMain is empty", () => {
+    render(shell({ navMain: [] }));
+    const content = document.querySelector('[data-slot="sidebar-content"]') as HTMLElement;
+    expect(content.querySelector('[data-slot="sidebar-group"]')).toBeNull();
+    expect(screen.getByRole("link", { name: /Studio Handbook/ })).toBeTruthy();
+  });
+
+  it("follows changed data: draws the new brand and sections", () => {
+    const { rerender } = render(shell({ navMain: [] }));
+    rerender(
+      shell({
+        brand: { name: "Ink Docs", logo: <span />, version: "v3.1", url: "/docs" },
+        navMain: sections,
+      }),
+    );
+    expect(screen.getByRole("link", { name: /Ink Docs/ })).toBeTruthy();
+    expect(screen.getByText("Series")).toBeTruthy();
   });
 });
 

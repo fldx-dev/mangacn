@@ -4953,6 +4953,1399 @@
       }
     ]
   },
+  "sidebar-01": {
+    "AppSidebarProps": [
+      {
+        "id": "app-sidebar.tsx-AppSidebarProps",
+        "name": "AppSidebarProps",
+        "entries": [
+          {
+            "name": "label",
+            "description": "The landmark's name.",
+            "type": "string | undefined",
+            "simplifiedType": "string",
+            "tags": [
+              {
+                "name": "default",
+                "text": "\"Handbook\""
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "brand",
+            "description": "The handbook's name and mark on the edition menu.",
+            "type": "SidebarBrand | undefined",
+            "simplifiedType": "SidebarBrand",
+            "tags": [
+              {
+                "name": "default",
+                "text": "the sample handbook"
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "versions",
+            "description": "The editions in the menu; with none, the menu is not drawn.",
+            "type": "string[] | undefined",
+            "simplifiedType": "string[]",
+            "tags": [
+              {
+                "name": "default",
+                "text": "the sample's three"
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "defaultVersion",
+            "description": "The edition shown until one is chosen.",
+            "type": "string | undefined",
+            "simplifiedType": "string",
+            "tags": [
+              {
+                "name": "default",
+                "text": "the first of `versions`"
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "onVersionChange",
+            "description": "Called with the edition chosen from the menu.",
+            "type": "((version: string) => void) | undefined",
+            "simplifiedType": "(version: string) => void",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "navMain",
+            "description": "The sections, each a labelled group of links.",
+            "type": "SidebarNavItem[] | undefined",
+            "simplifiedType": "SidebarNavItem[]",
+            "tags": [
+              {
+                "name": "default",
+                "text": "the sample handbook's"
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "searchLabel",
+            "description": "The search form's name for screen readers.",
+            "type": "string | undefined",
+            "simplifiedType": "string",
+            "tags": [
+              {
+                "name": "default",
+                "text": "\"Search the handbook\""
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "searchPlaceholder",
+            "description": "The search field's placeholder.",
+            "type": "string | undefined",
+            "simplifiedType": "string",
+            "tags": [
+              {
+                "name": "default",
+                "text": "\"Search the handbook...\""
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "onSearch",
+            "description": "Called with the query when the search form is submitted. The field is drawn only with this\nhandler, or while `navMain` is the sample.",
+            "type": "((query: string) => void) | undefined",
+            "simplifiedType": "(query: string) => void",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "side",
+            "description": "",
+            "type": "\"left\" | \"right\" | undefined",
+            "simplifiedType": "\"left\" | \"right\"",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "variant",
+            "description": "",
+            "type": "\"floating\" | \"inset\" | \"sidebar\" | undefined",
+            "simplifiedType": "\"floating\" | \"inset\" | \"sidebar\"",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "collapsible",
+            "description": "",
+            "type": "\"icon\" | \"none\" | \"offcanvas\" | undefined",
+            "simplifiedType": "\"icon\" | \"none\" | \"offcanvas\"",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          }
+        ]
+      }
+    ],
+    "SidebarBrand": [
+      {
+        "id": "app-sidebar.tsx-SidebarBrand",
+        "name": "SidebarBrand",
+        "description": "The handbook's name and mark on the edition menu's button.",
+        "entries": [
+          {
+            "name": "name",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "logo",
+            "description": "",
+            "type": "React.ReactNode",
+            "simplifiedType": "React.ReactNode",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          }
+        ]
+      }
+    ],
+    "SidebarNavItem": [
+      {
+        "id": "app-sidebar.tsx-SidebarNavItem",
+        "name": "SidebarNavItem",
+        "description": "A section of the navigation: a labelled group of page links.",
+        "entries": [
+          {
+            "name": "title",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "url",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "items",
+            "description": "",
+            "type": "SidebarNavLink[] | undefined",
+            "simplifiedType": "SidebarNavLink[]",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          }
+        ]
+      }
+    ],
+    "SidebarNavLink": [
+      {
+        "id": "app-sidebar.tsx-SidebarNavLink",
+        "name": "SidebarNavLink",
+        "description": "A page link in a section.",
+        "entries": [
+          {
+            "name": "title",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "url",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "isActive",
+            "description": "Marked as the current page.",
+            "type": "boolean | undefined",
+            "simplifiedType": "boolean",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          }
+        ]
+      }
+    ]
+  },
+  "sidebar-02": {
+    "AppSidebarProps": [
+      {
+        "id": "app-sidebar.tsx-AppSidebarProps",
+        "name": "AppSidebarProps",
+        "entries": [
+          {
+            "name": "label",
+            "description": "The landmark's name.",
+            "type": "string | undefined",
+            "simplifiedType": "string",
+            "tags": [
+              {
+                "name": "default",
+                "text": "\"Handbook\""
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "brand",
+            "description": "The handbook's name and mark on the edition menu.",
+            "type": "SidebarBrand | undefined",
+            "simplifiedType": "SidebarBrand",
+            "tags": [
+              {
+                "name": "default",
+                "text": "the sample handbook"
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "versions",
+            "description": "The editions in the menu; with none, the menu is not drawn.",
+            "type": "string[] | undefined",
+            "simplifiedType": "string[]",
+            "tags": [
+              {
+                "name": "default",
+                "text": "the sample's three"
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "defaultVersion",
+            "description": "The edition shown until one is chosen.",
+            "type": "string | undefined",
+            "simplifiedType": "string",
+            "tags": [
+              {
+                "name": "default",
+                "text": "the first of `versions`"
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "onVersionChange",
+            "description": "Called with the edition chosen from the menu.",
+            "type": "((version: string) => void) | undefined",
+            "simplifiedType": "(version: string) => void",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "navMain",
+            "description": "The sections, each a group whose label opens and closes its links.",
+            "type": "SidebarNavItem[] | undefined",
+            "simplifiedType": "SidebarNavItem[]",
+            "tags": [
+              {
+                "name": "default",
+                "text": "the sample handbook's"
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "searchLabel",
+            "description": "The search form's name for screen readers.",
+            "type": "string | undefined",
+            "simplifiedType": "string",
+            "tags": [
+              {
+                "name": "default",
+                "text": "\"Search the handbook\""
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "searchPlaceholder",
+            "description": "The search field's placeholder.",
+            "type": "string | undefined",
+            "simplifiedType": "string",
+            "tags": [
+              {
+                "name": "default",
+                "text": "\"Search the handbook...\""
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "onSearch",
+            "description": "Called with the query when the search form is submitted. The field is drawn only with this\nhandler, or while `navMain` is the sample.",
+            "type": "((query: string) => void) | undefined",
+            "simplifiedType": "(query: string) => void",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "side",
+            "description": "",
+            "type": "\"left\" | \"right\" | undefined",
+            "simplifiedType": "\"left\" | \"right\"",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "variant",
+            "description": "",
+            "type": "\"floating\" | \"inset\" | \"sidebar\" | undefined",
+            "simplifiedType": "\"floating\" | \"inset\" | \"sidebar\"",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "collapsible",
+            "description": "",
+            "type": "\"icon\" | \"none\" | \"offcanvas\" | undefined",
+            "simplifiedType": "\"icon\" | \"none\" | \"offcanvas\"",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          }
+        ]
+      }
+    ],
+    "SidebarBrand": [
+      {
+        "id": "app-sidebar.tsx-SidebarBrand",
+        "name": "SidebarBrand",
+        "description": "The handbook's name and mark on the edition menu's button.",
+        "entries": [
+          {
+            "name": "name",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "logo",
+            "description": "",
+            "type": "React.ReactNode",
+            "simplifiedType": "React.ReactNode",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          }
+        ]
+      }
+    ],
+    "SidebarNavItem": [
+      {
+        "id": "app-sidebar.tsx-SidebarNavItem",
+        "name": "SidebarNavItem",
+        "description": "A section of the navigation: a group whose label opens and closes its page links.",
+        "entries": [
+          {
+            "name": "title",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "url",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "items",
+            "description": "",
+            "type": "SidebarNavLink[] | undefined",
+            "simplifiedType": "SidebarNavLink[]",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          }
+        ]
+      }
+    ],
+    "SidebarNavLink": [
+      {
+        "id": "app-sidebar.tsx-SidebarNavLink",
+        "name": "SidebarNavLink",
+        "description": "A page link in a section.",
+        "entries": [
+          {
+            "name": "title",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "url",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "isActive",
+            "description": "Marked as the current page.",
+            "type": "boolean | undefined",
+            "simplifiedType": "boolean",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          }
+        ]
+      }
+    ]
+  },
+  "sidebar-03": {
+    "AppSidebarProps": [
+      {
+        "id": "app-sidebar.tsx-AppSidebarProps",
+        "name": "AppSidebarProps",
+        "entries": [
+          {
+            "name": "label",
+            "description": "The landmark's name.",
+            "type": "string | undefined",
+            "simplifiedType": "string",
+            "tags": [
+              {
+                "name": "default",
+                "text": "\"Handbook\""
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "brand",
+            "description": "The handbook at the top, a link to its home.",
+            "type": "SidebarBrand | undefined",
+            "simplifiedType": "SidebarBrand",
+            "tags": [
+              {
+                "name": "default",
+                "text": "the sample handbook, linking to \"/dashboard\""
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "navMain",
+            "description": "The sections; with none, their group is not drawn.",
+            "type": "SidebarNavItem[] | undefined",
+            "simplifiedType": "SidebarNavItem[]",
+            "tags": [
+              {
+                "name": "default",
+                "text": "the sample handbook's"
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "side",
+            "description": "",
+            "type": "\"left\" | \"right\" | undefined",
+            "simplifiedType": "\"left\" | \"right\"",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "variant",
+            "description": "",
+            "type": "\"floating\" | \"inset\" | \"sidebar\" | undefined",
+            "simplifiedType": "\"floating\" | \"inset\" | \"sidebar\"",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "collapsible",
+            "description": "",
+            "type": "\"icon\" | \"none\" | \"offcanvas\" | undefined",
+            "simplifiedType": "\"icon\" | \"none\" | \"offcanvas\"",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          }
+        ]
+      }
+    ],
+    "SidebarBrand": [
+      {
+        "id": "app-sidebar.tsx-SidebarBrand",
+        "name": "SidebarBrand",
+        "description": "The handbook at the top: its name, mark and version, linking to its home.",
+        "entries": [
+          {
+            "name": "name",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "logo",
+            "description": "",
+            "type": "React.ReactNode",
+            "simplifiedType": "React.ReactNode",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "version",
+            "description": "The line under the name, as written (\"v1.0.0\").",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "url",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          }
+        ]
+      }
+    ],
+    "SidebarNavItem": [
+      {
+        "id": "app-sidebar.tsx-SidebarNavItem",
+        "name": "SidebarNavItem",
+        "description": "A section of the navigation: a link with its pages beneath it.",
+        "entries": [
+          {
+            "name": "title",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "url",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "items",
+            "description": "",
+            "type": "SidebarNavLink[] | undefined",
+            "simplifiedType": "SidebarNavLink[]",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          }
+        ]
+      }
+    ],
+    "SidebarNavLink": [
+      {
+        "id": "app-sidebar.tsx-SidebarNavLink",
+        "name": "SidebarNavLink",
+        "description": "A page link in a section.",
+        "entries": [
+          {
+            "name": "title",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "url",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "isActive",
+            "description": "Marked as the current page.",
+            "type": "boolean | undefined",
+            "simplifiedType": "boolean",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          }
+        ]
+      }
+    ]
+  },
+  "sidebar-04": {
+    "AppSidebarProps": [
+      {
+        "id": "app-sidebar.tsx-AppSidebarProps",
+        "name": "AppSidebarProps",
+        "entries": [
+          {
+            "name": "label",
+            "description": "The landmark's name.",
+            "type": "string | undefined",
+            "simplifiedType": "string",
+            "tags": [
+              {
+                "name": "default",
+                "text": "\"Handbook\""
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "brand",
+            "description": "The handbook at the top, a link to its home.",
+            "type": "SidebarBrand | undefined",
+            "simplifiedType": "SidebarBrand",
+            "tags": [
+              {
+                "name": "default",
+                "text": "the sample handbook, linking to \"/dashboard\""
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "navMain",
+            "description": "The sections; with none, their group is not drawn.",
+            "type": "SidebarNavItem[] | undefined",
+            "simplifiedType": "SidebarNavItem[]",
+            "tags": [
+              {
+                "name": "default",
+                "text": "the sample handbook's"
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "side",
+            "description": "",
+            "type": "\"left\" | \"right\" | undefined",
+            "simplifiedType": "\"left\" | \"right\"",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "variant",
+            "description": "",
+            "type": "\"floating\" | \"inset\" | \"sidebar\" | undefined",
+            "simplifiedType": "\"floating\" | \"inset\" | \"sidebar\"",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "collapsible",
+            "description": "",
+            "type": "\"icon\" | \"none\" | \"offcanvas\" | undefined",
+            "simplifiedType": "\"icon\" | \"none\" | \"offcanvas\"",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          }
+        ]
+      }
+    ],
+    "SidebarBrand": [
+      {
+        "id": "app-sidebar.tsx-SidebarBrand",
+        "name": "SidebarBrand",
+        "description": "The handbook at the top: its name, mark and version, linking to its home.",
+        "entries": [
+          {
+            "name": "name",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "logo",
+            "description": "",
+            "type": "React.ReactNode",
+            "simplifiedType": "React.ReactNode",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "version",
+            "description": "The line under the name, as written (\"v1.0.0\").",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "url",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          }
+        ]
+      }
+    ],
+    "SidebarNavItem": [
+      {
+        "id": "app-sidebar.tsx-SidebarNavItem",
+        "name": "SidebarNavItem",
+        "description": "A section of the navigation: a link with its pages beneath it.",
+        "entries": [
+          {
+            "name": "title",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "url",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "items",
+            "description": "",
+            "type": "SidebarNavLink[] | undefined",
+            "simplifiedType": "SidebarNavLink[]",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          }
+        ]
+      }
+    ],
+    "SidebarNavLink": [
+      {
+        "id": "app-sidebar.tsx-SidebarNavLink",
+        "name": "SidebarNavLink",
+        "description": "A page link in a section.",
+        "entries": [
+          {
+            "name": "title",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "url",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "isActive",
+            "description": "Marked as the current page.",
+            "type": "boolean | undefined",
+            "simplifiedType": "boolean",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          }
+        ]
+      }
+    ]
+  },
+  "sidebar-05": {
+    "AppSidebarProps": [
+      {
+        "id": "app-sidebar.tsx-AppSidebarProps",
+        "name": "AppSidebarProps",
+        "entries": [
+          {
+            "name": "label",
+            "description": "The landmark's name.",
+            "type": "string | undefined",
+            "simplifiedType": "string",
+            "tags": [
+              {
+                "name": "default",
+                "text": "\"Handbook\""
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "brand",
+            "description": "The handbook at the top, a link to its home.",
+            "type": "SidebarBrand | undefined",
+            "simplifiedType": "SidebarBrand",
+            "tags": [
+              {
+                "name": "default",
+                "text": "the sample handbook, linking to \"/dashboard\""
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "navMain",
+            "description": "The sections; with none, their group is not drawn.",
+            "type": "SidebarNavItem[] | undefined",
+            "simplifiedType": "SidebarNavItem[]",
+            "tags": [
+              {
+                "name": "default",
+                "text": "the sample handbook's"
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "searchLabel",
+            "description": "The search form's name for screen readers.",
+            "type": "string | undefined",
+            "simplifiedType": "string",
+            "tags": [
+              {
+                "name": "default",
+                "text": "\"Search the handbook\""
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "searchPlaceholder",
+            "description": "The search field's placeholder.",
+            "type": "string | undefined",
+            "simplifiedType": "string",
+            "tags": [
+              {
+                "name": "default",
+                "text": "\"Search the handbook...\""
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "onSearch",
+            "description": "Called with the query when the search form is submitted. The field is drawn only with this\nhandler, or while `navMain` is the sample.",
+            "type": "((query: string) => void) | undefined",
+            "simplifiedType": "(query: string) => void",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "side",
+            "description": "",
+            "type": "\"left\" | \"right\" | undefined",
+            "simplifiedType": "\"left\" | \"right\"",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "variant",
+            "description": "",
+            "type": "\"floating\" | \"inset\" | \"sidebar\" | undefined",
+            "simplifiedType": "\"floating\" | \"inset\" | \"sidebar\"",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "collapsible",
+            "description": "",
+            "type": "\"icon\" | \"none\" | \"offcanvas\" | undefined",
+            "simplifiedType": "\"icon\" | \"none\" | \"offcanvas\"",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          }
+        ]
+      }
+    ],
+    "SidebarBrand": [
+      {
+        "id": "app-sidebar.tsx-SidebarBrand",
+        "name": "SidebarBrand",
+        "description": "The handbook at the top: its name, mark and version, linking to its home.",
+        "entries": [
+          {
+            "name": "name",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "logo",
+            "description": "",
+            "type": "React.ReactNode",
+            "simplifiedType": "React.ReactNode",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "version",
+            "description": "The line under the name, as written (\"v1.0.0\").",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "url",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          }
+        ]
+      }
+    ],
+    "SidebarNavItem": [
+      {
+        "id": "app-sidebar.tsx-SidebarNavItem",
+        "name": "SidebarNavItem",
+        "description": "A section of the navigation: a button that opens and closes its pages; the one holding the current page starts open.",
+        "entries": [
+          {
+            "name": "title",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "url",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "items",
+            "description": "",
+            "type": "SidebarNavLink[] | undefined",
+            "simplifiedType": "SidebarNavLink[]",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          }
+        ]
+      }
+    ],
+    "SidebarNavLink": [
+      {
+        "id": "app-sidebar.tsx-SidebarNavLink",
+        "name": "SidebarNavLink",
+        "description": "A page link in a section.",
+        "entries": [
+          {
+            "name": "title",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "url",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "isActive",
+            "description": "Marked as the current page.",
+            "type": "boolean | undefined",
+            "simplifiedType": "boolean",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          }
+        ]
+      }
+    ]
+  },
+  "sidebar-06": {
+    "AppSidebarProps": [
+      {
+        "id": "app-sidebar.tsx-AppSidebarProps",
+        "name": "AppSidebarProps",
+        "entries": [
+          {
+            "name": "label",
+            "description": "The landmark's name.",
+            "type": "string | undefined",
+            "simplifiedType": "string",
+            "tags": [
+              {
+                "name": "default",
+                "text": "\"Handbook\""
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "brand",
+            "description": "The handbook at the top, a link to its home.",
+            "type": "SidebarBrand | undefined",
+            "simplifiedType": "SidebarBrand",
+            "tags": [
+              {
+                "name": "default",
+                "text": "the sample handbook, linking to \"/dashboard\""
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "navMain",
+            "description": "The sections; with none, their group is not drawn.",
+            "type": "SidebarNavItem[] | undefined",
+            "simplifiedType": "SidebarNavItem[]",
+            "tags": [
+              {
+                "name": "default",
+                "text": "the sample handbook's"
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "optIn",
+            "description": "The sign-up card's text at the foot.",
+            "type": "SidebarOptIn | undefined",
+            "simplifiedType": "SidebarOptIn",
+            "tags": [
+              {
+                "name": "default",
+                "text": "the sample studio letter's"
+              }
+            ],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "onSubscribe",
+            "description": "Called with the email when the sign-up form is submitted. The card is drawn only with this\nhandler, or while `navMain` is the sample.",
+            "type": "((email: string) => void) | undefined",
+            "simplifiedType": "(email: string) => void",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "side",
+            "description": "",
+            "type": "\"left\" | \"right\" | undefined",
+            "simplifiedType": "\"left\" | \"right\"",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "variant",
+            "description": "",
+            "type": "\"floating\" | \"inset\" | \"sidebar\" | undefined",
+            "simplifiedType": "\"floating\" | \"inset\" | \"sidebar\"",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "collapsible",
+            "description": "",
+            "type": "\"icon\" | \"none\" | \"offcanvas\" | undefined",
+            "simplifiedType": "\"icon\" | \"none\" | \"offcanvas\"",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          }
+        ]
+      }
+    ],
+    "SidebarBrand": [
+      {
+        "id": "app-sidebar.tsx-SidebarBrand",
+        "name": "SidebarBrand",
+        "description": "The handbook at the top: its name, mark and version, linking to its home.",
+        "entries": [
+          {
+            "name": "name",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "logo",
+            "description": "",
+            "type": "React.ReactNode",
+            "simplifiedType": "React.ReactNode",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "version",
+            "description": "The line under the name, as written (\"v1.0.0\").",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "url",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          }
+        ]
+      }
+    ],
+    "SidebarNavItem": [
+      {
+        "id": "app-sidebar.tsx-SidebarNavItem",
+        "name": "SidebarNavItem",
+        "description": "A section of the navigation: a button that opens its pages as a menu.",
+        "entries": [
+          {
+            "name": "title",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "url",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "items",
+            "description": "",
+            "type": "SidebarNavLink[] | undefined",
+            "simplifiedType": "SidebarNavLink[]",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          }
+        ]
+      }
+    ],
+    "SidebarNavLink": [
+      {
+        "id": "app-sidebar.tsx-SidebarNavLink",
+        "name": "SidebarNavLink",
+        "description": "A page link in a section.",
+        "entries": [
+          {
+            "name": "title",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "url",
+            "description": "",
+            "type": "string",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": true,
+            "deprecated": false
+          },
+          {
+            "name": "isActive",
+            "description": "Marked as the current page.",
+            "type": "boolean | undefined",
+            "simplifiedType": "boolean",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          }
+        ]
+      }
+    ],
+    "SidebarOptIn": [
+      {
+        "id": "app-sidebar.tsx-SidebarOptIn",
+        "name": "SidebarOptIn",
+        "description": "The sign-up card's text; each field left out keeps the sample's.",
+        "entries": [
+          {
+            "name": "title",
+            "description": "",
+            "type": "string | undefined",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "description",
+            "description": "",
+            "type": "string | undefined",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "placeholder",
+            "description": "",
+            "type": "string | undefined",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          },
+          {
+            "name": "submitLabel",
+            "description": "",
+            "type": "string | undefined",
+            "simplifiedType": "string",
+            "tags": [],
+            "required": false,
+            "deprecated": false
+          }
+        ]
+      }
+    ]
+  },
   "sidebar-07": {
     "AppSidebarProps": [
       {
