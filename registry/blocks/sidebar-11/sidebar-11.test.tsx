@@ -1,10 +1,13 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import type * as React from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { hasUseClientDirective } from "@/lib/registry/client";
 import { installedPageSource } from "@/lib/registry/page-source";
 import { expectNoA11yViolations, expectVariantsAccessible } from "@/lib/test/axe";
+import { SidebarProvider } from "@/registry/ui/sidebar/sidebar";
+import { AppSidebar } from "./components/app-sidebar";
 import Page from "./page";
 
 const source = (file: string) => readFileSync(path.join(__dirname, file), "utf8");
@@ -95,6 +98,87 @@ describe("sidebar-11 page", () => {
 
   it("has no axe violations as a whole page", async () => {
     await expectNoA11yViolations(<Page />);
+  });
+});
+
+describe("sidebar-11 data", () => {
+  const tree = [["src", ["lib", "util.ts"], "index.ts"], "README.md"];
+  const shell = (props: React.ComponentProps<typeof AppSidebar>) => (
+    <SidebarProvider>
+      <AppSidebar {...props} />
+    </SidebarProvider>
+  );
+  const button = (name: string) => screen.getByRole("button", { name });
+  const groupLabels = () =>
+    [...document.querySelectorAll('[data-slot="sidebar-group-label"]')].map((l) => l.textContent);
+
+  it("draws the label, changes, tree and group labels it is given, opening and marking by path", () => {
+    render(
+      shell({
+        label: "Repo",
+        changes: [{ file: "src/index.ts", state: "A" }],
+        changesLabel: "Staged",
+        tree,
+        filesLabel: "Tree",
+        activeFile: "src/lib/util.ts",
+        openFolders: ["src", "src/lib"],
+      }),
+    );
+    expect(screen.getByRole("navigation", { name: "Repo" })).toBeTruthy();
+    expect(groupLabels()).toEqual(["Staged", "Tree"]);
+    expect(button("src/index.ts")).toBeTruthy();
+    expect(button("src").getAttribute("aria-expanded")).toBe("true");
+    expect(button("lib").getAttribute("aria-expanded")).toBe("true");
+    expect(button("util.ts").getAttribute("data-active")).not.toBeNull();
+    expect(button("index.ts").getAttribute("data-active")).toBeNull();
+    expect(screen.queryByRole("button", { name: "chapter-12" })).toBeNull();
+  });
+
+  it("marks only the file at the active path, not another of the same name", () => {
+    render(
+      shell({
+        tree: [
+          ["a", "x.png"],
+          ["b", "x.png"],
+        ],
+        activeFile: "b/x.png",
+        openFolders: ["a", "b"],
+      }),
+    );
+    const files = screen.getAllByRole("button", { name: "x.png" });
+    expect(files.map((file) => file.hasAttribute("data-active"))).toEqual([false, true]);
+  });
+
+  it("hides each group whose array is empty", () => {
+    render(shell({ changes: [], tree: [] }));
+    expect(groupLabels()).toEqual([]);
+    cleanup();
+    render(shell({ changes: [] }));
+    expect(groupLabels()).toEqual(["Files"]);
+  });
+
+  it("runs onSelectFile with the path of a tree file and with a change's file", () => {
+    const onSelectFile = vi.fn();
+    render(shell({ tree, openFolders: ["src", "src/lib"], onSelectFile }));
+    fireEvent.click(button("util.ts"));
+    expect(onSelectFile).toHaveBeenLastCalledWith("src/lib/util.ts");
+    fireEvent.click(button("README.md"));
+    expect(onSelectFile).toHaveBeenLastCalledWith("README.md");
+    fireEvent.click(button("pages/p07.clip"));
+    expect(onSelectFile).toHaveBeenLastCalledWith("pages/p07.clip");
+  });
+
+  it("follows a changed activeFile and a changed tree", () => {
+    const { rerender } = render(
+      shell({ tree, openFolders: ["src", "src/lib"], activeFile: "src/index.ts" }),
+    );
+    expect(button("index.ts").getAttribute("data-active")).not.toBeNull();
+    rerender(shell({ tree, openFolders: ["src", "src/lib"], activeFile: "src/lib/util.ts" }));
+    expect(button("index.ts").getAttribute("data-active")).toBeNull();
+    expect(button("util.ts").getAttribute("data-active")).not.toBeNull();
+    rerender(shell({ tree: ["CHANGELOG.md"], activeFile: "CHANGELOG.md" }));
+    expect(screen.queryByRole("button", { name: "util.ts" })).toBeNull();
+    expect(button("CHANGELOG.md").getAttribute("data-active")).not.toBeNull();
   });
 });
 
