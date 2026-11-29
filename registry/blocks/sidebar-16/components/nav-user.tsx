@@ -26,7 +26,8 @@ import {
 } from "@/components/ui/sidebar";
 
 // Based on shadcn/ui sidebar-16 (MIT, https://ui.shadcn.com), base-nova style, fetched 2026-11-18.
-// The signed-in editor and their account menu, in the sidebar's footer.
+// The signed-in editor and their account menu, in the sidebar's footer. Only the items given a
+// handler are drawn; with none, the user is shown without a menu.
 
 /** The fallback's letters: the first letter of each of the first two words of the name. */
 function initials(name: string) {
@@ -37,29 +38,81 @@ function initials(name: string) {
     .join("");
 }
 
-export function NavUser({
-  user,
-}: {
+/** What the account menu's items do; an item without its handler is not drawn. */
+export interface NavUserActions {
+  /** "Upgrade to Pro". */
+  onUpgrade?: () => void;
+  /** "Account". */
+  onAccount?: () => void;
+  /** "Billing". */
+  onBilling?: () => void;
+  /** "Notifications". */
+  onNotifications?: () => void;
+  /** "Log out". */
+  onLogout?: () => void;
+}
+
+export interface NavUserProps extends NavUserActions {
   user: {
     name: string;
     email: string;
     avatar: string;
   };
-}) {
+}
+
+export function NavUser({
+  user,
+  onUpgrade,
+  onAccount,
+  onBilling,
+  onNotifications,
+  onLogout,
+}: NavUserProps) {
   const { isMobile } = useSidebar();
+  // Two elements, not a fragment, so the trigger's children (and the avatar's useId seed) stay
+  // as they were.
+  const avatar = (
+    <Avatar>
+      {user.avatar ? <AvatarImage src={user.avatar} alt={user.name} /> : null}
+      <AvatarFallback>{initials(user.name)}</AvatarFallback>
+    </Avatar>
+  );
+  const text = (
+    <div className="grid flex-1 text-left text-sm leading-tight">
+      <span className="truncate font-medium">{user.name}</span>
+      <span className="truncate text-xs">{user.email}</span>
+    </div>
+  );
+  const account = [
+    onAccount && { key: "account", onClick: onAccount, icon: <BadgeCheckIcon />, label: "Account" },
+    onBilling && { key: "billing", onClick: onBilling, icon: <CreditCardIcon />, label: "Billing" },
+    onNotifications && {
+      key: "notifications",
+      onClick: onNotifications,
+      icon: <BellIcon />,
+      label: "Notifications",
+    },
+  ].filter((item) => !!item);
+  if (!(onUpgrade || account.length > 0 || onLogout)) {
+    return (
+      <SidebarMenu>
+        <SidebarMenuItem>
+          {/* Not a button: the menu button's layout without its hover and press feedback. */}
+          <div className="flex h-12 w-full items-center gap-2 overflow-hidden rounded-md p-2 text-left text-sm group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-0!">
+            {avatar}
+            {text}
+          </div>
+        </SidebarMenuItem>
+      </SidebarMenu>
+    );
+  }
   return (
     <SidebarMenu>
       <SidebarMenuItem>
         <DropdownMenu>
           <DropdownMenuTrigger render={<SidebarMenuButton size="lg" />}>
-            <Avatar>
-              {user.avatar ? <AvatarImage src={user.avatar} alt={user.name} /> : null}
-              <AvatarFallback>{initials(user.name)}</AvatarFallback>
-            </Avatar>
-            <div className="grid flex-1 text-left text-sm leading-tight">
-              <span className="truncate font-medium">{user.name}</span>
-              <span className="truncate text-xs">{user.email}</span>
-            </div>
+            {avatar}
+            {text}
             <ChevronsUpDownIcon className="ml-auto size-4" />
           </DropdownMenuTrigger>
           <DropdownMenuContent
@@ -71,44 +124,44 @@ export function NavUser({
             <DropdownMenuGroup>
               <DropdownMenuLabel className="p-0 font-normal">
                 <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
-                  <Avatar>
-                    {user.avatar ? <AvatarImage src={user.avatar} alt={user.name} /> : null}
-                    <AvatarFallback>{initials(user.name)}</AvatarFallback>
-                  </Avatar>
-                  <div className="grid flex-1 text-left text-sm leading-tight">
-                    <span className="truncate font-medium">{user.name}</span>
-                    <span className="truncate text-xs">{user.email}</span>
-                  </div>
+                  {avatar}
+                  {text}
                 </div>
               </DropdownMenuLabel>
             </DropdownMenuGroup>
-            <DropdownMenuSeparator />
-            <DropdownMenuGroup>
-              <DropdownMenuItem>
-                <SparklesIcon />
-                Upgrade to Pro
-              </DropdownMenuItem>
-            </DropdownMenuGroup>
-            <DropdownMenuSeparator />
-            <DropdownMenuGroup>
-              <DropdownMenuItem>
-                <BadgeCheckIcon />
-                Account
-              </DropdownMenuItem>
-              <DropdownMenuItem>
-                <CreditCardIcon />
-                Billing
-              </DropdownMenuItem>
-              <DropdownMenuItem>
-                <BellIcon />
-                Notifications
-              </DropdownMenuItem>
-            </DropdownMenuGroup>
-            <DropdownMenuSeparator />
-            <DropdownMenuItem>
-              <LogOutIcon />
-              Log out
-            </DropdownMenuItem>
+            {onUpgrade ? (
+              <>
+                <DropdownMenuSeparator />
+                <DropdownMenuGroup>
+                  <DropdownMenuItem onClick={onUpgrade}>
+                    <SparklesIcon />
+                    Upgrade to Pro
+                  </DropdownMenuItem>
+                </DropdownMenuGroup>
+              </>
+            ) : null}
+            {account.length > 0 ? (
+              <>
+                <DropdownMenuSeparator />
+                <DropdownMenuGroup>
+                  {account.map((item) => (
+                    <DropdownMenuItem key={item.key} onClick={item.onClick}>
+                      {item.icon}
+                      {item.label}
+                    </DropdownMenuItem>
+                  ))}
+                </DropdownMenuGroup>
+              </>
+            ) : null}
+            {onLogout ? (
+              <>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem onClick={onLogout}>
+                  <LogOutIcon />
+                  Log out
+                </DropdownMenuItem>
+              </>
+            ) : null}
           </DropdownMenuContent>
         </DropdownMenu>
       </SidebarMenuItem>
