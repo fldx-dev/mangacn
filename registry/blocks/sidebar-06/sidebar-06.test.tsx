@@ -5,6 +5,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { hasUseClientDirective } from "@/lib/registry/client";
 import { installedPageSource } from "@/lib/registry/page-source";
 import { expectNoA11yViolations, expectVariantsAccessible } from "@/lib/test/axe";
+import { SidebarProvider } from "@/registry/ui/sidebar/sidebar";
+import type { AppSidebarProps, SidebarNavItem } from "./components/app-sidebar";
+import { AppSidebar } from "./components/app-sidebar";
 import Page from "./page";
 
 const source = (file: string) => readFileSync(path.join(__dirname, file), "utf8");
@@ -94,6 +97,104 @@ describe("sidebar-06 page", () => {
 
   it("has no axe violations as a whole page", async () => {
     await expectNoA11yViolations(<Page />);
+  });
+});
+
+describe("sidebar-06 AppSidebar props", () => {
+  const sections: SidebarNavItem[] = [
+    {
+      title: "Series",
+      url: "/series",
+      items: [
+        { title: "Ongoing", url: "/series/ongoing" },
+        { title: "Completed", url: "/series/completed" },
+      ],
+    },
+    {
+      title: "Help",
+      url: "/help",
+      items: [{ title: "Contact", url: "/help/contact", isActive: true }],
+    },
+  ];
+  const shell = (props: AppSidebarProps) => (
+    <SidebarProvider>
+      <AppSidebar {...props} />
+    </SidebarProvider>
+  );
+
+  it("draws the label, brand and sections it is given", async () => {
+    render(
+      shell({
+        label: "Docs",
+        brand: { name: "Ink Docs", logo: <span />, version: "v3.1", url: "/docs" },
+        navMain: sections,
+      }),
+    );
+    const nav = screen.getByRole("navigation", { name: "Docs" });
+    const brand = within(nav).getByRole("link", { name: /Ink Docs.*v3\.1/ });
+    expect(brand.getAttribute("href")).toBe("/docs");
+    expect(within(nav).queryByText("Studio Handbook")).toBeNull();
+    expect(within(nav).queryByText("Getting started")).toBeNull();
+    fireEvent.click(within(nav).getByRole("button", { name: "Series" }));
+    const menu = await screen.findByRole("menu");
+    expect(within(menu).getByRole("menuitem", { name: "Ongoing" }).getAttribute("href")).toBe(
+      "/series/ongoing",
+    );
+  });
+
+  it("draws no sections' group when navMain is empty", () => {
+    render(shell({ navMain: [] }));
+    const content = document.querySelector('[data-slot="sidebar-content"]') as HTMLElement;
+    expect(content.querySelector('[data-slot="sidebar-group"]')).toBeNull();
+    expect(screen.getByRole("link", { name: /Studio Handbook/ })).toBeTruthy();
+  });
+
+  it("follows changed data: draws the new brand and sections", () => {
+    const { rerender } = render(shell({ navMain: [] }));
+    rerender(
+      shell({
+        brand: { name: "Ink Docs", logo: <span />, version: "v3.1", url: "/docs" },
+        navMain: sections,
+      }),
+    );
+    expect(screen.getByRole("link", { name: /Ink Docs/ })).toBeTruthy();
+    expect(screen.getByText("Series")).toBeTruthy();
+  });
+
+  it("draws the sign-up card for your navMain only with onSubscribe", () => {
+    render(shell({ navMain: sections }));
+    expect(document.querySelector('[data-slot="sidebar-footer"]')).toBeNull();
+    expect(screen.queryByRole("button", { name: "Subscribe" })).toBeNull();
+  });
+
+  it("runs onSubscribe with the email, worded as optIn says", () => {
+    const onSubscribe = vi.fn();
+    render(
+      shell({
+        navMain: sections,
+        onSubscribe,
+        optIn: {
+          title: "Join the list",
+          description: "New chapters by mail.",
+          placeholder: "Your email",
+          submitLabel: "Join",
+        },
+      }),
+    );
+    const form = screen.getByRole("form", { name: "Join the list" });
+    expect(screen.getByText("New chapters by mail.")).toBeTruthy();
+    fireEvent.change(within(form).getByPlaceholderText("Your email"), {
+      target: { value: "hana@example.com" },
+    });
+    const join = within(form).getByRole("button", { name: "Join" });
+    expect(join.getAttribute("type")).toBe("submit");
+    fireEvent.submit(form);
+    expect(onSubscribe).toHaveBeenCalledExactlyOnceWith("hana@example.com");
+  });
+
+  it("keeps the sample's button from submitting, as before", () => {
+    render(shell({}));
+    expect(screen.getByRole("button", { name: "Subscribe" }).getAttribute("type")).toBe("button");
   });
 });
 

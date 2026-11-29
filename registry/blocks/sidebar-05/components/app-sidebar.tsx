@@ -27,8 +27,38 @@ import { SearchForm } from "./search-form";
 // circle, so the avatar draws it. Each section's collapsible renders as its menu item, as in
 // sidebar-07, so the menu's list holds only items.
 
+/** The handbook at the top: its name, mark and version, linking to its home. */
+export interface SidebarBrand {
+  name: string;
+  logo: React.ReactNode;
+  /** The line under the name, as written ("v1.0.0"). */
+  version: string;
+  url: string;
+}
+
+/** A page link in a section. */
+export interface SidebarNavLink {
+  title: string;
+  url: string;
+  /** Marked as the current page. */
+  isActive?: boolean;
+}
+
+/** A section of the navigation: a button that opens and closes its pages; the one holding the current page starts open. */
+export interface SidebarNavItem {
+  title: string;
+  url: string;
+  items?: SidebarNavLink[];
+}
+
 // This is sample data.
 const data = {
+  brand: {
+    name: "Studio Handbook",
+    logo: <BookOpenIcon className="size-4" />,
+    version: "v1.0.0",
+    url: "/dashboard",
+  },
   navMain: [
     {
       title: "Getting started",
@@ -168,64 +198,104 @@ const data = {
   ],
 };
 
+export interface AppSidebarProps extends React.ComponentProps<typeof Sidebar> {
+  /**
+   * The landmark's name.
+   * @default "Handbook"
+   */
+  label?: string;
+  /** The handbook at the top, a link to its home. @default the sample handbook, linking to "/dashboard" */
+  brand?: SidebarBrand;
+  /** The sections; with none, their group is not drawn. @default the sample handbook's */
+  navMain?: SidebarNavItem[];
+  /**
+   * The search form's name for screen readers.
+   * @default "Search the handbook"
+   */
+  searchLabel?: string;
+  /**
+   * The search field's placeholder.
+   * @default "Search the handbook..."
+   */
+  searchPlaceholder?: string;
+  /**
+   * Called with the query when the search form is submitted. The field is drawn only with this
+   * handler, or while `navMain` is the sample.
+   */
+  onSearch?: (query: string) => void;
+}
+
 // The sidebar is the page's navigation landmark, named, so nothing on the page sits outside one
 // (the inset beside it is the `main`); on a phone it is the sheet, a dialog named "Sidebar".
-export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
+// The sample draws its search field without a handler, as stock does; your own `navMain` draws
+// it only with `onSearch`.
+export function AppSidebar({
+  label = "Handbook",
+  brand = data.brand,
+  navMain,
+  searchLabel,
+  searchPlaceholder,
+  onSearch,
+  ...props
+}: AppSidebarProps) {
+  const sections: SidebarNavItem[] = navMain ?? data.navMain;
   return (
-    <Sidebar role="navigation" aria-label="Handbook" {...props}>
+    <Sidebar role="navigation" aria-label={label} {...props}>
       <SidebarHeader>
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton size="lg" render={<Link href="/dashboard" />}>
+            <SidebarMenuButton size="lg" render={<Link href={brand.url} />}>
               <Avatar>
-                <AvatarFallback>
-                  <BookOpenIcon className="size-4" />
-                </AvatarFallback>
+                <AvatarFallback>{brand.logo}</AvatarFallback>
               </Avatar>
               <div className="flex flex-col gap-0.5 leading-none">
-                <span className="font-medium">Studio Handbook</span>
-                <span className="">v1.0.0</span>
+                <span className="font-medium">{brand.name}</span>
+                <span className="">{brand.version}</span>
               </div>
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
-        <SearchForm />
+        {onSearch || !navMain ? (
+          <SearchForm label={searchLabel} placeholder={searchPlaceholder} onSearch={onSearch} />
+        ) : null}
       </SidebarHeader>
       <SidebarContent>
-        <SidebarGroup>
-          <SidebarMenu>
-            {data.navMain.map((item, index) => (
-              <Collapsible
-                key={item.title}
-                defaultOpen={index === 1}
-                className="group/collapsible"
-                render={<SidebarMenuItem />}
-              >
-                <SidebarMenuButton render={<CollapsibleTrigger />}>
-                  {item.title}{" "}
-                  <PlusIcon className="ml-auto group-aria-expanded/menu-button:hidden" />
-                  <MinusIcon className="ml-auto hidden group-aria-expanded/menu-button:block" />
-                </SidebarMenuButton>
-                {item.items?.length ? (
-                  <CollapsibleContent>
-                    <SidebarMenuSub>
-                      {item.items.map((item) => (
-                        <SidebarMenuSubItem key={item.title}>
-                          <SidebarMenuSubButton
-                            isActive={item.isActive}
-                            render={<Link href={item.url} />}
-                          >
-                            {item.title}
-                          </SidebarMenuSubButton>
-                        </SidebarMenuSubItem>
-                      ))}
-                    </SidebarMenuSub>
-                  </CollapsibleContent>
-                ) : null}
-              </Collapsible>
-            ))}
-          </SidebarMenu>
-        </SidebarGroup>
+        {sections.length ? (
+          <SidebarGroup>
+            <SidebarMenu>
+              {sections.map((item) => (
+                <Collapsible
+                  key={item.title}
+                  defaultOpen={item.items?.some((page) => page.isActive)}
+                  className="group/collapsible"
+                  render={<SidebarMenuItem />}
+                >
+                  <SidebarMenuButton render={<CollapsibleTrigger />}>
+                    {item.title}{" "}
+                    <PlusIcon className="ml-auto group-aria-expanded/menu-button:hidden" />
+                    <MinusIcon className="ml-auto hidden group-aria-expanded/menu-button:block" />
+                  </SidebarMenuButton>
+                  {item.items?.length ? (
+                    <CollapsibleContent>
+                      <SidebarMenuSub>
+                        {item.items.map((item) => (
+                          <SidebarMenuSubItem key={item.title}>
+                            <SidebarMenuSubButton
+                              isActive={item.isActive}
+                              render={<Link href={item.url} />}
+                            >
+                              {item.title}
+                            </SidebarMenuSubButton>
+                          </SidebarMenuSubItem>
+                        ))}
+                      </SidebarMenuSub>
+                    </CollapsibleContent>
+                  ) : null}
+                </Collapsible>
+              ))}
+            </SidebarMenu>
+          </SidebarGroup>
+        ) : null}
       </SidebarContent>
       <SidebarRail />
     </Sidebar>

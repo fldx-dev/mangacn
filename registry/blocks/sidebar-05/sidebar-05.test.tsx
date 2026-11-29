@@ -5,6 +5,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { hasUseClientDirective } from "@/lib/registry/client";
 import { installedPageSource } from "@/lib/registry/page-source";
 import { expectNoA11yViolations, expectVariantsAccessible } from "@/lib/test/axe";
+import { SidebarProvider } from "@/registry/ui/sidebar/sidebar";
+import type { AppSidebarProps, SidebarNavItem } from "./components/app-sidebar";
+import { AppSidebar } from "./components/app-sidebar";
 import Page from "./page";
 
 const source = (file: string) => readFileSync(path.join(__dirname, file), "utf8");
@@ -99,6 +102,118 @@ describe("sidebar-05 page", () => {
 
   it("has no axe violations as a whole page", async () => {
     await expectNoA11yViolations(<Page />);
+  });
+});
+
+describe("sidebar-05 AppSidebar props", () => {
+  const sections: SidebarNavItem[] = [
+    {
+      title: "Series",
+      url: "/series",
+      items: [
+        { title: "Ongoing", url: "/series/ongoing" },
+        { title: "Completed", url: "/series/completed" },
+      ],
+    },
+    {
+      title: "Help",
+      url: "/help",
+      items: [{ title: "Contact", url: "/help/contact", isActive: true }],
+    },
+  ];
+  const shell = (props: AppSidebarProps) => (
+    <SidebarProvider>
+      <AppSidebar {...props} />
+    </SidebarProvider>
+  );
+
+  it("draws the label, brand and sections it is given", () => {
+    render(
+      shell({
+        label: "Docs",
+        brand: { name: "Ink Docs", logo: <span />, version: "v3.1", url: "/docs" },
+        navMain: sections,
+      }),
+    );
+    const nav = screen.getByRole("navigation", { name: "Docs" });
+    const brand = within(nav).getByRole("link", { name: /Ink Docs.*v3\.1/ });
+    expect(brand.getAttribute("href")).toBe("/docs");
+    expect(within(nav).queryByText("Studio Handbook")).toBeNull();
+    expect(within(nav).queryByText("Getting started")).toBeNull();
+    expect(within(nav).getByRole("button", { name: "Series" })).toBeTruthy();
+    expect(within(nav).getByRole("link", { name: "Contact" }).getAttribute("href")).toBe(
+      "/help/contact",
+    );
+  });
+
+  it("draws no sections' group when navMain is empty", () => {
+    render(shell({ navMain: [] }));
+    const content = document.querySelector('[data-slot="sidebar-content"]') as HTMLElement;
+    expect(content.querySelector('[data-slot="sidebar-group"]')).toBeNull();
+    expect(screen.getByRole("link", { name: /Studio Handbook/ })).toBeTruthy();
+  });
+
+  it("follows changed data: draws the new brand and sections", () => {
+    const { rerender } = render(shell({ navMain: [] }));
+    rerender(
+      shell({
+        brand: { name: "Ink Docs", logo: <span />, version: "v3.1", url: "/docs" },
+        navMain: sections,
+      }),
+    );
+    expect(screen.getByRole("link", { name: /Ink Docs/ })).toBeTruthy();
+    expect(screen.getByText("Series")).toBeTruthy();
+  });
+
+  it("draws the search field for your navMain only with onSearch", () => {
+    render(shell({ navMain: sections }));
+    expect(screen.queryByRole("form", { name: "Search the handbook" })).toBeNull();
+    expect(document.querySelector("#search")).toBeNull();
+  });
+
+  it("runs onSearch with the query, named and worded as it is given", () => {
+    const onSearch = vi.fn();
+    render(
+      shell({
+        navMain: sections,
+        onSearch,
+        searchLabel: "Search the docs",
+        searchPlaceholder: "Find a page...",
+      }),
+    );
+    const form = screen.getByRole("form", { name: "Search the docs" });
+    const field = within(form).getByLabelText("Search");
+    expect(field.getAttribute("placeholder")).toBe("Find a page...");
+    fireEvent.change(field, { target: { value: "inks" } });
+    fireEvent.submit(form);
+    expect(onSearch).toHaveBeenCalledExactlyOnceWith("inks");
+  });
+
+  it("opens the section that holds the current page, for your sections too", () => {
+    const { rerender } = render(shell({ navMain: sections }));
+    const nav = screen.getByRole("navigation", { name: "Handbook" });
+    expect(within(nav).getByRole("button", { name: "Help" }).getAttribute("aria-expanded")).toBe(
+      "true",
+    );
+    expect(within(nav).getByRole("button", { name: "Series" }).getAttribute("aria-expanded")).toBe(
+      "false",
+    );
+    // A section that arrives later opens when it holds the current page.
+    rerender(
+      shell({
+        navMain: [
+          ...sections,
+          {
+            title: "News",
+            url: "/news",
+            items: [{ title: "Today", url: "/news", isActive: true }],
+          },
+        ],
+      }),
+    );
+    expect(within(nav).getByRole("button", { name: "News" }).getAttribute("aria-expanded")).toBe(
+      "true",
+    );
   });
 });
 

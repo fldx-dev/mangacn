@@ -24,8 +24,38 @@ import { Link } from "@/lib/link";
 // inked circle, so the avatar draws it. Where stock drops the submenu's left rule, its ink guide
 // rule is hidden.
 
+/** The handbook at the top: its name, mark and version, linking to its home. */
+export interface SidebarBrand {
+  name: string;
+  logo: React.ReactNode;
+  /** The line under the name, as written ("v1.0.0"). */
+  version: string;
+  url: string;
+}
+
+/** A page link in a section. */
+export interface SidebarNavLink {
+  title: string;
+  url: string;
+  /** Marked as the current page. */
+  isActive?: boolean;
+}
+
+/** A section of the navigation: a link with its pages beneath it. */
+export interface SidebarNavItem {
+  title: string;
+  url: string;
+  items?: SidebarNavLink[];
+}
+
 // This is sample data.
 const data = {
+  brand: {
+    name: "Studio Handbook",
+    logo: <BookOpenIcon className="size-4" />,
+    version: "v1.0.0",
+    url: "/dashboard",
+  },
   navMain: [
     {
       title: "Getting started",
@@ -165,54 +195,72 @@ const data = {
   ],
 };
 
+export interface AppSidebarProps extends React.ComponentProps<typeof Sidebar> {
+  /**
+   * The landmark's name.
+   * @default "Handbook"
+   */
+  label?: string;
+  /** The handbook at the top, a link to its home. @default the sample handbook, linking to "/dashboard" */
+  brand?: SidebarBrand;
+  /** The sections; with none, their group is not drawn. @default the sample handbook's */
+  navMain?: SidebarNavItem[];
+}
+
 // The sidebar is the page's navigation landmark, named, so nothing on the page sits outside one
 // (the inset beside it is the `main`); on a phone it is the sheet, a dialog named "Sidebar".
-export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
+export function AppSidebar({
+  label = "Handbook",
+  brand = data.brand,
+  navMain,
+  ...props
+}: AppSidebarProps) {
+  const sections: SidebarNavItem[] = navMain ?? data.navMain;
   return (
-    <Sidebar variant="floating" role="navigation" aria-label="Handbook" {...props}>
+    <Sidebar variant="floating" role="navigation" aria-label={label} {...props}>
       <SidebarHeader>
         <SidebarMenu>
           <SidebarMenuItem>
-            <SidebarMenuButton size="lg" render={<Link href="/dashboard" />}>
+            <SidebarMenuButton size="lg" render={<Link href={brand.url} />}>
               <Avatar>
-                <AvatarFallback>
-                  <BookOpenIcon className="size-4" />
-                </AvatarFallback>
+                <AvatarFallback>{brand.logo}</AvatarFallback>
               </Avatar>
               <div className="flex flex-col gap-0.5 leading-none">
-                <span className="font-medium">Studio Handbook</span>
-                <span className="">v1.0.0</span>
+                <span className="font-medium">{brand.name}</span>
+                <span className="">{brand.version}</span>
               </div>
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
       </SidebarHeader>
       <SidebarContent>
-        <SidebarGroup>
-          <SidebarMenu className="gap-2">
-            {data.navMain.map((item) => (
-              <SidebarMenuItem key={item.title}>
-                <SidebarMenuButton render={<Link href={item.url} className="font-medium" />}>
-                  {item.title}
-                </SidebarMenuButton>
-                {item.items?.length ? (
-                  <SidebarMenuSub className="ml-0 px-1.5 [&>[data-slot=ink-frame]]:hidden">
-                    {item.items.map((item) => (
-                      <SidebarMenuSubItem key={item.title}>
-                        <SidebarMenuSubButton
-                          isActive={item.isActive}
-                          render={<Link href={item.url} />}
-                        >
-                          {item.title}
-                        </SidebarMenuSubButton>
-                      </SidebarMenuSubItem>
-                    ))}
-                  </SidebarMenuSub>
-                ) : null}
-              </SidebarMenuItem>
-            ))}
-          </SidebarMenu>
-        </SidebarGroup>
+        {sections.length ? (
+          <SidebarGroup>
+            <SidebarMenu className="gap-2">
+              {sections.map((item) => (
+                <SidebarMenuItem key={item.title}>
+                  <SidebarMenuButton render={<Link href={item.url} className="font-medium" />}>
+                    {item.title}
+                  </SidebarMenuButton>
+                  {item.items?.length ? (
+                    <SidebarMenuSub className="ml-0 px-1.5 [&>[data-slot=ink-frame]]:hidden">
+                      {item.items.map((item) => (
+                        <SidebarMenuSubItem key={item.title}>
+                          <SidebarMenuSubButton
+                            isActive={item.isActive}
+                            render={<Link href={item.url} />}
+                          >
+                            {item.title}
+                          </SidebarMenuSubButton>
+                        </SidebarMenuSubItem>
+                      ))}
+                    </SidebarMenuSub>
+                  ) : null}
+                </SidebarMenuItem>
+              ))}
+            </SidebarMenu>
+          </SidebarGroup>
+        ) : null}
       </SidebarContent>
     </Sidebar>
   );

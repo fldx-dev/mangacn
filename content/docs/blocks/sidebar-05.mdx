@@ -18,3 +18,33 @@ The page is a server component and `app-sidebar.tsx` and `search-form.tsx` are c
 ## Preview
 
 <BlockPreview item="sidebar-05" />
+
+## Props
+
+`AppSidebar` takes the sidebar's own props and the data it draws. Every data prop defaults to the handbook's sample, so the page renders as above until you pass your own in `app/(mangacn-examples)/examples/sidebar-05/page.tsx` or your own route. `label` names the navigation landmark (`Handbook` by default).
+
+```tsx
+<AppSidebar
+  label="Docs"
+  brand={{ name: "Ink Docs", logo: <BookIcon />, version: "v3.1", url: "/docs" }}
+  navMain={sections}
+  onSearch={(query) => router.push(`/search?q=${query}`)}
+/>
+```
+
+- The brand links to `brand.url` and shows `brand.version` as written.
+- The section that holds the current page (a link with `isActive`) starts open; the others start closed. `navMain={[]}` draws no sections' group.
+- The sample draws its search field without a handler, as stock does. With your own `navMain`, the field is drawn only with `onSearch`, which is called with the query when the form is submitted, in place of the browser's submission. `searchLabel` names the form and `searchPlaceholder` words the field.
+
+
+The page is a server component and cannot pass functions to the client sidebar, so pass `onSearch` from a client component of your own that renders `AppSidebar`.
+
+<PropsTable item="sidebar-05" name="AppSidebarProps" />
+
+### Data
+
+<PropsTable item="sidebar-05" name="SidebarBrand" />
+
+<PropsTable item="sidebar-05" name="SidebarNavItem" />
+
+<PropsTable item="sidebar-05" name="SidebarNavLink" />

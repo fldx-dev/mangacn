@@ -18,7 +18,7 @@ import { Link } from "@/lib/link";
 
 // Based on shadcn/ui sidebar-06 (MIT, https://ui.shadcn.com), base-nova style, fetched 2026-11-18.
 // The handbook's sections, each a button that opens its pages as a menu: beside the sidebar on
-// a desktop, below the button on a phone.
+// a desktop, below the button on a phone. With no sections, the group is not drawn.
 
 export function NavMain({
   items,
@@ -35,6 +35,9 @@ export function NavMain({
   }[];
 }) {
   const { isMobile } = useSidebar();
+  if (!items.length) {
+    return null;
+  }
   return (
     <SidebarGroup>
       <SidebarMenu>

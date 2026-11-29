@@ -18,3 +18,27 @@ The page is a server component and `app-sidebar.tsx` is a client component, as i
 ## Preview
 
 <BlockPreview item="sidebar-04" />
+
+## Props
+
+`AppSidebar` takes the sidebar's own props and the data it draws. Every data prop defaults to the handbook's sample, so the page renders as above until you pass your own in `app/(mangacn-examples)/examples/sidebar-04/page.tsx` or your own route. `label` names the navigation landmark (`Handbook` by default).
+
+```tsx
+<AppSidebar
+  label="Docs"
+  brand={{ name: "Ink Docs", logo: <BookIcon />, version: "v3.1", url: "/docs" }}
+  navMain={sections}
+/>
+```
+
+The brand links to `brand.url` and shows `brand.version` as written. A section with no `items` draws its link alone; `navMain={[]}` draws no sections' group.
+
+<PropsTable item="sidebar-04" name="AppSidebarProps" />
+
+### Data
+
+<PropsTable item="sidebar-04" name="SidebarBrand" />
+
+<PropsTable item="sidebar-04" name="SidebarNavItem" />
+
+<PropsTable item="sidebar-04" name="SidebarNavLink" />
