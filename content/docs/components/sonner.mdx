@@ -10,7 +10,7 @@ item: sonner
 
 Short notices that come and go, such as a saved bookmark or a failed page load, as paper cards with the heavy outline and ink glyphs for `success`, `info`, `warning` and `error` (`richColors` turns only errors spot red). Render `<Toaster />` once near your app's root and call `toast()` from `sonner` anywhere.
 
-It follows your theme through `next-themes`' `useTheme()`, as stock does, so it needs a `ThemeProvider` from `next-themes` above it. Nothing here installs one: without it the toasts stay on `"system"` and ignore a light or dark switch of your own. Wrap your app in one (`attribute="class"` for the theme's `.dark` class), or pass the theme yourself: `<Toaster theme="dark" />` overrides it.
+The toasts take their light or dark theme from, in order: the `theme` prop (`<Toaster theme="dark" />` always wins), then `next-themes`' `useTheme()` when a `ThemeProvider` from `next-themes` is above it, as stock does. Nothing here installs a provider; without one the toasts follow the `.dark` class on `<html>` that the mangacn theme switches on (`dark` while it is there, `light` otherwise), so a forced light or dark theme gets matching toasts. With a provider, use `attribute="class"` so it sets that class:
 
 ```tsx title="app/layout.tsx"
 import { ThemeProvider } from "next-themes";

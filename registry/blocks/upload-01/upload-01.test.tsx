@@ -150,6 +150,14 @@ describe("UploadForm: the upload", () => {
     fireEvent.change(screen.getByLabelText(/Title/), { target: { value: "The last stop" } });
     fireEvent.click(button("Publish"));
     expect(announcer().textContent).toBe("Chapter 13 published");
+    const published = () => document.querySelector('[data-slot="upload-published"]');
+    expect(published()?.textContent).toBe("Chapter 13 published");
+    expect(published()?.classList.contains("sr-only")).toBe(false);
+    fireEvent.change(screen.getByLabelText(/Title/), { target: { value: "The last stop!" } });
+    expect(published()).toBeNull();
+    // Typing the published title back does not bring the confirmation back.
+    fireEvent.change(screen.getByLabelText(/Title/), { target: { value: "The last stop" } });
+    expect(published()).toBeNull();
     expect(onPublish).toHaveBeenCalledWith(
       { seriesId: "night-train", chapter: 13, title: "The last stop" },
       expect.any(Array),

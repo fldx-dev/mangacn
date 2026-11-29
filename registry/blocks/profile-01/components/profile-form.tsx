@@ -154,8 +154,13 @@ export function ProfileForm({
   // A new key per announcement, so saving twice is announced twice.
   const [announcement, setAnnouncement] = React.useState({ key: 0, text: "" });
   const announce = (text: string) => setAnnouncement((last) => ({ key: last.key + 1, text }));
-  const set = <K extends keyof Profile>(key: K, value: Profile[K]) =>
+  // Shown beside each Save until the next edit of that form, so sighted users see the save too.
+  const [profileSaved, setProfileSaved] = React.useState(false);
+  const [passwordSaved, setPasswordSaved] = React.useState(false);
+  const set = <K extends keyof Profile>(key: K, value: Profile[K]) => {
+    setProfileSaved(false);
     setValues((last) => ({ ...last, [key]: value }));
+  };
 
   const preview = useObjectUrl(photo);
 
@@ -169,6 +174,7 @@ export function ProfileForm({
     event.preventDefault();
     const found = validateProfile(values);
     setErrors(found);
+    setProfileSaved(false);
     const first = (["displayName", "username", "website"] as const).find((key) => found[key]);
     if (first) {
       focus(first);
@@ -176,12 +182,14 @@ export function ProfileForm({
     }
     onSaveProfile?.(values, photo);
     announce("Profile saved");
+    setProfileSaved(true);
   };
 
   const savePassword = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const found = validatePassword(current, next, confirm);
     setPasswordErrors(found);
+    setPasswordSaved(false);
     const first = (["current", "next", "confirm"] as const).find((key) => found[key]);
     if (first) {
       focus(first);
@@ -192,6 +200,7 @@ export function ProfileForm({
     setNext("");
     setConfirm("");
     announce("Password changed");
+    setPasswordSaved(true);
   };
 
   /** aria-describedby for a control: its description, then its error when it has one. */
@@ -238,6 +247,7 @@ export function ProfileForm({
                             maxSize={PROFILE_PHOTO_MAX_SIZE}
                             value={photo ? [photo] : []}
                             onValueChange={(files) => {
+                              setProfileSaved(false);
                               setPhoto(files[0] ?? null);
                               if (files[0]) setPhotoError("");
                             }}
@@ -352,7 +362,12 @@ export function ProfileForm({
                       />
                       <FieldError id={fieldId("website-error")}>{errors.website}</FieldError>
                     </Field>
-                    <Field orientation="horizontal" className="justify-end">
+                    <Field orientation="horizontal" className="flex-wrap justify-end">
+                      {profileSaved ? (
+                        <p data-slot="profile-saved" className="text-sm font-medium md:mr-auto">
+                          Profile saved
+                        </p>
+                      ) : null}
                       <Button type="submit" className="w-full md:w-auto">
                         Save profile
                       </Button>
@@ -390,7 +405,10 @@ export function ProfileForm({
                         autoComplete="current-password"
                         required
                         value={current}
-                        onChange={(event) => setCurrent(event.target.value)}
+                        onChange={(event) => {
+                          setPasswordSaved(false);
+                          setCurrent(event.target.value);
+                        }}
                         aria-invalid={passwordErrors.current ? true : undefined}
                         aria-describedby={describedBy("current", passwordErrors.current)}
                       />
@@ -409,7 +427,10 @@ export function ProfileForm({
                         required
                         showStrength
                         value={next}
-                        onChange={(event) => setNext(event.target.value)}
+                        onChange={(event) => {
+                          setPasswordSaved(false);
+                          setNext(event.target.value);
+                        }}
                         aria-invalid={passwordErrors.next ? true : undefined}
                         aria-describedby={describedBy("next", passwordErrors.next)}
                       />
@@ -426,7 +447,10 @@ export function ProfileForm({
                         autoComplete="new-password"
                         required
                         value={confirm}
-                        onChange={(event) => setConfirm(event.target.value)}
+                        onChange={(event) => {
+                          setPasswordSaved(false);
+                          setConfirm(event.target.value);
+                        }}
                         aria-invalid={passwordErrors.confirm ? true : undefined}
                         aria-describedby={describedBy("confirm", passwordErrors.confirm)}
                       />
@@ -434,7 +458,12 @@ export function ProfileForm({
                         {passwordErrors.confirm}
                       </FieldError>
                     </Field>
-                    <Field orientation="horizontal" className="justify-end">
+                    <Field orientation="horizontal" className="flex-wrap justify-end">
+                      {passwordSaved ? (
+                        <p data-slot="password-saved" className="text-sm font-medium md:mr-auto">
+                          Password changed
+                        </p>
+                      ) : null}
                       <Button type="submit" className="w-full md:w-auto">
                         Save password
                       </Button>

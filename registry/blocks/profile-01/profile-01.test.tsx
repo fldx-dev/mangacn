@@ -225,6 +225,33 @@ describe("ProfileForm: the public profile", () => {
     expect(announcer().textContent).toBe("Profile saved");
   });
 
+  it("shows a visible confirmation after saving until the next edit, and still announces it", () => {
+    const { container } = render(<ProfileForm defaultValues={profile} />);
+    const saved = () => container.querySelector('[data-slot="profile-saved"]');
+    expect(saved()).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Save profile" }));
+    expect(saved()?.textContent).toBe("Profile saved");
+    expect(saved()?.classList.contains("sr-only")).toBe(false);
+    expect(announcer().textContent).toBe("Profile saved");
+    fireEvent.change(screen.getByLabelText("Website"), { target: { value: "https://a.example" } });
+    expect(saved()).toBeNull();
+  });
+
+  it("keeps the profile confirmation hidden after an edit is reverted, field or photo", () => {
+    const { container } = render(<ProfileForm defaultValues={profile} />);
+    const saved = () => container.querySelector('[data-slot="profile-saved"]');
+    const website = screen.getByLabelText("Website");
+    fireEvent.click(screen.getByRole("button", { name: "Save profile" }));
+    fireEvent.change(website, { target: { value: `${profile.website}x` } });
+    fireEvent.change(website, { target: { value: profile.website } });
+    expect(saved()).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Save profile" }));
+    expect(saved()).not.toBeNull();
+    pick([new File(["x"], "me.png", { type: "image/png" })]);
+    pick([]);
+    expect(saved()).toBeNull();
+  });
+
   it("describes the bio by its count and announces only at the limit", () => {
     render(<ProfileForm defaultValues={profile} />);
     const bio = screen.getByLabelText("Bio");
@@ -291,6 +318,19 @@ describe("ProfileForm: the password", () => {
     });
     expect(screen.getByLabelText(/^New password/)).toHaveProperty("value", "");
     expect(announcer().textContent).toBe("Password changed");
+  });
+
+  it("shows a visible confirmation after changing the password until the next edit", () => {
+    const { container } = render(<ProfileForm defaultValues={profile} />);
+    const saved = () => container.querySelector('[data-slot="password-saved"]');
+    fill("old-secret", "night-train-2026", "night-train-2026");
+    expect(saved()?.textContent).toBe("Password changed");
+    expect(saved()?.classList.contains("sr-only")).toBe(false);
+    expect(announcer().textContent).toBe("Password changed");
+    fireEvent.change(screen.getByLabelText(/Current password/), { target: { value: "x" } });
+    expect(saved()).toBeNull();
+    fireEvent.change(screen.getByLabelText(/Current password/), { target: { value: "" } });
+    expect(saved()).toBeNull();
   });
 
   it("asks for strength 2 or more", () => {
